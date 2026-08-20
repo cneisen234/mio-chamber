@@ -1,26 +1,284 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ---- Chamber of Commerce for Oscoda County — brand tokens ----
+     Pulled from the seal logo (navy silhouettes, sky-blue water, green hills)
+     and the "We Need You" volunteer flyer (navy + brush green on warm paper). */
+
+  /* Navy — the seal silhouettes, ring text + headline brush lettering */
+  --navy: #1D3A5C;
+  --navy-deep: #122840;      /* darker panels, footer */
+  --navy-soft: #DCE6F0;      /* pale wash */
+
+  /* Sky/Water blue — the sky panel + the AuSable River in the logo */
+  --sky: #4FA3D9;
+  --sky-deep: #2E7DB2;       /* deeper water, hovers */
+  --sky-soft: #D4EAF7;       /* pale wash */
+
+  /* Brush green — the rolling hills + the flyer's hand-painted accents */
+  --green: #7AB33C;
+  --green-deep: #5C8F2C;     /* richer green for text + borders */
+  --green-soft: #E1EFCB;     /* pale wash */
+
+  /* Warm neutrals — the paper ground that keeps a cool palette friendly */
+  --cream: #F4F1E8;          /* main page background */
+  --paper: #FBF9F3;          /* lighter alt surface */
+  --charcoal: #26303B;       /* warm navy-charcoal — headings + body */
+  --ash: #4C5561;            /* muted body text */
+  --stone: #7C8794;          /* secondary text + labels */
+  --bone: #F4F1E8;           /* text on dark backgrounds */
+  --border: #E5DFD1;
+
+  --background: var(--cream);
+  --foreground: var(--charcoal);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* next/font variables wired up in layout.tsx */
+  --font-heading: var(--font-outfit);
+  --font-body: var(--font-nunito);
+  --font-marker: var(--font-caveat);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Tailwind v4 preflight drops the pointer cursor on buttons — put it back */
+button:not(:disabled) {
+  cursor: pointer;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Hand-painted brush script — echoes the real flyers. Accents only. */
+.font-marker {
+  font-family: var(--font-caveat), ui-rounded, cursive;
+  letter-spacing: 0;
+}
+
+/* Handwritten green accent line above headings (the flyer's marker scribbles) */
+.script-accent {
+  font-family: var(--font-caveat), cursive;
+  color: var(--green-deep);
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.script-accent-on-dark { color: var(--green); }
+
+/* Small-caps eyebrow label */
+.eyebrow {
+  font-family: var(--font-outfit), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--green-deep);
+}
+.eyebrow-on-dark { color: var(--green); }
+
+.section-padding { padding: 5.5rem 1rem; }
+@media (max-width: 768px) {
+  .section-padding { padding: 3.5rem 1rem; }
+}
+
+/* ---- Buttons ---- */
+
+/* Primary navy CTA — chunky civic button that presses into its shadow */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--bone);
+  background-color: var(--navy);
+  border: 2px solid var(--navy);
+  border-radius: 9999px;
+  padding: 0.85rem 1.9rem;
+  box-shadow: 4px 4px 0 rgba(18, 40, 64, 0.28);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.25s ease;
+}
+.btn-primary:hover {
+  background-color: var(--navy-deep);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(18, 40, 64, 0.28);
+}
+.btn-primary:active { transform: translate(4px, 4px); box-shadow: 0 0 0 rgba(0,0,0,0); }
+
+/* Brush-green CTA — the flyer's "Interested?" energy */
+.btn-green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
+  color: var(--bone);
+  background-color: var(--green-deep);
+  border: 2px solid var(--green-deep);
+  border-radius: 9999px;
+  padding: 0.85rem 1.9rem;
+  box-shadow: 4px 4px 0 rgba(92, 143, 44, 0.3);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.25s ease;
+}
+.btn-green:hover {
+  background-color: var(--green);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(92, 143, 44, 0.3);
+}
+.btn-green:active { transform: translate(4px, 4px); box-shadow: 0 0 0 rgba(0,0,0,0); }
+
+/* Outline button — low-emphasis actions */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
+  color: var(--navy);
+  background-color: transparent;
+  border: 2px solid var(--navy);
+  border-radius: 9999px;
+  padding: 0.85rem 1.7rem;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
+}
+.btn-outline:hover { background-color: var(--navy); color: var(--bone); transform: translateY(-1px); }
+/* On dark backgrounds */
+.btn-outline-cream { color: var(--bone); border-color: var(--bone); }
+.btn-outline-cream:hover { background-color: var(--bone); color: var(--navy); }
+
+/* ---- Cards ---- */
+
+/* Feature card — paper panel with a soft hairline that lifts + tints on hover */
+.card {
+  background-color: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: 1.1rem;
+  box-shadow: 0 10px 24px -18px rgba(18, 40, 64, 0.4);
+  transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sky);
+  box-shadow: 0 20px 36px -20px rgba(18, 40, 64, 0.45);
+}
+
+/* Event pill — recreates the 2026 events flyer: date lozenge + rounded bar */
+.event-pill {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  background-color: var(--paper);
+  border: 2px solid var(--navy);
+  border-radius: 9999px;
+  padding: 0.55rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+}
+.event-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -16px rgba(18, 40, 64, 0.55);
+  background-color: #fff;
+}
+.event-date {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.4rem;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--navy);
+  border-radius: 9999px;
+  line-height: 1;
+  background-color: var(--paper);
+}
+
+/* Badge / chip */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  color: var(--green-deep);
+  background-color: var(--green-soft);
+  border-radius: 9999px;
+  padding: 0.3rem 0.8rem;
+}
+.badge-sky { color: var(--sky-deep); background-color: var(--sky-soft); }
+.badge-navy { color: var(--bone); background-color: var(--navy); }
+
+/* ---- Decorative bits ---- */
+
+/* Divider: hairline with a center 4-point spark (the flyer's diamonds) */
+.divider-spark {
+  width: 6rem;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--green), transparent);
+  position: relative;
+}
+.divider-spark::after {
+  content: "✦";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--green);
+  font-size: 0.9rem;
+  background: var(--cream);
+  padding: 0 0.5rem;
+}
+.divider-spark-on-paper::after { background: var(--paper); }
+
+/* Hide scrollbars on horizontal strips */
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Subtle dotted texture */
+.dot-texture {
+  background-image: radial-gradient(var(--navy) 1.3px, transparent 1.3px);
+  background-size: 26px 26px;
+}
+
+/* Gentle float for decorative bits */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+.floaty { animation: floaty 5s ease-in-out infinite; }
+.floaty-slow { animation: floaty 7.5s ease-in-out infinite; }
+
+/* ---- Entrance animations ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; }
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up, .floaty, .floaty-slow { animation: none; opacity: 1; }
 }
