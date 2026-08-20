@@ -37,10 +37,20 @@ export default function EmailAddress({ variant = 'link', onDark = false, classNa
     return (
       <button
         onClick={copy}
-        className={`btn-primary inline-flex items-center justify-center gap-2 max-w-full break-all text-center leading-tight ${className}`}
-        aria-label="Copy email address"
+        className={`btn-primary inline-flex items-center justify-center gap-2 max-w-full whitespace-nowrap ${className}`}
+        aria-label={`Copy email address ${address}`}
+        title={address}
       >
-        {copied ? 'Copied to clipboard!' : address}
+        {copied ? (
+          'Copied to clipboard!'
+        ) : (
+          <>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Email the Chamber
+          </>
+        )}
       </button>
     );
   }

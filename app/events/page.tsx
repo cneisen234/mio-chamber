@@ -39,10 +39,7 @@ export default function Events() {
                   <span className="text-2xl font-extrabold" style={{ color: 'var(--navy)', fontFamily: 'var(--font-outfit)' }}>{e.day}</span>
                 </div>
                 <div className="flex-1 flex flex-col justify-center pr-4 py-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-lg md:text-xl leading-tight" style={{ color: 'var(--navy)' }}>{e.title}</h2>
-                    <span className="badge-sky badge">{e.season}</span>
-                  </div>
+                  <h2 className="text-lg md:text-xl leading-tight" style={{ color: 'var(--navy)' }}>{e.title}</h2>
                   <p className="text-sm mt-0.5" style={{ color: 'var(--ash)' }}>
                     {e.location}{e.note ? ` · ${e.note}` : ''}
                   </p>
