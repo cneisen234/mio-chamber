@@ -166,8 +166,7 @@ export default function Home() {
       <section className="section-padding">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-10 flex flex-col items-center">
-            <span className="eyebrow mb-3">This is us</span>
-            <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>Small time. Big impact.</h2>
+            <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>Around the county</h2>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {communityPhotos.map((img) => (
