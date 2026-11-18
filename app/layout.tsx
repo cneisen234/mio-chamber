@@ -3,6 +3,7 @@ import { Outfit, Nunito_Sans, Caveat } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { chamber } from "@/lib/chamber";
 
 // Friendly geometric sans for headings + UI labels — civic, confident, warm.
 const outfit = Outfit({
@@ -24,6 +25,8 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(chamber.siteUrl),
+  openGraph: { siteName: chamber.name, type: "website" },
   title: "Chamber of Commerce for Oscoda County — Mio, Michigan",
   description:
     "The Chamber of Commerce for Oscoda County connects visitors, businesses, and neighbors in Mio, Michigan — home of the AuSable River, Kirtland's Warbler, ORV trails, and a whole lot of small-town heart. Connect. Support. Grow.",

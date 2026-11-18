@@ -54,11 +54,11 @@ export default function Navigation() {
               onClick={() => setIsOpen(false)}
             >
               <Image
-                src="/logo.jpg"
+                src="/photos/logo.webp"
                 alt="Chamber of Commerce for Oscoda County"
                 width={448}
                 height={448}
-                className="h-11 w-11 rounded-full object-cover transition-transform group-hover:-rotate-6"
+                className="h-11 w-11 rounded-full object-cover"
                 priority
               />
               <span className="flex flex-col leading-none">

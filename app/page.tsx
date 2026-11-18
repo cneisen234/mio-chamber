@@ -1,21 +1,17 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { chamber, events2026, pillars, memberDirectory } from '@/lib/chamber';
+import { chamber, getUpcomingEvents, pillars, memberDirectory, communityPhotos } from '@/lib/chamber';
+import EventCard from '@/components/EventCard';
 
-const memberNames = memberDirectory.flatMap((g) => g.members);
+const members = memberDirectory.flatMap((g) => g.members);
 
-const featured = events2026.filter((e) =>
-  ['4th of July Parade', 'Annual Chamber Wine Tasting', 'Holiday Parade'].includes(e.title),
-);
+// Re-render hourly so past events drop off the "Coming up" list.
+export const revalidate = 3600;
 
-const community = [
-  { src: '/horse-and-carrage.jpg', alt: 'Horse-drawn wagon in the downtown Mio holiday parade at night' },
-  { src: '/large-group-of-people.jpg', alt: 'A packed room at Trivia Night in the Mio Community Center' },
-  { src: '/food.jpg', alt: 'A huge community grazing table at a chamber event' },
-  { src: '/gifts.jpg', alt: 'Raffle gift baskets lined up at the annual wine tasting' },
-];
 
 export default function Home() {
+  const featured = getUpcomingEvents().slice(0, 3);
+
   return (
     <>
       {/* ---- Hero ---- */}
@@ -35,16 +31,15 @@ export default function Home() {
             <div className="md:col-span-7">
               <p className="script-accent fade-in-up">Welcome to Oscoda County</p>
               <h1 className="mt-2 text-4xl md:text-6xl fade-in-up stagger-1" style={{ color: 'var(--navy)' }}>
-                The friendly front porch of{' '}
+                The Chamber of Commerce for{' '}
                 <span style={{ color: 'var(--green-deep)' }}>Mio, Michigan</span>.
               </h1>
               <p className="mt-6 text-lg md:text-xl max-w-xl fade-in-up stagger-2" style={{ color: 'var(--ash)' }}>
-                {chamber.blurb} From the AuSable River to Main Street, we help visitors,
-                businesses, and neighbors connect.
+                {chamber.blurb}
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-4 fade-in-up stagger-3">
                 <Link href="/explore" className="btn-primary text-base">Explore the County</Link>
-                <Link href="/events" className="btn-outline text-base">See 2026 Events</Link>
+                <Link href="/events" className="btn-outline text-base">See Upcoming Events</Link>
               </div>
               <p className="mt-8 font-marker text-4xl fade-in-up stagger-4" style={{ color: 'var(--green-deep)' }}>
                 {chamber.tagline}
@@ -58,11 +53,11 @@ export default function Home() {
                   style={{ background: 'radial-gradient(circle, var(--sky) 0%, transparent 70%)' }}
                 />
                 <Image
-                  src="/logo.jpg"
+                  src="/photos/logo.webp"
                   alt="Chamber of Commerce for Oscoda County seal"
                   width={448}
                   height={448}
-                  className="relative w-64 md:w-80 h-auto rounded-full shadow-xl floaty-slow"
+                  className="relative w-64 md:w-80 h-auto rounded-full shadow-xl"
                   priority
                 />
               </div>
@@ -75,9 +70,8 @@ export default function Home() {
       <section className="section-padding" style={{ backgroundColor: 'var(--paper)' }}>
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-12 flex flex-col items-center">
-            <span className="eyebrow mb-3">Who we&apos;re here for</span>
             <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
-              Two neighbors who need each other
+              Who we&apos;re here for
             </h2>
             <div className="divider-spark divider-spark-on-paper mt-5" />
           </div>
@@ -93,7 +87,6 @@ export default function Home() {
               </div>
               <h3 className="text-2xl mb-3" style={{ color: 'var(--navy)' }}>Just visiting?</h3>
               <p className="leading-relaxed mb-6" style={{ color: 'var(--ash)' }}>
-                Come for the river, the trails, and the birds — stay for the small-town welcome.
                 We&apos;ll point you to the best places to paddle, ride, eat, and explore.
               </p>
               <Link href="/explore" className="btn-primary mt-auto self-start text-sm">Plan your trip</Link>
@@ -110,7 +103,7 @@ export default function Home() {
               <h3 className="text-2xl mb-3" style={{ color: 'var(--navy)' }}>Own a business?</h3>
               <p className="leading-relaxed mb-6" style={{ color: 'var(--ash)' }}>
                 We celebrate your grand openings, send visitors your way, and bring the
-                whole county&apos;s business community together. Membership keeps Mio strong.
+                whole county&apos;s business community together.
               </p>
               <Link href="/membership" className="btn-green mt-auto self-start text-sm">Join the Chamber</Link>
             </div>
@@ -124,27 +117,22 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
               <span className="eyebrow mb-2 block">Mark your calendar</span>
-              <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>Coming up in 2026</h2>
+              <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>Coming up</h2>
             </div>
             <Link href="/events" className="btn-outline text-sm self-start sm:self-auto">All events</Link>
           </div>
 
-          <div className="grid gap-4">
-            {featured.map((e) => (
-              <div key={e.title} className="event-pill">
-                <div className="event-date">
-                  <span className="text-xs font-bold tracking-wider" style={{ color: 'var(--green-deep)', fontFamily: 'var(--font-outfit)' }}>{e.month}</span>
-                  <span className="text-2xl font-extrabold" style={{ color: 'var(--navy)', fontFamily: 'var(--font-outfit)' }}>{e.day}</span>
-                </div>
-                <div className="flex-1 flex flex-col justify-center pr-4">
-                  <h3 className="text-lg md:text-xl leading-tight" style={{ color: 'var(--navy)' }}>{e.title}</h3>
-                  <p className="text-sm" style={{ color: 'var(--ash)' }}>
-                    {e.location}{e.note ? ` · ${e.note}` : ''}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          {featured.length > 0 ? (
+            <div className="grid gap-4">
+              {featured.map((e) => (
+                <EventCard key={e.date + e.title} event={e} />
+              ))}
+            </div>
+          ) : (
+            <p className="text-lg" style={{ color: 'var(--ash)' }}>
+              New events are on the way. Check back soon.
+            </p>
+          )}
         </div>
       </section>
 
@@ -157,10 +145,6 @@ export default function Home() {
               It&apos;s all in the seal
             </h2>
             <div className="divider-spark divider-spark-on-paper mt-5" />
-            <p className="mt-5 text-lg max-w-2xl" style={{ color: 'var(--ash)' }}>
-              Our logo tells you everything you need to know about Oscoda County — the river,
-              the trails, the birds, and the big north woods.
-            </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -186,9 +170,9 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>Small time. Big impact.</h2>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {community.map((img) => (
+            {communityPhotos.map((img) => (
               <div key={img.src} className="relative aspect-square rounded-2xl overflow-hidden shadow-md">
-                <Image src={img.src} alt={img.alt} fill className="object-cover transition-transform duration-500 hover:scale-105" sizes="(max-width: 1024px) 50vw, 25vw" />
+                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 25vw" />
               </div>
             ))}
           </div>
@@ -199,23 +183,30 @@ export default function Home() {
       <section className="section-padding" style={{ backgroundColor: 'var(--paper)' }}>
         <div className="container mx-auto max-w-5xl text-center">
           <span className="eyebrow mb-3 block">Proud to represent</span>
-          <h2 className="text-3xl md:text-4xl mb-3" style={{ color: 'var(--navy)' }}>
-            The businesses that make Mio, Mio
+          <h2 className="text-3xl md:text-4xl mb-8" style={{ color: 'var(--navy)' }}>
+            Our members &amp; supporters
           </h2>
-          <p className="text-lg mb-8 max-w-2xl mx-auto" style={{ color: 'var(--ash)' }}>
-            From the shops downtown to the outfitters on the river, our members and
-            supporters are the heart of Oscoda County.
-          </p>
           <div className="flex flex-wrap justify-center gap-2.5">
-            {memberNames.map((name) => (
-              <span
-                key={name}
-                className="px-4 py-2 rounded-full text-sm font-semibold"
-                style={{ backgroundColor: 'var(--cream)', color: 'var(--navy)', border: '1.5px solid var(--border)' }}
-              >
-                {name}
-              </span>
-            ))}
+            {members.map((m) => {
+              const pillClass = 'px-4 py-2 rounded-full text-sm font-semibold';
+              const pillStyle = { backgroundColor: 'var(--cream)', color: 'var(--navy)', border: '1.5px solid var(--border)' };
+              return m.url ? (
+                <a
+                  key={m.name}
+                  href={m.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${pillClass} hover:underline`}
+                  style={pillStyle}
+                >
+                  {m.name}
+                </a>
+              ) : (
+                <span key={m.name} className={pillClass} style={pillStyle}>
+                  {m.name}
+                </span>
+              );
+            })}
           </div>
           <div className="mt-9">
             <Link href="/membership" className="btn-primary text-sm">See all members &amp; join</Link>
@@ -236,8 +227,8 @@ export default function Home() {
               A few hours can make a big difference
             </h2>
             <p className="text-lg mb-8" style={{ color: 'var(--bone)', opacity: 0.85 }}>
-              The chamber runs on neighbors who care. Greet visitors, help with events, or
-              lend a hand around the office — on a schedule that works for you.
+              Answer phones, greet visitors, help with events, or lend a hand around the
+              office — on a schedule that works for you.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/volunteer" className="btn-green text-base">Become a volunteer</Link>

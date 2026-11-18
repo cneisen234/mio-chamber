@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { chamber } from '@/lib/chamber';
-import EmailAddress from './EmailAddress';
 
 export default function Footer() {
   return (
@@ -22,7 +21,7 @@ export default function Footer() {
           <div className="md:col-span-5">
             <div className="flex items-center gap-3 mb-4">
               <Image
-                src="/logo.jpg"
+                src="/photos/logo.webp"
                 alt="Chamber of Commerce for Oscoda County"
                 width={448}
                 height={448}
@@ -53,7 +52,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               {[
                 { href: '/explore', label: 'Things to Do' },
-                { href: '/events', label: '2026 Events' },
+                { href: '/events', label: 'Upcoming Events' },
                 { href: '/membership', label: 'Join the Chamber' },
                 { href: '/volunteer', label: 'Volunteer' },
                 { href: '/about', label: 'About Us' },
@@ -83,7 +82,6 @@ export default function Footer() {
                   {chamber.phone}
                 </a>
               </p>
-              <EmailAddress onDark />
               <p>
                 <a
                   href={chamber.facebook}

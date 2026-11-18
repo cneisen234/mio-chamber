@@ -1,12 +1,11 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import { chamber, memberBenefits, memberDirectory } from '@/lib/chamber';
-import EmailAddress from '@/components/EmailAddress';
 
 export const metadata: Metadata = {
   title: 'Membership — Join the Oscoda County Chamber of Commerce',
   description:
     'Join the Chamber of Commerce for Oscoda County. We promote member businesses to visitors and neighbors, celebrate your milestones, and keep Mio, Michigan connected and growing.',
+  alternates: { canonical: '/membership' },
 };
 
 export default function Membership() {
@@ -25,8 +24,8 @@ export default function Membership() {
           </h1>
           <div className="divider-spark mt-6" />
           <p className="mt-6 text-lg max-w-2xl" style={{ color: 'var(--ash)' }}>
-            When you join the Chamber of Commerce for Oscoda County, you&apos;re not just paying
-            dues — you&apos;re putting your business on the map and helping the whole county grow.
+            The Chamber helps promote Oscoda County&apos;s businesses and events, and we celebrate
+            our members&apos; grand openings on our Facebook page.
           </p>
         </div>
       </section>
@@ -61,8 +60,8 @@ export default function Membership() {
             <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>Our members &amp; supporters</h2>
             <div className="divider-spark mt-5" />
             <p className="mt-5 text-lg max-w-2xl" style={{ color: 'var(--ash)' }}>
-              A sampling of the businesses and organizations that help make Oscoda County
-              go — from the shops downtown to the folks who sponsor our fireworks.
+              The businesses and organizations that help make Oscoda County go, from the
+              shops downtown to the folks who sponsor our fireworks.
             </p>
           </div>
 
@@ -74,9 +73,26 @@ export default function Membership() {
                 </h3>
                 <ul className="space-y-2.5">
                   {group.members.map((m) => (
-                    <li key={m} className="flex items-start gap-2.5" style={{ color: 'var(--ash)' }}>
+                    <li key={m.name} className="flex items-start gap-2.5" style={{ color: 'var(--ash)' }}>
                       <span className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: 'var(--sky)' }} />
-                      <span className="leading-snug">{m}</span>
+                      <span className="leading-snug">
+                        {m.url ? (
+                          <a
+                            href={m.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold hover:underline"
+                            style={{ color: 'var(--sky-deep)' }}
+                          >
+                            {m.name}
+                          </a>
+                        ) : (
+                          m.name
+                        )}
+                        {m.note && (
+                          <span className="text-sm" style={{ color: 'var(--stone)' }}> · {m.note}</span>
+                        )}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -101,9 +117,9 @@ export default function Membership() {
           </div>
           <div className="grid sm:grid-cols-3 gap-6">
             {[
-              { step: 'Reach out', body: 'Call, email, or message us on Facebook and tell us about your business.' },
+              { step: 'Reach out', body: 'Call us or message us on Facebook and tell us about your business.' },
               { step: 'Get set up', body: "We'll walk you through membership and add you to the chamber family." },
-              { step: 'Get promoted', body: 'We start sending visitors and neighbors your way — and celebrating your wins.' },
+              { step: 'Get promoted', body: 'We start sending visitors and neighbors your way.' },
             ].map((s, i) => (
               <div key={s.step} className="text-center">
                 <div className="w-14 h-14 mx-auto mb-4 rounded-full flex items-center justify-center text-2xl font-extrabold" style={{ backgroundColor: 'var(--green-soft)', color: 'var(--green-deep)', fontFamily: 'var(--font-outfit)' }}>
@@ -122,14 +138,13 @@ export default function Membership() {
         <div className="container mx-auto max-w-2xl text-center flex flex-col items-center">
           <h2 className="text-3xl md:text-4xl mb-4" style={{ color: 'var(--navy)' }}>Ready to join?</h2>
           <p className="text-lg mb-8" style={{ color: 'var(--ash)' }}>
-            Membership is handled personally — the way things work in a small town. Get in
+            Membership is handled personally. Get in
             touch and we&apos;ll take it from there.
           </p>
           <div className="card p-8 w-full flex flex-col items-center gap-4">
-            <EmailAddress variant="button" />
-            <p style={{ color: 'var(--ash)' }}>or call us at{' '}
-              <a href={chamber.phoneHref} className="font-semibold hover:underline" style={{ color: 'var(--navy)' }}>{chamber.phone}</a>
-            </p>
+            <a href={chamber.phoneHref} className="btn-primary text-base">
+              Call {chamber.phone}
+            </a>
             <a
               href={chamber.facebook}
               target="_blank"

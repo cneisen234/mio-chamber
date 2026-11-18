@@ -1,6 +1,6 @@
 // Central source of truth for the Chamber of Commerce for Oscoda County.
-// NOTE: confirm all facts with the chamber before launch — some details are
-// pulled from public listings and their Facebook page.
+//
+// Contact details verified November 2026.
 
 export const chamber = {
   name: "Chamber of Commerce for Oscoda County",
@@ -10,12 +10,12 @@ export const chamber = {
   blurb:
     "We're here for anyone visiting or living in Oscoda County — helping promote the businesses and events that make this place worth calling home.",
 
+  // Production domain — used for metadata, canonical URLs, sitemap & robots.
+  siteUrl: "https://oscodacountychamber.com",
+
+  // Listed on the chamber's Facebook page and on its November 2026 parade flyer.
   phone: "(989) 826-3331",
   phoneHref: "tel:+19898263331",
-
-  // Bot-resistant email is assembled at runtime — see components/EmailAddress.tsx
-  emailUser: "chamber",
-  emailDomain: "oscodacountymi.org",
 
   address: "201 S Morenci Ave",
   poBox: "P.O. Box 670",
@@ -31,69 +31,52 @@ export const chamber = {
   facebookLabel: "Oscoda County Chamber of Commerce",
 } as const;
 
-// ---- 2026 events (from the chamber's "2026 Events" flyer) ----
-// Sorted chronologically. `month`/`day` drive the flyer-style date lozenge.
+// ---- Upcoming events ----
+// `date` is the event day (YYYY-MM-DD). Pages hide an event once its day has
+// passed, so keep this list in date order and add new events as they're set.
 export type ChamberEvent = {
-  month: string;
-  day: string;
+  date: string;
   title: string;
   location: string;
   note?: string;
-  season: "Winter" | "Spring" | "Summer" | "Fall";
 };
 
-export const events2026: ChamberEvent[] = [
+export const upcomingEvents: ChamberEvent[] = [
   {
-    month: "FEB",
-    day: "28",
-    title: "Trivia Night",
-    location: "Mio Community Center",
-    season: "Winter",
-  },
-  {
-    month: "JUL",
-    day: "4",
-    title: "4th of July Parade",
+    date: "2026-11-28",
+    title: "Oscoda County Light Parade",
     location: "Downtown Mio",
-    note: "Fireworks over Mio Pond at dusk",
-    season: "Summer",
+    note: "Parade at 6:00 PM, Santa at the Chamber 4:00 to 5:30 PM",
   },
   {
-    month: "SEP",
-    day: "4–7",
-    title: "Labor Day Bash",
-    location: "Luzerne",
-    season: "Summer",
+    date: "2027-01-16",
+    title: "Puzzle Palooza",
+    location: "305 E 9th St, Mio",
+    note: "5:30 PM",
   },
-  {
-    month: "OCT",
-    day: "31",
-    title: "Trick-or-Treating in Mio",
-    location: "Downtown Mio",
-    note: "5:00 – 7:00 PM",
-    season: "Fall",
-  },
-  {
-    month: "NOV",
-    day: "14",
-    title: "Annual Chamber Wine Tasting",
-    location: "Mio Community Center",
-    season: "Fall",
-  },
-  {
-    month: "NOV",
-    day: "28",
-    title: "Holiday Parade",
-    location: "Downtown Mio",
-    season: "Fall",
-  },
-  {
-    month: "DEC",
-    day: "31",
-    title: "New Year's Eve Murder Mystery",
-    location: "Moose Lodge",
-    season: "Winter",
-  },
+];
+
+/** Events whose day hasn't passed yet (evaluated in Michigan time). */
+export function getUpcomingEvents(now: Date = new Date()): ChamberEvent[] {
+  const today = now.toLocaleDateString("en-CA", { timeZone: "America/Detroit" }); // YYYY-MM-DD
+  return upcomingEvents.filter((e) => e.date >= today);
+}
+
+/** Month + day for the flyer-style date lozenge. */
+export function eventDateParts(date: string) {
+  const [y, m, d] = date.split("-").map(Number);
+  const month = new Date(Date.UTC(y, m - 1, d))
+    .toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })
+    .toUpperCase();
+  return { month, day: String(d) };
+}
+
+// ---- Community photos (Home + About) ----
+export const communityPhotos = [
+  { src: "/photos/parade-wagon.webp", alt: "A horse-drawn wagon covered in holiday lights in a nighttime parade" },
+  { src: "/photos/community-hall.webp", alt: "A full room of people seated at tables in a community hall" },
+  { src: "/photos/grazing-table.webp", alt: "A long grazing table of meats, cheeses, crackers and vegetables" },
+  { src: "/photos/gift-baskets.webp", alt: "Wrapped gift baskets lined up on a table under paper lanterns" },
 ];
 
 // ---- The four pillars of the seal logo = the outdoor draw of Oscoda County ----
@@ -109,93 +92,108 @@ export const pillars: Pillar[] = [
     id: "river",
     title: "The AuSable River",
     blurb:
-      "World-class paddling, floats, and trout fishing wind right through the county. Launch a kayak, cast a line, or just watch the water go by from Mio Pond.",
+      "Paddling, floats, and trout fishing wind right through the county. Launch a kayak, cast a line, or just watch the water go by from Mio Pond.",
     accentVar: "var(--sky-deep)",
   },
   {
     id: "trails",
     title: "ORV & ATV Trails",
     blurb:
-      "Hundreds of miles of trail thread the Huron National Forest. Ride out of town in the morning and be back for dinner — Mio is trail-town headquarters.",
+      "Hundreds of miles of trail thread the Huron National Forest, with ORV routes running right out of Mio.",
     accentVar: "var(--green-deep)",
   },
   {
     id: "birding",
     title: "Kirtland's Warbler & Birding",
     blurb:
-      "One of the rarest songbirds on Earth nests in our jack pines. Guided tours run each spring from the Mio Ranger District — birders travel the world to see it here.",
+      "One of the rarest songbirds in North America nests in our jack pines. The Mio Ranger District runs guided tours to find it.",
     accentVar: "var(--navy)",
   },
   {
     id: "hunting",
     title: "Hunting & the North Woods",
     blurb:
-      "Deer camp is a way of life up here. Public land, big woods, and a whole season's worth of tradition — plus Amish country shops in Mio and Fairview.",
+      "Public land and big woods for deer season, plus Amish country shops in Mio and Fairview.",
     accentVar: "var(--sky-deep)",
   },
 ];
 
 // ---- Member directory ----
-// A representative list drawn from the chamber's own event sponsors and known
-// local businesses in Mio & Oscoda County. NOTE: verify membership status and
-// add/remove businesses with the chamber before launch — this is a starting point.
-export type MemberCategory = { category: string; members: string[] };
+// Members, sponsors & supporters. Sources: the chamber's 2026 Facebook posts
+// (4th of July fireworks sponsor thank-you, Halloween thank-you, grand-opening
+// shout-outs) plus the businesses on the original chamber listing.
+// Link rule: the business's own website if it has one, otherwise its Facebook
+// page, otherwise no link. Every link below was opened and confirmed in Nov 2026.
+export type Member = { name: string; url?: string; note?: string };
+export type MemberCategory = { category: string; members: Member[] };
 
 export const memberDirectory: MemberCategory[] = [
   {
-    category: "Dining & Grocery",
+    category: "Dining, Drinks & Grocery",
     members: [
-      "The RiverHouse",
-      "AuSable River Restaurant",
-      "Shayne's Place",
-      "Fairview Food Market",
-      "Soady Poppers",
-      "Big Poppa's Kettle Corn",
+      { name: "The River House Kitchen & Cocktails", url: "https://theriverhousemio.com/" },
+      { name: "AuSable River Restaurant", url: "https://www.facebook.com/p/AuSable-River-Restaurant-100051290900890/" },
+      { name: "DeerCamp Mio Coffee", url: "https://www.facebook.com/DEERCAMPMIO/" },
+      { name: "Soady Poppers", url: "https://www.soadypoppers.com/", note: "Fairview" },
+      { name: "Big Poppa's Kettle Corn", url: "https://www.soadypoppers.com/big-poppas", note: "Fairview" },
+      { name: "Fairview Food Market", url: "https://www.fairviewfoodmarket.com/", note: "Fairview" },
+      { name: "Family Fare", url: "https://www.shopfamilyfare.com/" },
     ],
   },
   {
     category: "Outdoors, Recreation & Lodging",
     members: [
-      "AuSable River Outfitters",
-      "Northern Sporting Goods",
-      "Hinchman Acres Resort",
-      "AuSable Valley Inn",
-      "North Star Resort & Campground",
+      { name: "AuSable River Outfitters", url: "https://www.ausableriveroutfitters.com/" },
+      { name: "Northern Sporting Goods" },
+      { name: "Hinchman Acres Resort", url: "https://hinchman.com/" },
+      { name: "AuSable Valley Inn", url: "https://ausablevalleyinn.com/" },
+      { name: "North Star Resort & Campground", url: "https://northstarresort.wixsite.com/funupnorth" },
+      { name: "Shayne's Place Motel & Cabins", url: "https://www.shaynesplace.com/" },
     ],
   },
   {
     category: "Shops & Antiques",
     members: [
-      "Granny's Antiques",
-      "Perry Creek Rustics",
-      "Lands of Nostalgia",
-      "Mio Flea Market",
+      { name: "Granny's Antiques" },
+      { name: "Perry Creek Rustics", url: "https://www.facebook.com/PerryCreekWoodworkingRusticSlabTables/" },
+      { name: "Lands of Nostalgia", url: "https://www.landsofnostalgia.com/" },
+      { name: "Mio Flea Market", url: "https://www.facebook.com/p/Mio-Flea-Market-100063602441237/" },
     ],
   },
   {
     category: "Services & Trades",
     members: [
-      "Woodhaven Log & Lumber",
-      "Mio Parts City",
-      "Mio Mini Storage",
-      "Mio Squirt Scrub",
+      { name: "WoodHaven Log & Lumber", url: "https://www.woodhavenlog.com/" },
+      { name: "Mio Parts City", url: "https://www.partscityauto.com/store/386" },
+      { name: "Mio Mini Storage", url: "https://www.mioministorage.com/" },
+      { name: "Squirt N Scrub", url: "https://www.facebook.com/squirt.scrub/" },
+      { name: "Sit & Spin", url: "https://www.facebook.com/pages/Sit-Spin/170457842968656/" },
+      { name: "The Cutting Castle", url: "https://www.facebook.com/p/The-Cutting-Castle-100063545412554/" },
     ],
   },
   {
     category: "Professional & Financial",
     members: [
-      "Mio State Wide Real Estate",
-      "Kirtland Agency",
-      "Mio Family Dentistry",
-      "HPC Credit Union",
+      {
+        name: "H & R Block of Mio",
+        url: "https://www.hrblock.com/tax-offices/local/michigan-tax-preparation/mio-tax-professionals/",
+      },
+      { name: "State Wide Real Estate of Mio", url: "https://statewidemio.com/" },
+      { name: "The Kirtland Agency", url: "https://www.kirtlandagency.com/" },
+      { name: "Mio Family Dentistry", url: "https://www.miofamilydentistry.com/" },
+      { name: "HPC Credit Union", url: "https://hpccu.com/" },
+      { name: "Kindling Digital", url: "https://www.kindlingdigital.org/" },
     ],
   },
   {
     category: "Community & Civic",
     members: [
-      "Mio Lions Club",
-      "Mio Moose Lodge",
-      "Castle Mio — Women of the Moose",
+      { name: "Mio Lions Club", url: "https://e-clubhouse.org/sites/mio/" },
+      { name: "Mio Moose Lodge #1035", url: "https://www.mooseintl.org/location/1035-mio/" },
+      { name: "Mio Women of the Moose" },
+      { name: "Big Creek Township", url: "https://bigcreektownship.com/", note: "Luzerne" },
+      { name: "Red, White & Blue Collar Festival", url: "https://www.facebook.com/redwhiteandbluecollarfestival/" },
+      { name: "Redrum Motorcycle Club — AuSable Valley", url: "https://redrummc.com/" },
     ],
   },
 ];
@@ -204,11 +202,11 @@ export const memberDirectory: MemberCategory[] = [
 export const memberBenefits = [
   {
     title: "We send people your way",
-    body: "New neighbors and out-of-town visitors ask us where to go — and we point them to member businesses first.",
+    body: "New neighbors and out-of-town visitors ask us where to go, and we point them to member businesses.",
   },
   {
     title: "Featured on our Facebook",
-    body: "Grand openings, new products, and milestones get celebrated to a following that actually lives and shops here.",
+    body: "We celebrate member grand openings and milestones on our Facebook page, followed by more than 2,000 people.",
   },
   {
     title: "A seat at the table",
@@ -216,6 +214,6 @@ export const memberBenefits = [
   },
   {
     title: "Stronger together",
-    body: "A rising tide lifts every storefront. Membership keeps the whole county's business community connected.",
+    body: "Membership keeps the whole county's business community connected.",
   },
 ];

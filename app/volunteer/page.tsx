@@ -1,8 +1,6 @@
-import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { chamber } from '@/lib/chamber';
-import EmailAddress from '@/components/EmailAddress';
 
 export const metadata: Metadata = {
   title: 'Volunteer — Oscoda County Chamber of Commerce',
@@ -70,13 +68,13 @@ export default function Volunteer() {
               </p>
             </div>
             <div className="md:col-span-5 flex justify-center">
-              <div className="rounded-2xl overflow-hidden shadow-2xl border-2" style={{ borderColor: 'rgba(122,179,60,0.4)' }}>
+              <div className="relative w-56 md:w-64 aspect-[2/3] rounded-2xl overflow-hidden shadow-2xl border-2" style={{ borderColor: 'rgba(122,179,60,0.4)' }}>
                 <Image
-                  src="/volinteer.jpg"
+                  src="/photos/volunteer-flyer.webp"
                   alt="We Need You — become a Chamber volunteer flyer"
-                  width={1024}
-                  height={1536}
-                  className="w-56 md:w-64 h-auto"
+                  fill
+                  sizes="(min-width: 768px) 16rem, 14rem"
+                  className="object-cover"
                 />
               </div>
             </div>
@@ -150,9 +148,6 @@ export default function Volunteer() {
             <a href={chamber.facebook} target="_blank" rel="noopener noreferrer" className="btn-outline btn-outline-cream text-base">
               Message on Facebook
             </a>
-          </div>
-          <div className="mt-6">
-            <EmailAddress onDark />
           </div>
         </div>
       </section>

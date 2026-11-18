@@ -13,7 +13,7 @@ const seasons = [
     name: 'Spring',
     accent: 'var(--green-deep)',
     items: [
-      "Kirtland's Warbler tours from the Mio Ranger District (mid-May–June)",
+      "Kirtland's Warbler tours from the Mio Ranger Station",
       'Trout opener on the AuSable River',
       'Morel hunting in the jack pines',
       'Birding & wildflowers in the Huron National Forest',
@@ -72,7 +72,7 @@ export default function Explore() {
           <div className="divider-spark mt-6" />
           <p className="mt-6 text-lg max-w-2xl" style={{ color: 'var(--ash)' }}>
             Deep in the AuSable River Valley and the heart of the Huron National Forest,
-            Mio is a four-season basecamp for the outdoors — and a genuinely rare bird.
+            Mio is a four-season basecamp for the outdoors.
           </p>
         </div>
       </section>
@@ -100,20 +100,19 @@ export default function Explore() {
               className="absolute top-0 right-0 w-56 h-56 rounded-full opacity-10 blur-2xl pointer-events-none"
               style={{ background: 'radial-gradient(circle, var(--green) 0%, transparent 70%)' }}
             />
-            <span className="badge mb-4">Only in Michigan&apos;s jack pines</span>
+            <span className="badge mb-4">Nests in our jack pines</span>
             <h2 className="text-2xl md:text-3xl mb-4" style={{ color: 'var(--navy)' }}>
               See a bird found almost nowhere else on Earth
             </h2>
             <p className="text-lg leading-relaxed mb-4" style={{ color: 'var(--ash)' }}>
-              The Kirtland&apos;s Warbler nests in only a handful of places worldwide — and Oscoda
-              County is one of them. Each spring, guided tours head out from the{' '}
+              The Kirtland&apos;s Warbler nests in only a handful of places worldwide, and Oscoda
+              County is one of them. The{' '}
               <strong style={{ color: 'var(--navy)' }}>Mio Ranger District</strong> of the
-              Huron-Manistee National Forest to find them. Birders fly in from around the world;
-              for us, it&apos;s right down the road.
+              Huron-Manistee National Forests runs guided tours to find them.
             </p>
             <p className="text-sm" style={{ color: 'var(--stone)' }}>
-              Tours typically run mid-May through June. Confirm current dates with the Mio Ranger
-              District before you go.
+              The 2026 tours ran daily May 15 to 31 and needed a reservation. For next season&apos;s
+              dates, call the Mio Ranger District at (989) 826-3252.
             </p>
           </div>
         </div>

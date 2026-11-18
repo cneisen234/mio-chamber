@@ -173,7 +173,9 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 10px 24px -18px rgba(18, 40, 64, 0.4);
   transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
 }
-.card:hover {
+/* Only cards that are links react to hover */
+a.card:hover,
+a.card:focus-visible {
   transform: translateY(-4px);
   border-color: var(--sky);
   box-shadow: 0 20px 36px -20px rgba(18, 40, 64, 0.45);
@@ -190,7 +192,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.55rem;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
 }
-.event-pill:hover {
+a.event-pill:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 24px -16px rgba(18, 40, 64, 0.55);
   background-color: #fff;
@@ -258,14 +260,6 @@ h1, h2, h3, h4, h5, h6 {
   background-size: 26px 26px;
 }
 
-/* Gentle float for decorative bits */
-@keyframes floaty {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(3deg); }
-}
-.floaty { animation: floaty 5s ease-in-out infinite; }
-.floaty-slow { animation: floaty 7.5s ease-in-out infinite; }
-
 /* ---- Entrance animations ---- */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(20px); }
@@ -280,5 +274,5 @@ h1, h2, h3, h4, h5, h6 {
 .stagger-5 { animation-delay: 0.5s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade-in-up, .floaty, .floaty-slow { animation: none; opacity: 1; }
+  .fade-in-up { animation: none; opacity: 1; }
 }
