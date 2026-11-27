@@ -25,7 +25,7 @@ export const chamber = {
     "https://www.google.com/maps/search/?api=1&query=Chamber+of+Commerce+for+Oscoda+County+201+S+Morenci+Ave+Mio+MI+48647",
   // Keyless embeddable map (works in an <iframe> without a Google API key)
   mapsEmbed:
-    "https://www.google.com/maps?q=201+S+Morenci+Ave,+Mio,+MI+48647&output=embed",
+    "https://www.google.com/maps?q=Chamber+of+Commerce+for+Oscoda+County,+201+S+Morenci+Ave,+Mio,+MI+48647&output=embed",
 
   facebook: "https://www.facebook.com/100064939951837",
   facebookLabel: "Oscoda County Chamber of Commerce",
