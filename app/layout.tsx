@@ -26,6 +26,8 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   metadataBase: new URL(chamber.siteUrl),
+  applicationName: chamber.name,
+  appleWebApp: { title: chamber.shortName },
   openGraph: { siteName: chamber.name, type: "website" },
   title: "Chamber of Commerce for Oscoda County — Mio, Michigan",
   description:
