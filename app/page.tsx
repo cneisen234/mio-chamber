@@ -58,7 +58,7 @@ export default function Home() {
                   width={448}
                   height={448}
                   className="relative w-64 md:w-80 h-auto rounded-full shadow-xl"
-                  priority
+                  loading="eager"
                 />
               </div>
             </div>
@@ -80,7 +80,7 @@ export default function Home() {
             {/* Visitors */}
             <div className="card p-8 flex flex-col">
               <div className="w-14 h-14 rounded-full flex items-center justify-center mb-5" style={{ backgroundColor: 'var(--sky-soft)' }}>
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--sky-deep)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--sky-deep)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 21s-7-5.4-7-11a7 7 0 0114 0c0 5.6-7 11-7 11z" />
                   <circle cx="12" cy="10" r="2.5" />
                 </svg>
@@ -95,7 +95,7 @@ export default function Home() {
             {/* Businesses */}
             <div className="card p-8 flex flex-col">
               <div className="w-14 h-14 rounded-full flex items-center justify-center mb-5" style={{ backgroundColor: 'var(--green-soft)' }}>
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M3 9l1-4h16l1 4M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9M4 9h16" />
                   <path d="M9 20v-6h6v6" />
                 </svg>
@@ -214,7 +214,7 @@ export default function Home() {
       </section>
 
       {/* ---- Volunteer banner ---- */}
-      <section className="relative overflow-hidden" style={{ backgroundColor: 'var(--navy)' }}>
+      <section className="band-navy relative overflow-hidden" style={{ backgroundColor: 'var(--navy)' }}>
         <div
           className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl pointer-events-none"
           style={{ background: 'radial-gradient(circle, var(--green) 0%, transparent 70%)', transform: 'translate(30%, -30%)' }}

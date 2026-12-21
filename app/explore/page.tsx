@@ -147,7 +147,7 @@ export default function Explore() {
       </section>
 
       {/* CTA */}
-      <section className="section-padding text-center" style={{ backgroundColor: 'var(--navy)' }}>
+      <section className="band-navy section-padding text-center" style={{ backgroundColor: 'var(--navy)' }}>
         <div className="container mx-auto max-w-2xl flex flex-col items-center">
           <h2 className="text-3xl md:text-4xl mb-4" style={{ color: 'var(--bone)' }}>
             Planning a visit?

@@ -46,9 +46,9 @@ export default function Footer() {
 
           {/* Explore */}
           <div className="md:col-span-3">
-            <h4 className="text-sm font-bold uppercase tracking-[0.16em] mb-4" style={{ color: 'var(--bone)' }}>
+            <h2 className="text-sm font-bold uppercase tracking-[0.16em] mb-4" style={{ color: 'var(--bone)' }}>
               Explore
-            </h4>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               {[
                 { href: '/explore', label: 'Things to Do' },
@@ -69,9 +69,9 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="md:col-span-4">
-            <h4 className="text-sm font-bold uppercase tracking-[0.16em] mb-4" style={{ color: 'var(--bone)' }}>
+            <h2 className="text-sm font-bold uppercase tracking-[0.16em] mb-4" style={{ color: 'var(--bone)' }}>
               Get in Touch
-            </h4>
+            </h2>
             <div className="space-y-2.5 text-sm" style={{ color: 'var(--bone)', opacity: 0.85 }}>
               <p>
                 {chamber.address}<br />

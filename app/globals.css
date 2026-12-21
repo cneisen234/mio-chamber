@@ -12,12 +12,14 @@
 
   /* Sky/Water blue — the sky panel + the AuSable River in the logo */
   --sky: #4FA3D9;
-  --sky-deep: #2E7DB2;       /* deeper water, hovers */
+  --sky-deep: #2E7DB2;       /* deeper water, hovers + large/decorative use */
+  --sky-ink: #246391;        /* darkest water blue — small text on light + soft washes (AA 4.5:1) */
   --sky-soft: #D4EAF7;       /* pale wash */
 
   /* Brush green — the rolling hills + the flyer's hand-painted accents */
   --green: #7AB33C;
-  --green-deep: #5C8F2C;     /* richer green for text + borders */
+  --green-deep: #5C8F2C;     /* richer green for borders + large/decorative use */
+  --green-ink: #477320;      /* darkest green — small text on light + the green CTA (AA 4.5:1) */
   --green-soft: #E1EFCB;     /* pale wash */
 
   /* Warm neutrals — the paper ground that keeps a cool palette friendly */
@@ -25,7 +27,7 @@
   --paper: #FBF9F3;          /* lighter alt surface */
   --charcoal: #26303B;       /* warm navy-charcoal — headings + body */
   --ash: #4C5561;            /* muted body text */
-  --stone: #7C8794;          /* secondary text + labels */
+  --stone: #5E6874;          /* secondary text + labels (darkened for AA 4.5:1 on cream/paper) */
   --bone: #F4F1E8;           /* text on dark backgrounds */
   --border: #E5DFD1;
 
@@ -46,6 +48,47 @@
 button:not(:disabled) {
   cursor: pointer;
 }
+
+/* ---- Keyboard focus (WCAG 2.4.7): a visible branded ring on every focusable
+   element. Navy reads on the light pages; the dark navy bands, the footer and
+   the phone menu flip the ring to sky so it never disappears into the fill. ---- */
+a[href]:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+.band-navy a:focus-visible,
+.band-navy button:focus-visible,
+footer a[href]:focus-visible, /* [href] so this outranks a[href]:focus-visible above */
+footer button:focus-visible,
+.nav-overlay a:focus-visible,
+.nav-overlay button:focus-visible {
+  outline-color: var(--sky);
+}
+
+/* Skip link: the first focusable element, hidden until focused (WCAG 2.4.1) */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 0;
+  z-index: 60;
+  transform: translateY(-130%);
+  padding: 0.7rem 1.3rem;
+  border-radius: 0 0 12px 12px;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
+  color: var(--bone);
+  background-color: var(--navy);
+  box-shadow: 0 6px 16px -6px rgba(18, 40, 64, 0.5);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+main:focus { outline: none; } /* no box when the skip link lands focus on <main> */
 
 body {
   background-color: var(--cream);
@@ -85,7 +128,7 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.2em;
   font-size: 0.76rem;
   font-weight: 700;
-  color: var(--green-deep);
+  color: var(--green-ink);
 }
 .eyebrow-on-dark { color: var(--green); }
 
@@ -129,17 +172,19 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-outfit), sans-serif;
   font-weight: 700;
   color: var(--bone);
-  background-color: var(--green-deep);
-  border: 2px solid var(--green-deep);
+  /* green-ink (not green-deep): cream text needs 4.5:1, and this mid green is too
+     light for dark text too — so the fill itself goes a few shades deeper */
+  background-color: var(--green-ink);
+  border: 2px solid var(--green-ink);
   border-radius: 9999px;
   padding: 0.85rem 1.9rem;
-  box-shadow: 4px 4px 0 rgba(92, 143, 44, 0.3);
+  box-shadow: 4px 4px 0 rgba(71, 115, 32, 0.3);
   transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.25s ease;
 }
 .btn-green:hover {
-  background-color: var(--green);
+  background-color: #3C6419;
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 rgba(92, 143, 44, 0.3);
+  box-shadow: 2px 2px 0 rgba(71, 115, 32, 0.3);
 }
 .btn-green:active { transform: translate(4px, 4px); box-shadow: 0 0 0 rgba(0,0,0,0); }
 
@@ -220,12 +265,12 @@ a.event-pill:hover {
   font-weight: 700;
   font-size: 0.76rem;
   letter-spacing: 0.02em;
-  color: var(--green-deep);
+  color: var(--green-ink);
   background-color: var(--green-soft);
   border-radius: 9999px;
   padding: 0.3rem 0.8rem;
 }
-.badge-sky { color: var(--sky-deep); background-color: var(--sky-soft); }
+.badge-sky { color: var(--sky-ink); background-color: var(--sky-soft); }
 .badge-navy { color: var(--bone); background-color: var(--navy); }
 
 /* ---- Decorative bits ---- */

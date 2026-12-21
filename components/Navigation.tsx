@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { useDialog } from './use-dialog';
 
 const links = [
   { href: '/explore', label: 'Explore' },
@@ -26,13 +27,11 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll while the full-screen menu is open
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isOpen]);
+  // Phone menu: focus trap, Escape to close, focus return to the hamburger,
+  // body-scroll lock.
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  useDialog(isOpen, () => setIsOpen(false), overlayRef, toggleRef);
 
   return (
     <>
@@ -59,7 +58,7 @@ export default function Navigation() {
                 width={448}
                 height={448}
                 className="h-11 w-11 rounded-full object-cover"
-                priority
+                loading="eager"
               />
               <span className="flex flex-col leading-none">
                 <span
@@ -70,7 +69,7 @@ export default function Navigation() {
                 </span>
                 <span
                   className="text-[0.7rem] font-semibold uppercase tracking-[0.18em]"
-                  style={{ color: 'var(--green-deep)' }}
+                  style={{ color: 'var(--green-ink)' }}
                 >
                   Chamber of Commerce
                 </span>
@@ -85,8 +84,9 @@ export default function Navigation() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
+                      aria-current={active ? 'page' : undefined}
                       className="relative px-4 py-2 text-sm font-semibold transition-colors hover:opacity-70"
-                      style={{ color: active ? 'var(--green-deep)' : 'var(--navy)' }}
+                      style={{ color: active ? 'var(--green-ink)' : 'var(--navy)' }}
                     >
                       {l.label}
                       <span
@@ -114,6 +114,8 @@ export default function Navigation() {
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isOpen}
+              aria-controls="phone-menu"
+              ref={toggleRef}
             >
               <div className="relative w-5 h-4 flex flex-col justify-between">
                 <span
@@ -142,7 +144,13 @@ export default function Navigation() {
 
       {/* Full-screen mobile overlay */}
       <div
-        className={`md:hidden fixed inset-0 z-40 transition-all duration-300 ${
+        id="phone-menu"
+        ref={overlayRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        inert={!isOpen || undefined}
+        className={`nav-overlay md:hidden fixed inset-0 z-40 transition-all duration-300 ${
           isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         style={{ backgroundColor: 'var(--navy-deep)' }}
@@ -164,7 +172,7 @@ export default function Navigation() {
                 const active = pathname === l.href;
                 return (
                   <li key={l.href} className={isOpen ? 'fade-in-up' : ''} style={{ animationDelay: `${idx * 60}ms` }}>
-                    <Link href={l.href} onClick={() => setIsOpen(false)} className="group flex items-baseline py-2.5">
+                    <Link href={l.href} onClick={() => setIsOpen(false)} aria-current={active ? 'page' : undefined} className="group flex items-baseline py-2.5">
                       <span
                         className="text-4xl font-bold tracking-tight transition-colors"
                         style={{

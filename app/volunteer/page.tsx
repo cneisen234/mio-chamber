@@ -43,7 +43,7 @@ export default function Volunteer() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden" style={{ backgroundColor: 'var(--navy)' }}>
+      <section className="band-navy relative overflow-hidden" style={{ backgroundColor: 'var(--navy)' }}>
         <div
           className="absolute top-0 right-0 w-[520px] h-[520px] rounded-full opacity-20 blur-3xl pointer-events-none"
           style={{ background: 'radial-gradient(circle, var(--green) 0%, transparent 70%)', transform: 'translate(30%, -30%)' }}
@@ -94,7 +94,7 @@ export default function Volunteer() {
             {roles.map((r) => (
               <div key={r.title} className="card p-7 text-center flex flex-col items-center">
                 <div className="w-16 h-16 rounded-full flex items-center justify-center mb-5" style={{ backgroundColor: 'var(--sky-soft)' }}>
-                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     {r.icon}
                   </svg>
                 </div>
@@ -121,7 +121,7 @@ export default function Volunteer() {
               {perfectFor.map((p) => (
                 <li key={p} className="flex items-center gap-3 text-lg" style={{ color: 'var(--ash)' }}>
                   <span className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'var(--green-soft)' }}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M20 6L9 17l-5-5" />
                     </svg>
                   </span>
@@ -134,7 +134,7 @@ export default function Volunteer() {
       </section>
 
       {/* CTA */}
-      <section className="section-padding text-center" style={{ backgroundColor: 'var(--navy)' }}>
+      <section className="band-navy section-padding text-center" style={{ backgroundColor: 'var(--navy)' }}>
         <div className="container mx-auto max-w-2xl flex flex-col items-center">
           <p className="font-marker text-4xl mb-2" style={{ color: 'var(--green)' }}>Interested?</p>
           <h2 className="text-3xl md:text-4xl mb-3" style={{ color: 'var(--bone)' }}>

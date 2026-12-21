@@ -68,7 +68,7 @@ export default function Membership() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
             {memberDirectory.map((group) => (
               <div key={group.category} className="card p-6">
-                <h3 className="text-lg mb-4 pb-3 border-b" style={{ color: 'var(--green-deep)', borderColor: 'var(--border)' }}>
+                <h3 className="text-lg mb-4 pb-3 border-b" style={{ color: 'var(--green-ink)', borderColor: 'var(--border)' }}>
                   {group.category}
                 </h3>
                 <ul className="space-y-2.5">
@@ -82,7 +82,7 @@ export default function Membership() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="font-semibold hover:underline"
-                            style={{ color: 'var(--sky-deep)' }}
+                            style={{ color: 'var(--sky-ink)' }}
                           >
                             {m.name}
                           </a>
@@ -150,7 +150,7 @@ export default function Membership() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
-              style={{ color: 'var(--green-deep)' }}
+              style={{ color: 'var(--green-ink)' }}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z" />

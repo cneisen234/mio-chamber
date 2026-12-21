@@ -12,7 +12,7 @@ export default function EventCard({ event, as: Heading = 'h3' }: Props) {
   return (
     <div className="event-pill">
       <div className="event-date">
-        <span className="text-xs font-bold tracking-wider" style={{ color: 'var(--green-deep)', fontFamily: 'var(--font-outfit)' }}>{month}</span>
+        <span className="text-xs font-bold tracking-wider" style={{ color: 'var(--green-ink)', fontFamily: 'var(--font-outfit)' }}>{month}</span>
         <span className="text-2xl font-extrabold" style={{ color: 'var(--navy)', fontFamily: 'var(--font-outfit)' }}>{day}</span>
       </div>
       <div className="flex-1 flex flex-col justify-center pr-4 py-1">

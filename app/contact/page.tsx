@@ -39,7 +39,7 @@ export default function Contact() {
               </svg>
             </div>
             <h2 className="text-xl mb-2" style={{ color: 'var(--navy)' }}>Call</h2>
-            <span className="text-lg font-semibold" style={{ color: 'var(--sky-deep)' }}>
+            <span className="text-lg font-semibold" style={{ color: 'var(--sky-ink)' }}>
               {chamber.phone}
             </span>
           </a>
@@ -90,7 +90,7 @@ export default function Contact() {
       </section>
 
       {/* Tagline strip */}
-      <section className="py-14 text-center" style={{ backgroundColor: 'var(--navy)' }}>
+      <section className="band-navy py-14 text-center" style={{ backgroundColor: 'var(--navy)' }}>
         <p className="font-marker text-5xl" style={{ color: 'var(--green)' }}>{chamber.tagline}</p>
       </section>
     </>
