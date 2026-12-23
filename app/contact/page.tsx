@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { ContactForm, ContactFormFromLink } from '@/components/ContactForm';
 import { chamber } from '@/lib/chamber';
 
 export const metadata: Metadata = {
   title: 'Contact — Chamber of Commerce for Oscoda County',
   description:
-    'Get in touch with the Chamber of Commerce for Oscoda County in Mio, Michigan. Call us, message us on Facebook, or stop by 201 S Morenci Ave.',
+    'Get in touch with the Chamber of Commerce for Oscoda County in Mio, Michigan. Call us, email us, message us on Facebook, or stop by 201 S Morenci Ave.',
   alternates: { canonical: '/contact' },
 };
 
@@ -23,16 +25,16 @@ export default function Contact() {
           <div className="divider-spark mt-6" />
           <p className="mt-6 text-lg max-w-2xl" style={{ color: 'var(--ash)' }}>
             Questions about visiting, joining, or volunteering? We&apos;re a small, friendly,
-            volunteer-run chamber. Give us a call, send us a message on Facebook, or stop by the office.
+            volunteer-run chamber. Give us a call, send us an email or a Facebook message, or stop by the office.
           </p>
         </div>
       </section>
 
       {/* Contact cards */}
       <section className="pb-4 px-4">
-        <div className="container mx-auto max-w-3xl grid md:grid-cols-2 gap-6">
+        <div className="container mx-auto max-w-3xl lg:max-w-5xl grid lg:grid-cols-3 gap-6">
           {/* Call */}
-          <a href={chamber.phoneHref} className="card p-7 text-center flex flex-col items-center">
+          <a href={chamber.phoneHref} className="card px-4 py-7 sm:px-7 text-center flex flex-col items-center">
             <div className="w-14 h-14 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: 'var(--sky-soft)' }}>
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--sky-deep)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 5h4l2 5-2.5 1.5a11 11 0 005 5L14 14l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 011-1z" />
@@ -44,8 +46,22 @@ export default function Contact() {
             </span>
           </a>
 
+          {/* Email */}
+          <a href={chamber.emailHref} className="card px-4 py-7 sm:px-7 text-center flex flex-col items-center">
+            <div className="w-14 h-14 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: 'var(--green-soft)' }}>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3.5 7l8.5 6 8.5-6" />
+              </svg>
+            </div>
+            <h2 className="text-xl mb-2" style={{ color: 'var(--navy)' }}>Email</h2>
+            <span className="font-semibold" style={{ color: 'var(--green-ink)' }}>
+              {chamber.email}
+            </span>
+          </a>
+
           {/* Facebook */}
-          <a href={chamber.facebook} target="_blank" rel="noopener noreferrer" className="card p-7 text-center flex flex-col items-center">
+          <a href={chamber.facebook} target="_blank" rel="noopener noreferrer" className="card px-4 py-7 sm:px-7 text-center flex flex-col items-center">
             <div className="w-14 h-14 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: 'var(--navy-soft)' }}>
               <svg width="26" height="26" viewBox="0 0 24 24" fill="var(--navy)" aria-hidden="true">
                 <path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z" />
@@ -56,6 +72,15 @@ export default function Contact() {
               Message us
             </span>
           </a>
+        </div>
+      </section>
+
+      {/* Message form */}
+      <section id="message" aria-label="Send us a message" className="pt-14 md:pt-20 px-4 scroll-mt-12">
+        <div className="container mx-auto max-w-3xl">
+          <Suspense fallback={<ContactForm />}>
+            <ContactFormFromLink />
+          </Suspense>
         </div>
       </section>
 

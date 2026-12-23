@@ -1,5 +1,7 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { chamber, memberBenefits, memberDirectory } from '@/lib/chamber';
+import { contactHref } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'Membership — Join the Oscoda County Chamber of Commerce',
@@ -60,8 +62,7 @@ export default function Membership() {
             <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>Our members &amp; supporters</h2>
             <div className="divider-spark mt-5" />
             <p className="mt-5 text-lg max-w-2xl" style={{ color: 'var(--ash)' }}>
-              The businesses and organizations that help make Oscoda County go, from the
-              shops downtown to the folks who sponsor our fireworks.
+              The businesses and organizations that help make Oscoda County go.
             </p>
           </div>
 
@@ -81,7 +82,7 @@ export default function Membership() {
                             href={m.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-semibold hover:underline"
+                            className="tap-area font-semibold hover:underline"
                             style={{ color: 'var(--sky-ink)' }}
                           >
                             {m.name}
@@ -102,7 +103,7 @@ export default function Membership() {
 
           <p className="text-center text-sm mt-8 max-w-2xl mx-auto" style={{ color: 'var(--stone)' }}>
             This directory is always growing. Don&apos;t see your business, or need a listing
-            updated? <a href={chamber.phoneHref} className="font-semibold hover:underline" style={{ color: 'var(--navy)' }}>Give us a call</a> and we&apos;ll get you added.
+            updated? <a href={chamber.phoneHref} className="font-semibold hover:underline" style={{ color: 'var(--navy)' }}>Give us a call</a> or <a href={chamber.emailHref} className="font-semibold hover:underline" style={{ color: 'var(--navy)' }}>email {chamber.email}</a> and we&apos;ll get you added.
           </p>
         </div>
       </section>
@@ -113,11 +114,11 @@ export default function Membership() {
           <div className="text-center mb-12 flex flex-col items-center">
             <span className="eyebrow mb-3">It&apos;s simple</span>
             <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>Becoming a member</h2>
-            <div className="divider-spark divider-spark-on-paper mt-5" />
+            <div className="divider-spark mt-5" />
           </div>
           <div className="grid sm:grid-cols-3 gap-6">
             {[
-              { step: 'Reach out', body: 'Call us or message us on Facebook and tell us about your business.' },
+              { step: 'Reach out', body: 'Call us, email us, or message us on Facebook and tell us about your business.' },
               { step: 'Get set up', body: "We'll walk you through membership and add you to the chamber family." },
               { step: 'Get promoted', body: 'We start sending visitors and neighbors your way.' },
             ].map((s, i) => (
@@ -141,15 +142,27 @@ export default function Membership() {
             Membership is handled personally. Get in
             touch and we&apos;ll take it from there.
           </p>
-          <div className="card p-8 w-full flex flex-col items-center gap-4">
-            <a href={chamber.phoneHref} className="btn-primary text-base">
-              Call {chamber.phone}
+          <div className="card px-4 py-8 sm:px-8 w-full flex flex-col items-center gap-4">
+            <div className="flex flex-col sm:flex-row gap-4 items-center">
+              <Link href={contactHref('member')} className="btn-primary text-base">Send us a message</Link>
+              <a href={chamber.phoneHref} className="btn-outline text-base">Call {chamber.phone}</a>
+            </div>
+            <a
+              href={chamber.emailHref}
+              className="tap-area inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
+              style={{ color: 'var(--green-ink)' }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3.5 7l8.5 6 8.5-6" />
+              </svg>
+              {chamber.email}
             </a>
             <a
               href={chamber.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
+              className="tap-area inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
               style={{ color: 'var(--green-ink)' }}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

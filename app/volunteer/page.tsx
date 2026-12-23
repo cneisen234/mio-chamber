@@ -1,11 +1,14 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { chamber } from '@/lib/chamber';
+import { contactHref } from '@/lib/contact';
 
 export const metadata: Metadata = {
   title: 'Volunteer — Oscoda County Chamber of Commerce',
   description:
     'Become a Chamber volunteer in Mio, Michigan. A few flexible hours help greet visitors, support community events, and keep Oscoda County strong. Small time. Big impact.',
+  alternates: { canonical: '/volunteer' },
 };
 
 const roles = [
@@ -143,12 +146,18 @@ export default function Volunteer() {
           <p className="text-lg mb-8" style={{ color: 'var(--bone)', opacity: 0.85 }}>
             Reach out any way you like — we&apos;d love to have you.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 items-center">
-            <a href={chamber.phoneHref} className="btn-green text-base">Call {chamber.phone}</a>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-center gap-4 items-center">
+            <Link href={contactHref('volunteer')} className="btn-green text-base">Send us a message</Link>
+            <a href={chamber.phoneHref} className="btn-outline btn-outline-cream text-base">Call {chamber.phone}</a>
             <a href={chamber.facebook} target="_blank" rel="noopener noreferrer" className="btn-outline btn-outline-cream text-base">
               Message on Facebook
             </a>
           </div>
+          <p className="mt-7">
+            <a href={chamber.emailHref} className="tap-area font-semibold hover:underline" style={{ color: 'var(--bone)' }}>
+              {chamber.email}
+            </a>
+          </p>
         </div>
       </section>
     </>

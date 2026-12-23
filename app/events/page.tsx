@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getUpcomingEvents } from '@/lib/chamber';
+import { getNextEvents, todayInMichigan } from '@/lib/calendar';
 import EventCard from '@/components/EventCard';
+import MonthCalendar from '@/components/MonthCalendar';
 
 export const metadata: Metadata = {
   title: 'Upcoming Events | Oscoda County Chamber of Commerce',
   description:
-    'Upcoming events from the Chamber of Commerce for Oscoda County in Mio, Michigan, including the Oscoda County Light Parade and Puzzle Palooza.',
+    'Upcoming events in Mio, Fairview, Luzerne, Comins and across Oscoda County, Michigan, from the Chamber of Commerce for Oscoda County.',
   alternates: { canonical: '/events' },
 };
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default function Events() {
-  const upcoming = getUpcomingEvents();
+  const upcoming = getNextEvents();
 
   return (
     <>
@@ -25,7 +26,7 @@ export default function Events() {
           style={{ background: 'radial-gradient(circle, var(--green) 0%, transparent 70%)', transform: 'translate(25%, -30%)' }}
         />
         <div className="container mx-auto px-4 py-16 md:py-20 relative text-center flex flex-col items-center">
-          <span className="script-accent mb-1">The Chamber presents</span>
+          <span className="script-accent mb-1">Around the county</span>
           <h1 className="text-5xl md:text-7xl font-marker" style={{ color: 'var(--navy)' }}>Upcoming Events</h1>
           <div className="divider-spark mt-6" />
           <p className="mt-6 text-lg max-w-2xl" style={{ color: 'var(--ash)' }}>
@@ -37,17 +38,19 @@ export default function Events() {
       {/* Event list */}
       <section className="pb-16 px-4">
         <div className="container mx-auto max-w-3xl">
-          {upcoming.length > 0 ? (
-            <div className="grid gap-4">
-              {upcoming.map((e) => (
-                <EventCard key={e.date + e.title} event={e} as="h2" />
-              ))}
-            </div>
-          ) : (
-            <p className="text-center text-lg" style={{ color: 'var(--ash)' }}>
-              New events are on the way. Check back soon.
-            </p>
-          )}
+          <div className="grid gap-4 auto-rows-fr">
+            {upcoming.map((e) => (
+              <EventCard key={e.start + e.event.title} item={e} as="h2" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Month calendar */}
+      <section className="section-padding" style={{ backgroundColor: 'var(--paper)' }}>
+        <div className="container mx-auto max-w-6xl">
+          <h2 className="text-3xl md:text-4xl text-center mb-8" style={{ color: 'var(--navy)' }}>Calendar of Events</h2>
+          <MonthCalendar today={todayInMichigan()} />
         </div>
       </section>
 

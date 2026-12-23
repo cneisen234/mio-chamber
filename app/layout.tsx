@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Outfit, Nunito_Sans, Caveat } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
@@ -41,6 +42,10 @@ export const viewport: Viewport = {
   themeColor: "#1D3A5C",
 };
 
+// reCAPTCHA v3 runs invisibly on every page once its key is set (.env.local).
+// The contact form asks it for a token; lib/recaptcha.ts checks that token.
+const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -52,6 +57,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navigation />
         <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <Footer />
+        {RECAPTCHA_SITE_KEY ? (
+          <Script src={`https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`} strategy="afterInteractive" />
+        ) : null}
       </body>
     </html>
   );

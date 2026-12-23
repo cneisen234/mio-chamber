@@ -7,7 +7,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useDialog } from './use-dialog';
 
 const links = [
-  { href: '/explore', label: 'Explore' },
+  { href: '/visitors-guide', label: 'Visitors Guide' },
   { href: '/events', label: 'Events' },
   { href: '/membership', label: 'Membership' },
   { href: '/volunteer', label: 'Volunteer' },
@@ -77,14 +77,14 @@ export default function Navigation() {
             </Link>
 
             {/* Desktop links */}
-            <ul className="hidden md:flex items-center gap-1" style={{ fontFamily: 'var(--font-outfit)' }}>
+            <ul className="hidden lg:flex items-center gap-1" style={{ fontFamily: 'var(--font-outfit)' }}>
               {links.map((l) => {
-                const active = pathname === l.href;
+                const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
                 return (
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      aria-current={active ? 'page' : undefined}
+                      aria-current={pathname === l.href ? 'page' : active ? 'true' : undefined}
                       className="relative px-4 py-2 text-sm font-semibold transition-colors hover:opacity-70"
                       style={{ color: active ? 'var(--green-ink)' : 'var(--navy)' }}
                     >
@@ -101,7 +101,7 @@ export default function Navigation() {
 
             {/* Desktop CTA — wrapper controls visibility so the button's own
                 `display` (from .btn-primary) can't override Tailwind's `hidden` */}
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <Link href="/contact" className="btn-primary text-sm">
                 Get in Touch
               </Link>
@@ -109,7 +109,7 @@ export default function Navigation() {
 
             {/* Hamburger — mobile */}
             <button
-              className="md:hidden relative w-10 h-10 flex items-center justify-center rounded-full transition-colors"
+              className="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-full transition-colors"
               style={{ backgroundColor: isOpen ? 'var(--navy)' : 'rgba(29, 58, 92, 0.1)' }}
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
@@ -150,7 +150,7 @@ export default function Navigation() {
         aria-modal="true"
         aria-label="Menu"
         inert={!isOpen || undefined}
-        className={`nav-overlay md:hidden fixed inset-0 z-40 transition-all duration-300 ${
+        className={`nav-overlay lg:hidden fixed inset-0 z-40 transition-all duration-300 ${
           isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         style={{ backgroundColor: 'var(--navy-deep)' }}
@@ -169,10 +169,10 @@ export default function Navigation() {
           <nav className="flex-1 flex flex-col justify-center">
             <ul className="space-y-1">
               {[{ href: '/', label: 'Home' }, ...links].map((l, idx) => {
-                const active = pathname === l.href;
+                const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
                 return (
                   <li key={l.href} className={isOpen ? 'fade-in-up' : ''} style={{ animationDelay: `${idx * 60}ms` }}>
-                    <Link href={l.href} onClick={() => setIsOpen(false)} aria-current={active ? 'page' : undefined} className="group flex items-baseline py-2.5">
+                    <Link href={l.href} onClick={() => setIsOpen(false)} aria-current={pathname === l.href ? 'page' : active ? 'true' : undefined} className="group flex items-baseline py-2.5">
                       <span
                         className="text-4xl font-bold tracking-tight transition-colors"
                         style={{

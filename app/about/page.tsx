@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'About — Chamber of Commerce for Oscoda County',
   description:
     'The Chamber of Commerce for Oscoda County is a volunteer-run nonprofit in Mio, Michigan, promoting local businesses and community events. Here for anyone visiting or living in the county.',
+  alternates: { canonical: '/about' },
 };
 
 const doesWhat = [
@@ -76,7 +77,7 @@ export default function About() {
           <div className="text-center mb-12 flex flex-col items-center">
             <span className="eyebrow mb-3">What we do</span>
             <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>How we help</h2>
-            <div className="divider-spark divider-spark-on-paper mt-5" />
+            <div className="divider-spark mt-5" />
           </div>
           <div className="grid sm:grid-cols-2 gap-6">
             {doesWhat.map((d) => (
@@ -113,7 +114,7 @@ export default function About() {
             Come say hello
           </h2>
           <p className="text-lg mb-8" style={{ color: 'var(--bone)', opacity: 0.85 }}>
-            Find us at {chamber.address} in Mio, give us a call, or follow along on Facebook —
+            Find us at {chamber.address} in Mio, give us a call, send us an email, or follow along on Facebook —
             we&apos;d love to hear from you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">

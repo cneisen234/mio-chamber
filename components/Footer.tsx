@@ -51,7 +51,7 @@ export default function Footer() {
             </h2>
             <ul className="space-y-2.5 text-sm">
               {[
-                { href: '/explore', label: 'Things to Do' },
+                { href: '/visitors-guide', label: 'Visitors Guide' },
                 { href: '/events', label: 'Upcoming Events' },
                 { href: '/membership', label: 'Join the Chamber' },
                 { href: '/volunteer', label: 'Volunteer' },
@@ -59,7 +59,7 @@ export default function Footer() {
                 { href: '/contact', label: 'Contact' },
               ].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="transition-colors hover:underline" style={{ color: 'var(--bone)', opacity: 0.72 }}>
+                  <Link href={l.href} className="tap-area transition-colors hover:underline" style={{ color: 'var(--bone)', opacity: 0.72 }}>
                     {l.label}
                   </Link>
                 </li>
@@ -78,8 +78,13 @@ export default function Footer() {
                 {chamber.poBox} · {chamber.cityStateZip}
               </p>
               <p>
-                <a href={chamber.phoneHref} className="font-semibold hover:underline" style={{ color: 'var(--bone)' }}>
+                <a href={chamber.phoneHref} className="tap-area font-semibold hover:underline" style={{ color: 'var(--bone)' }}>
                   {chamber.phone}
+                </a>
+              </p>
+              <p>
+                <a href={chamber.emailHref} className="tap-area font-semibold hover:underline" style={{ color: 'var(--bone)' }}>
+                  {chamber.email}
                 </a>
               </p>
               <p>
@@ -87,7 +92,7 @@ export default function Footer() {
                   href={chamber.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold hover:underline"
+                  className="tap-area inline-flex items-center gap-1.5 font-semibold hover:underline"
                   style={{ color: 'var(--green)' }}
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -102,7 +107,7 @@ export default function Footer() {
 
         <div
           className="pt-8 border-t text-center text-sm flex flex-col sm:flex-row sm:justify-between items-center gap-2"
-          style={{ borderColor: 'rgba(244, 241, 232, 0.14)', color: 'var(--bone)', opacity: 0.7 }}
+          style={{ borderColor: 'rgba(244, 241, 232, 0.1)', color: 'rgba(244, 241, 232, 0.7)' }}
         >
           <p>&copy; {new Date().getFullYear()} {chamber.name}. Proudly serving Mio &amp; Oscoda County.</p>
           <p className="text-xs">
@@ -111,13 +116,24 @@ export default function Footer() {
               href="https://www.kindlingdigital.org/"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:underline"
+              className="tap-area transition-colors hover:underline"
               style={{ color: 'var(--green)' }}
             >
               Kindling Digital
             </a>
           </p>
         </div>
+
+        {/* Google's required notice; it stands in for the floating reCAPTCHA badge */}
+        {process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ? (
+          <p className="mt-4 text-xs text-center sm:text-left" style={{ color: 'rgba(244, 241, 232, 0.7)' }}>
+            Protected by reCAPTCHA. The Google{' '}
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline">Privacy Policy</a>{' '}
+            and{' '}
+            <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline">Terms of Service</a>{' '}
+            apply.
+          </p>
+        ) : null}
       </div>
     </footer>
   );

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { chamber, getUpcomingEvents, pillars, memberDirectory, communityPhotos } from '@/lib/chamber';
+import type { Metadata } from 'next';
+import { getNextEvents } from '@/lib/calendar';
+import { chamber, pillars, memberDirectory, communityPhotos } from '@/lib/chamber';
 import EventCard from '@/components/EventCard';
 
 const members = memberDirectory.flatMap((g) => g.members);
@@ -8,9 +10,10 @@ const members = memberDirectory.flatMap((g) => g.members);
 // Re-render hourly so past events drop off the "Coming up" list.
 export const revalidate = 3600;
 
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default function Home() {
-  const featured = getUpcomingEvents().slice(0, 3);
+  const comingUp = getNextEvents();
 
   return (
     <>
@@ -38,7 +41,7 @@ export default function Home() {
                 {chamber.blurb}
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-4 fade-in-up stagger-3">
-                <Link href="/explore" className="btn-primary text-base">Explore the County</Link>
+                <Link href="/visitors-guide" className="btn-primary text-base">See the Visitors Guide</Link>
                 <Link href="/events" className="btn-outline text-base">See Upcoming Events</Link>
               </div>
               <p className="mt-8 font-marker text-4xl fade-in-up stagger-4" style={{ color: 'var(--green-deep)' }}>
@@ -73,7 +76,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
               Who we&apos;re here for
             </h2>
-            <div className="divider-spark divider-spark-on-paper mt-5" />
+            <div className="divider-spark mt-5" />
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -89,7 +92,7 @@ export default function Home() {
               <p className="leading-relaxed mb-6" style={{ color: 'var(--ash)' }}>
                 We&apos;ll point you to the best places to paddle, ride, eat, and explore.
               </p>
-              <Link href="/explore" className="btn-primary mt-auto self-start text-sm">Plan your trip</Link>
+              <Link href="/visitors-guide" className="btn-primary mt-auto self-start text-sm">Plan your trip</Link>
             </div>
 
             {/* Businesses */}
@@ -122,17 +125,11 @@ export default function Home() {
             <Link href="/events" className="btn-outline text-sm self-start sm:self-auto">All events</Link>
           </div>
 
-          {featured.length > 0 ? (
-            <div className="grid gap-4">
-              {featured.map((e) => (
-                <EventCard key={e.date + e.title} event={e} />
-              ))}
-            </div>
-          ) : (
-            <p className="text-lg" style={{ color: 'var(--ash)' }}>
-              New events are on the way. Check back soon.
-            </p>
-          )}
+          <div className="grid gap-4 auto-rows-fr">
+            {comingUp.map((e) => (
+              <EventCard key={e.start + e.event.title} item={e} />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -144,7 +141,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
               It&apos;s all in the seal
             </h2>
-            <div className="divider-spark divider-spark-on-paper mt-5" />
+            <div className="divider-spark mt-5" />
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -157,7 +154,7 @@ export default function Home() {
             ))}
           </div>
           <div className="text-center mt-10">
-            <Link href="/explore" className="btn-primary text-sm">See everything to do</Link>
+            <Link href="/visitors-guide" className="btn-primary text-sm">See the Visitors Guide</Link>
           </div>
         </div>
       </section>

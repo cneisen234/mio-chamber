@@ -15,6 +15,7 @@
   --sky-deep: #2E7DB2;       /* deeper water, hovers + large/decorative use */
   --sky-ink: #246391;        /* darkest water blue — small text on light + soft washes (AA 4.5:1) */
   --sky-soft: #D4EAF7;       /* pale wash */
+  --river: #24AAE3;          /* the seal's river, exactly: the Visitors Guide's river only, never text */
 
   /* Brush green — the rolling hills + the flyer's hand-painted accents */
   --green: #7AB33C;
@@ -30,6 +31,7 @@
   --stone: #5E6874;          /* secondary text + labels (darkened for AA 4.5:1 on cream/paper) */
   --bone: #F4F1E8;           /* text on dark backgrounds */
   --border: #E5DFD1;
+  --error: #A3341F;          /* form errors only — brick, AA on paper */
 
   --background: var(--cream);
   --foreground: var(--charcoal);
@@ -89,6 +91,14 @@ footer button:focus-visible,
 }
 .skip-link:focus { transform: translateY(0); }
 main:focus { outline: none; } /* no box when the skip link lands focus on <main> */
+
+/* For a small link on a line of its own: a taller area to tap, without moving anything */
+.tap-area { padding-block: 0.33rem; margin-block: -0.33rem; }
+
+/* Nothing slides or fades for people who set their device to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
 
 body {
   background-color: var(--cream);
@@ -229,18 +239,51 @@ a.card:focus-visible {
 /* Event pill — recreates the 2026 events flyer: date lozenge + rounded bar */
 .event-pill {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: 1rem;
+  color: var(--navy);
   background-color: var(--paper);
   border: 2px solid var(--navy);
-  border-radius: 9999px;
+  border-radius: 2.75rem; /* not 9999px, so a taller pill keeps its shape */
   padding: 0.55rem;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
 }
-a.event-pill:hover {
+/* The calendar's list: rows with a line between them, text starting level with the date */
+.event-list > li + li { border-top: 1.5px solid var(--border); }
+.event-list > li:has(.event-link) { padding: 0.35rem 0; }
+.event-list > li:has(.event-link),
+.event-list > li:has(.event-link) + li { border-color: transparent; }
+.event-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  color: var(--navy);
+  border-radius: 1.75rem;
+  padding: 0.85rem 0.6rem;
+}
+.event-line { color: var(--ash); }
+/* An event with its own page: solid navy, with a green button. The rest stay paper. */
+.event-link { color: var(--bone); background-color: var(--navy); transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease; }
+.event-link .event-line { color: var(--bone); }
+.event-link:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 24px -16px rgba(18, 40, 64, 0.55);
-  background-color: #fff;
+  background-color: var(--navy-deep);
+}
+.event-more {
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding: 0.5rem 1.15rem;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  color: var(--navy-deep);
+  background-color: var(--green);
+  border-radius: 9999px;
+}
+@media (min-width: 640px) {
+  .event-more { align-self: center; }
+  .event-link { align-items: center; }
 }
 .event-date {
   flex-shrink: 0;
@@ -248,13 +291,645 @@ a.event-pill:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 5.4rem;
-  padding: 0.4rem 0.9rem;
+  width: 6.4rem; /* fits "22–28" */
+  height: 3.9rem; /* the same size everywhere, however long the text beside it */
   border: 2px solid var(--navy);
   border-radius: 9999px;
   line-height: 1;
   background-color: var(--paper);
 }
+
+.event-contact { padding: 0.3rem 0; /* easier to tap */ font-weight: 700; color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---- An event's own page ---- */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; font-weight: 700; }
+.crumbs li + li::before { content: "/"; margin: 0 0.6rem; color: var(--stone); }
+.crumbs a { display: inline-block; padding: 0.65rem 0; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
+.crumbs a:hover { color: var(--green-ink); }
+
+/* The navy pill from the calendar, large, across the bottom of the photo */
+.event-banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  width: calc(100% - 1.5rem);
+  margin: -3.5rem auto 0;
+  padding: 1rem;
+  color: var(--bone);
+  background-color: var(--navy);
+  border-radius: 2.5rem;
+  box-shadow: 0 24px 40px -24px rgba(18, 40, 64, 0.75);
+}
+.event-banner .event-date { width: 6.75rem; height: auto; padding: 1rem 0 1.1rem; }
+.event-banner-month, .event-banner-day { font-family: var(--font-outfit), sans-serif; font-weight: 800; white-space: nowrap; }
+.event-banner-month { font-size: 1rem; letter-spacing: 0.08em; color: var(--green-ink); }
+.event-banner-day { font-size: 2rem; letter-spacing: -0.02em; color: var(--navy); }
+.event-banner-when { font-family: var(--font-outfit), sans-serif; font-weight: 700; font-size: 1.15rem; line-height: 1.25; text-wrap: balance; }
+/* The calendar's green "See details" button, full size */
+.btn-lime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.9rem 1.9rem;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
+  color: var(--navy-deep);
+  background-color: var(--green);
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+.btn-lime:hover { background-color: #8CC34F; }
+@media (min-width: 768px) {
+  .event-banner { flex-wrap: nowrap; gap: 1.75rem; width: calc(100% - 5rem); padding: 1rem 2rem 1rem 1rem; border-radius: 9999px; }
+  .event-banner .event-date { width: 11.5rem; padding: 1rem 0 1.1rem; }
+  .event-banner-day { font-size: 2.75rem; }
+  .event-banner-when { font-size: 1.6rem; }
+  .btn-lime { width: auto; flex-shrink: 0; }
+}
+@media (max-width: 767px) { .guide-photo.is-low + .event-banner { margin-top: -1.25rem; } }
+
+.event-contacts { display: grid; gap: 1.25rem; margin-top: 1rem; }
+.event-contacts p { font-family: var(--font-outfit), sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--navy); }
+.event-contacts a { display: block; width: fit-content; max-width: 100%; padding: 0.55rem 0; font-size: 1.125rem; font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.event-contacts a:hover { color: var(--green-ink); }
+
+.event-quote { max-width: 52rem; margin: 4rem auto 0; text-align: center; }
+.event-quote blockquote { font-family: var(--font-outfit), sans-serif; font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.4; color: var(--navy); text-wrap: pretty; }
+.event-quote figcaption { margin-top: 1rem; font-weight: 700; color: var(--green-ink); }
+
+/* No photo yet: the banner stands under the title at full width */
+.event-banner.is-alone { width: 100%; margin-top: 2.5rem; }
+
+.event-details { display: grid; border-top: 2px solid var(--navy); }
+.event-details > section { display: grid; gap: 0.5rem; padding: 1.6rem 0; }
+.event-details > section + section { border-top: 1.5px solid var(--border); }
+@media (min-width: 640px) {
+  .event-details > section { grid-template-columns: 13rem 1fr; gap: 2rem; }
+  .event-details h2 { padding-top: 0.15rem; }
+}
+
+/* ---- Maps ----
+   One drawing, two sizes: on the page and full screen, and both open showing all of it.
+   The pins are sized in cqw, so they grow and shrink with the drawing. */
+.map-wrap { max-width: 72rem; margin: 1.5rem auto 0; }
+.map-frame { overflow: hidden; background-color: #E7EFD6; border: solid #fff; border-width: 10px 0; box-shadow: 0 24px 44px -26px rgba(18, 40, 64, 0.6); }
+.map-sheet { position: relative; container-type: inline-size; }
+.map-tap { position: absolute; inset: 0; width: 100%; }
+.map-open { margin: 1.5rem 1rem 0; }
+/* What the lines and signs mean: one to a line on phones, with the words lined up */
+.map-key { display: grid; gap: 0.7rem; margin: 1.5rem 1rem 0; font-size: 0.95rem; color: var(--ash); }
+.map-key li { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 0.75rem; }
+.map-key li > * { justify-self: center; }
+.map-key svg { width: 34px; height: 16px; }
+/* The ORV map's trails have a line and a sign each, so lines and signs get their own columns */
+.map-key:has(svg + svg) li { grid-template-columns: 34px 1.5rem 1fr; }
+.map-key:has(svg + svg) .map-key-sign { grid-column: 2; }
+.map-key:has(svg + svg) svg:only-child:not(.map-key-sign) { grid-column: 1 / 3; justify-self: start; }
+@media (min-width: 640px) {
+  .map-key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1.25rem; }
+  .map-key li { display: flex; gap: 0.6rem; }
+}
+@media (min-width: 1152px) {
+  .map-wrap { padding: 0 1rem; }
+  .map-frame { border-width: 10px; border-radius: 1.1rem; }
+  .map-open, .map-key { margin-left: 0; }
+}
+
+.map-drawing { display: block; width: 100%; height: auto; background-color: #E7EFD6; }
+.map-drawing path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.map-drawing text { font-family: var(--font-outfit), sans-serif; text-anchor: middle; }
+.map-local { stroke: #C3CBAF; stroke-width: 1.4; }
+.map-main { stroke: #8A917F; stroke-width: 3; }
+.map-highway { stroke: var(--navy); stroke-width: 4.5; }
+.map-creek { stroke: var(--river); stroke-width: 1.4; opacity: 0.55; }
+.map-shallows { stroke: var(--sky-soft); stroke-width: 13; }
+.map-river { stroke: var(--river); stroke-width: 6.5; }
+.map-drawing .map-water { fill: var(--river); stroke: var(--river); stroke-width: 3; }
+.map-trail { fill: none; stroke: #A3341F; stroke-width: 2.2; stroke-dasharray: 7 5; }
+.map-joins { stroke: #A3341F; stroke-width: 2.4; stroke-dasharray: 7 6; }
+.map-route { stroke: var(--green-ink); stroke-width: 7; }
+/* The ORV map: a double line for the wide route, dots for motorcycle trails, and a gold band
+   under the ones the cross country trail follows. The lines differ in shape, not only color. */
+.map-orv { stroke: #7A4A12; stroke-width: 9; }
+.map-orv-gap { stroke: #fff; stroke-width: 4; }
+.map-moto { fill: none; stroke: #A3341F; stroke-width: 2.5; stroke-linecap: round; }
+.map-moto.is-plated { stroke: var(--charcoal); }
+.map-moto.is-dots { stroke-width: 9; stroke-dasharray: 0 24; }
+.map-cross { stroke: #EDBE36; stroke-width: 15; }
+.map-road-name { font-size: 17px; font-weight: 600; fill: var(--ash); stroke: #E7EFD6; stroke-width: 4; paint-order: stroke; }
+.map-town { font-size: 24px; font-weight: 800; fill: var(--navy); stroke: #E7EFD6; stroke-width: 5; paint-order: stroke; }
+.map-sign { fill: #fff; stroke: var(--navy); stroke-width: 2; }
+.map-sign-text { font-size: 13px; font-weight: 800; fill: var(--navy); }
+.map-place { fill: var(--green-ink); stroke: #fff; stroke-width: 2; }
+.map-stem { stroke: var(--navy); stroke-width: 2.5; }
+.map-spot { fill: var(--navy); stroke: #fff; stroke-width: 2; }
+.map-scale { stroke: var(--navy); stroke-width: 2; }
+.map-drawing .map-north { fill: var(--navy); }
+
+.map-pin, .map-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--bone);
+  background-color: var(--navy);
+  border-radius: 9999px;
+}
+.map-pin {
+  position: absolute;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  font-size: 1.35cqw;
+  border: 0.16cqw solid #fff;
+  transform: translate(-50%, -50%);
+}
+.map-pin:hover { background-color: var(--green-ink); }
+.map-pin[aria-pressed="true"] { z-index: 1; color: var(--navy-deep); background-color: var(--green); border-color: var(--navy-deep); width: 3.2cqw; height: 3.2cqw; }
+.map-file { position: absolute; width: 2.4cqw; height: 2.4cqw; transform: translate(-50%, -50%); }
+.map-file svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.map-file:hover .map-icon { --sign: var(--navy); }
+
+/* The signs on the maps: green for what's there, navy for parking and the traffic light, and each
+   trail's own color for its riders. Each has its own picture too, so nothing depends on the color. */
+.map-icon { --sign: var(--green-ink); }
+.map-icon.is-parking, .map-icon.is-light { --sign: var(--navy); }
+.map-icon.is-atv, .map-icon.is-moto { --sign: #A3341F; }
+.map-icon.is-orv { --sign: #7A4A12; }
+.map-icon.is-plated { --sign: var(--charcoal); }
+.map-icon .is-board { fill: var(--sign); stroke: #fff; stroke-width: 1.5; }
+.map-drawing .map-icon { transform: scale(1.2); }
+.map-icon path { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+.map-icon .is-solid { fill: #fff; stroke: none; }
+.map-icon .is-wheel { fill: var(--sign); stroke: #fff; stroke-width: 2.5; }
+.map-key-sign { flex-shrink: 0; width: 1.5rem; height: 1.5rem; overflow: visible; }
+.map-key .map-key-sign { width: 1.5rem; height: 1.5rem; }
+.map-drawing .map-arrow { fill: var(--navy); }
+.map-power { fill: none; stroke: var(--stone); stroke-width: 2.4; stroke-dasharray: 16 5 2 5; }
+.map-boards { fill: none; stroke: var(--navy); stroke-width: 9; }
+.map-planks { fill: none; stroke: #fff; stroke-width: 4.5; stroke-dasharray: 4 4; }
+.map-drawing .map-boards, .map-drawing .map-planks { stroke-linecap: butt; }
+.amenities { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.35rem 0 0.2rem; color: var(--ash); }
+.amenities li { display: flex; align-items: center; gap: 0.45rem; }
+.map-number { flex-shrink: 0; width: 2.4rem; height: 2.4rem; }
+.map-number.is-key { width: 1.5rem; height: 1.5rem; font-size: 0.8rem; }
+
+.map-full { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; background-color: #E7EFD6; }
+.map-room { flex: 1; min-height: 0; display: grid; overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y; cursor: grab; user-select: none; }
+.map-room:active { cursor: grabbing; }
+.map-room:focus-visible { outline-offset: -4px; }
+.map-room .map-sheet { margin: auto; }
+.map-tools { position: absolute; top: 1rem; right: 1rem; z-index: 2; display: grid; gap: 0.6rem; }
+.map-tool { display: grid; place-items: center; width: 3rem; height: 3rem; background-color: var(--navy); border: 2px solid #fff; border-radius: 9999px; box-shadow: 0 8px 18px -8px rgba(18, 40, 64, 0.7); }
+.map-tool:hover { background-color: var(--navy-deep); }
+.map-tool:first-child { margin-bottom: 0.75rem; }
+.map-tool[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.map-tool svg { width: 1.4rem; fill: none; stroke: var(--bone); stroke-width: 2.5; stroke-linecap: round; }
+.map-card { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; min-height: 5.5rem; padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom)); background-color: var(--paper); border-top: 2px solid var(--navy); }
+.map-card-name { font-family: var(--font-outfit), sans-serif; font-weight: 700; font-size: 1.2rem; line-height: 1.25; color: var(--navy); }
+@media (min-width: 768px) { .map-card { flex-wrap: nowrap; padding-inline: 2rem; } }
+
+.river-stops { margin-top: 1.5rem; border-top: 2px solid var(--navy); }
+.river-stops > li { display: flex; gap: 1rem; padding: 1.25rem 0; border-bottom: 1.5px solid var(--border); break-inside: avoid; }
+@media (min-width: 900px) { .river-stops { columns: 2; column-gap: 4rem; } }
+
+/* A map of a few streets: it fits a phone better, so its names are larger */
+.local-map .map-road-name { font-size: 20px; }
+.local-map .map-road-name.is-small { font-size: 13px; stroke-width: 3; }
+.local-map .map-town { font-size: 28px; }
+.local-map .map-local { stroke: #B3BC9C; stroke-width: 2.2; }
+.local-map .map-main { stroke-width: 4; }
+.local-map .map-highway { stroke-width: 6; }
+.local-map .map-shallows { stroke-width: 10; }
+.local-map .map-river { stroke-width: 5; }
+.local-map .map-trail { stroke-width: 3.2; stroke-dasharray: 9 7; }
+
+
+/* A map of a long trail: the trail leads, so it's solid and the ones that meet it are dashed */
+.trail-map .map-trail { stroke-width: 4.5; stroke-dasharray: none; }
+.trail-map .map-shallows { stroke-width: 9; }
+.trail-map .map-river { stroke-width: 5; }
+
+.map-drawing .when-phone { display: none; }
+/* How much a map says depends on how large it's showing, on the page or in full screen: the
+   smaller it is, the larger its numbers and names, and the fewer of them. */
+@container (max-width: 60rem) {
+  .map-pin { width: 3.4cqw; height: 3.4cqw; font-size: 1.8cqw; }
+  .map-town { font-size: 34px; }
+  .map-road-name { font-size: 24px; }
+  .map-road-name.is-place { font-size: 20px; }
+  .map-drawing .when-large { display: none; }
+  .map-drawing .when-phone { display: inline; }
+  .map-drawing .map-icon { transform: scale(1.35); }
+  .map-file { width: 3.4cqw; height: 3.4cqw; }
+  .local-map .map-drawing .when-large { display: inline; }
+  .local-map .map-drawing .when-phone { display: none; }
+  .local-map .map-pin { width: 4.2cqw; height: 4.2cqw; font-size: 2.2cqw; }
+  .local-map .map-town { font-size: 32px; }
+  .local-map .map-road-name { font-size: 24px; }
+}
+@container (max-width: 40rem) {
+  .map-pin { width: 4.4cqw; height: 4.4cqw; font-size: 2.7cqw; border-width: 0.3cqw; }
+  .map-town { font-size: 54px; stroke-width: 10; }
+  .map-drawing .map-road-name, .map-sign, .map-sign-text, .map-place, .map-scale { display: none; }
+  .map-highway { stroke-width: 7; }
+  .map-river { stroke-width: 10; }
+  .map-shallows { stroke-width: 20; }
+  .map-trail { stroke-width: 4; stroke-dasharray: 12 9; }
+  .trail-map .map-pin { width: 6.4cqw; height: 6.4cqw; font-size: 3.5cqw; }
+  .trail-map .map-trail { stroke-width: 7; }
+  .map-drawing .map-icon { transform: scale(2); }
+  .map-file { width: 6.5cqw; height: 6.5cqw; }
+  .trail-map .map-joins { stroke-width: 4; stroke-dasharray: 12 10; }
+  .map-drawing .map-orv { stroke-width: 15; }
+  .map-drawing .map-orv-gap { stroke-width: 6; }
+  .map-drawing .map-moto { stroke-width: 4.5; }
+  .map-drawing .map-moto.is-dots { stroke-width: 15; stroke-dasharray: 0 42; }
+  .map-drawing .map-cross { stroke-width: 25; }
+  .map-file.is-minor { display: none; }
+  .local-map .map-pin { width: 6.4cqw; height: 6.4cqw; font-size: 3.5cqw; }
+  .local-map .map-town { font-size: 44px; }
+  .local-map .map-drawing .map-road-name { display: inline; font-size: 32px; stroke-width: 6; }
+  .local-map .map-scale, .local-map .map-place { display: inline; }
+  .map-drawing .is-minor, .local-map .map-drawing .map-road-name.is-minor { display: none; }
+  .local-map .map-trail { stroke-width: 5; stroke-dasharray: 13 9; }
+  .local-map .map-drawing .when-large { display: none; }
+  .local-map .map-drawing .when-phone { display: inline; }
+  .local-map .map-drawing .map-road-name.is-small { display: none; }
+}
+
+
+/* The small county map: fewer details, so its names can be large enough on a phone */
+.county-line { stroke: #6F7D52; stroke-width: 4; stroke-dasharray: 1 10; }
+.township-map .map-town { font-size: 29px; stroke-width: 8; }
+.township-map .map-highway { stroke-width: 6; }
+.township-map .map-shallows { stroke-width: 10; }
+.township-map .map-river { stroke-width: 5; }
+.township-map .map-spot { stroke-width: 4; }
+
+/* ---- Visitors Guide lists ---- */
+.listing-group { padding-top: 1.75rem; border-top: 2px solid var(--navy); scroll-margin-top: 7rem; }
+.listing-group + .listing-group { margin-top: 3rem; }
+.listing { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.75rem; padding: 1.1rem 0 0.6rem; border-bottom: 1.5px solid var(--border); }
+.listing:last-child { border-bottom: 0; }
+.listing-place { flex: 1 0 100%; }
+.listing-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.listing-link:hover { color: var(--green-ink); }
+.listing-links { display: flex; flex-wrap: wrap; column-gap: 1.75rem; }
+@media (min-width: 900px) {
+  .listing-group { display: grid; grid-template-columns: 1fr 3fr; column-gap: 2rem; }
+  .listing { flex-wrap: nowrap; padding: 1.1rem 0; }
+  .listing:first-child { padding-top: 0; }
+  .listing-place { flex: 1; }
+  .listing-links.is-last { margin-left: 1rem; }
+  .is-detailed .listing { align-items: flex-start; }
+  .is-detailed .listing-links { flex-direction: column; margin-top: -0.5rem; }
+}
+
+/* The government page: its first column is wide enough for the map of the townships */
+.phone-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 0.5rem; min-height: 3rem; border-bottom: 1.5px solid var(--border); break-inside: avoid; }
+.phone-list span { font-family: var(--font-outfit), sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--navy); }
+@media (max-width: 359px) { .phone-list span { font-size: 1rem; } }
+@media (max-width: 899px) { .phone-list { margin-top: 1rem; } }
+@media (min-width: 640px) { .phone-list { columns: 2 18.5rem; column-gap: 2rem; } }
+@media (min-width: 640px) and (max-width: 899px) { .listing-group.has-map { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+@media (min-width: 900px) { .listing-group.is-offices { grid-template-columns: 1fr 2fr; column-gap: 3rem; } }
+
+/* Narrowing the lakes: a dropdown on phones, buttons on wider screens */
+.lake-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: 2.5rem; }
+.lake-filter-label { font-family: var(--font-outfit), sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--navy); }
+.lake-filter-buttons { display: none; }
+@media (min-width: 768px) {
+  .lake-filter .month-pick { display: none; }
+  .lake-filter-buttons { display: flex; gap: 0.6rem; }
+}
+.lake-choice { min-height: 2.75rem; padding: 0.4rem 1.35rem; font-family: var(--font-outfit), sans-serif; font-weight: 700; color: var(--navy); background-color: #fff; border: 2px solid var(--navy); border-radius: 9999px; transition: background-color 0.2s ease; }
+.lake-choice:hover { background-color: var(--navy-soft); }
+.lake-choice[aria-pressed="true"] { color: var(--bone); background-color: var(--navy); }
+
+/* ---- Super Hatches: a bar across April to September for each hatch ---- */
+.hatch-group + .hatch-group { margin-top: 3.5rem; }
+.hatch-table { display: block; margin-top: 1rem; text-align: left; }
+.hatch-table thead, .hatch-table tbody { display: block; }
+.hatch-table tr { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 1rem; }
+.hatch-table th { font-weight: inherit; }
+/* The months stay in view, just under the site's header, while a group scrolls by */
+.hatch-table thead { position: sticky; top: 4.5rem; z-index: 1; background-color: var(--cream); }
+.hatch-table thead tr { padding: 0.6rem 0 0.5rem; border-bottom: 2px solid var(--navy); }
+.hatch-table thead th { font-family: var(--font-outfit), sans-serif; font-weight: 700; color: var(--navy); }
+.hatch-table tbody tr { padding: 0.9rem 0 1rem; border-bottom: 1.5px solid var(--border); }
+.hatch-table tr > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+.hatch-name { font-family: var(--font-outfit), sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--navy); }
+.hatch-latin { display: block; color: var(--ash); }
+.hatch-table tbody .hatch-when { display: block; margin-bottom: 0.5rem; }
+/* On phones the months are the only heading to see; the rest are still read aloud */
+@media (max-width: 899px) {
+  .hatch-table thead tr > :first-child, .hatch-table thead tr > :last-child, .hatch-table thead .hatch-when { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+.hatch-table tr > :last-child { white-space: nowrap; }
+.hatch-months { display: grid; grid-template-columns: repeat(6, 1fr); }
+.hatch-months > span { padding-left: 0.4rem; font-size: 0.95rem; }
+.hatch-track {
+  position: relative;
+  display: block;
+  height: 1.5rem;
+  background: repeating-linear-gradient(to right, #CFC8B6 0 1px, transparent 1px calc(100% / 6));
+  border-right: 1px solid #CFC8B6;
+}
+.hatch-track > span { position: absolute; top: 0.3rem; bottom: 0.3rem; background-color: var(--sky-deep); border-radius: 4px; forced-color-adjust: none; }
+@media (min-width: 900px) {
+  .hatch-table tr { grid-template-columns: 17rem 1fr 4rem; align-items: center; column-gap: 2rem; }
+  .hatch-table tbody tr { padding: 0.75rem 0; }
+  .hatch-table tr > :nth-child(2) { grid-column: auto; grid-row: auto; display: grid; grid-template-columns: 12.5rem 1fr; align-items: center; }
+  .hatch-table tbody .hatch-when { margin: 0; }
+  .hatch-table tr > :last-child { text-align: right; }
+  .hatch-size-label { display: none; }
+}
+
+/* ---- Month calendar ---- */
+.month-pick {
+  appearance: none;
+  min-width: 0;
+  padding: 0.7rem 3rem 0.7rem 1.5rem;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--navy);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D3A5C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1.2rem center / 1.1rem;
+  border: 2px solid var(--navy);
+  border-radius: 9999px;
+  cursor: pointer;
+}
+.month-step {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  color: var(--bone);
+  background-color: var(--navy);
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+.month-step:hover { background-color: var(--navy-deep); }
+
+.cal-weekday {
+  padding: 0.6rem 0;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--stone);
+}
+
+/* Phones: a disc marks a day with events; navy when one of them has its own page */
+.cal-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  color: var(--stone);
+}
+.cal-dot.has-event { font-weight: 800; color: var(--navy); background-color: var(--sky-soft); }
+.cal-dot.has-page { font-weight: 800; color: var(--bone); background-color: var(--navy); }
+.cal-dot.is-today { outline: 2px solid var(--green-deep); outline-offset: 1px; }
+
+/* Wide screens: one sheet, with event names in the days */
+.cal-sheet {
+  overflow: hidden;
+  background-color: #fff;
+  border: 2px solid var(--navy);
+  border-radius: 1.1rem;
+}
+.cal-sheet .cal-weekday { color: var(--bone); background-color: var(--navy); }
+.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-height: 7rem;
+}
+.cal-week + .cal-week { border-top: 1.5px solid var(--border); }
+.cal-day { grid-row: 1 / -1; }
+.cal-day + .cal-day { border-left: 1.5px solid var(--border); }
+.cal-day.is-blank { background-color: var(--cream); }
+.cal-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-width: 1.7rem;
+  height: 1.7rem;
+  margin: 0.45rem 0.6rem 0.4rem;
+  font-weight: 700;
+  color: var(--ash);
+}
+.cal-number.is-today { border: 2px solid var(--green-deep); border-radius: 9999px; }
+.cal-bar {
+  align-self: start;
+  margin: 0 0.35rem 0.35rem;
+  padding: 0.35rem 0.6rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.25;
+  color: var(--navy);
+  background-color: var(--sky-soft);
+  border-radius: 0.7rem;
+}
+a.cal-bar { color: var(--bone); background-color: var(--navy); transition: background-color 0.2s ease; }
+a.cal-bar:hover { background-color: var(--navy-deep); }
+.cal-more {
+  display: table;
+  margin: 0.35rem 0 0.15rem;
+  padding: 0.15rem 0.6rem;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 0.78rem;
+  color: var(--navy-deep);
+  background-color: var(--green);
+  border-radius: 9999px;
+}
+
+/* ---- Visitors Guide: the seal's river, with the guide's pages along its banks ---- */
+
+/* A photo in a white mat, like a print */
+.guide-photo {
+  position: relative;
+  overflow: hidden;
+  border: 10px solid #fff;
+  border-radius: 1.1rem;
+  box-shadow: 0 24px 44px -26px rgba(18, 40, 64, 0.6);
+}
+
+.river-run { position: relative; padding: 3.5rem 0 3rem; }
+.river {
+  position: absolute;
+  top: -5rem; /* starts behind the photo above */
+  left: 0;
+  width: 100%;
+  height: calc(100% + 5rem);
+  overflow: visible; /* the pool runs off the page */
+}
+.river path { vector-effect: non-scaling-stroke; }
+.river-water { fill: var(--river); }
+.river-shallows { fill: none; stroke: var(--sky-soft); stroke-width: 26px; stroke-linejoin: round; }
+
+.bank, .pool { position: relative; }
+.bank-title { font-size: 2.25rem; margin-bottom: 1.5rem; }
+.stops { display: grid; gap: 0.85rem; }
+
+.stop { display: block; padding: 1.05rem 1.5rem; }
+.stop-name {
+  display: block;
+  font-family: var(--font-outfit), sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+.stop-line { display: block; margin-top: 0.2rem; line-height: 1.45; text-wrap: balance; color: var(--ash); }
+.stop:hover .stop-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.stop-photo { height: 100%; overflow: hidden; padding: 0 0 1.25rem; }
+.stop-shot { position: relative; display: block; aspect-ratio: 3 / 2; }
+.stop-photo .stop-name { margin-top: 1.1rem; }
+.stop-photo .stop-name, .stop-photo .stop-line { padding: 0 1.5rem; }
+
+/* Phones and tablets: the same layout, stacked. The river bends from one side to
+   the other, wide open beside each photo, with the stops on the bank across from it. */
+@media (max-width: 1023px) {
+  .river { display: none; }
+  .river-run { padding-bottom: 1rem; }
+  .bend {
+    position: absolute;
+    top: 0;
+    left: -1rem;
+    width: calc(100% + 2rem);
+    height: calc(100% + 1px); /* no seam where two pieces meet */
+    overflow: visible;
+    clip-path: inset(0 -100vw); /* the pool runs off the page sideways, never up or down */
+  }
+  .bend path { vector-effect: non-scaling-stroke; }
+  .bend-trails { top: -4.5rem; height: calc(100% + 4.5rem + 1px); /* starts behind the photo above */ }
+  .river-shallows { stroke-width: 16px; }
+  .bank > *, .pool > * { position: relative; }
+  .bank > .bend, .pool > .bend { position: absolute; }
+  .bank-title { font-size: 1.75rem; }
+  .bank .stops, .pool-stops { width: 84%; }
+  .bank-photo { width: 47%; margin-top: 1.75rem; aspect-ratio: 4 / 5; }
+  .bank-left { padding-bottom: 9rem; /* open water, where the river crosses */ }
+  .bank-right { padding-bottom: 3.5rem; }
+  .bank-right .bank-title, .pool .bank-title { padding-left: 34%; }
+  .bank-right .stops, .bank-right .bank-photo, .pool-stops { margin-left: auto; }
+  .pool { padding-bottom: 3rem; }
+  .pool-stops { display: grid; gap: 1.5rem; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pool-stops { grid-template-columns: 1fr 1fr; }
+  .pool-stops li:last-child { grid-column: 1 / -1; }
+  .pool-stops li:last-child .stop-shot { aspect-ratio: 5 / 2; }
+}
+
+/* Wide screens: each group fills the inside of a bend, with a photo on the far bank */
+@media (min-width: 1024px) {
+  .bend { display: none; }
+  .bank-photo { aspect-ratio: 4 / 5; }
+  .bank { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; align-items: center; }
+  .bank > * { grid-row: 1; }
+  .bank-left .bank-stops { grid-column: 1 / 7; }
+  .bank-left .bank-photo { grid-column: 9 / 13; transform: rotate(1.5deg); }
+  .bank-right { margin-top: 6rem; }
+  .bank-right .bank-stops { grid-column: 8 / 13; padding-left: 2.5rem; }
+  .bank-right .bank-photo { grid-column: 1 / 5; transform: rotate(-1.5deg); }
+  .pool { margin-top: 6rem; }
+  .pool-stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+}
+
+/* ---- Contact form ---- */
+
+/* reCAPTCHA's floating badge is hidden; Google's required notice is in the footer instead */
+.grecaptcha-badge { visibility: hidden; }
+
+.field-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.field {
+  display: block;
+  width: 100%;
+  font-size: 1rem; /* 16px or more, or iPhones zoom in on the field */
+  color: var(--charcoal);
+  background-color: #fff;
+  border: 1.5px solid var(--stone);
+  border-radius: 0.8rem;
+  padding: 0.75rem 1rem;
+}
+textarea.field { resize: vertical; min-height: 8rem; }
+.field[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
+.field-error {
+  margin-top: 0.45rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--error);
+}
+.form-failed {
+  padding: 1rem 1.2rem;
+  border: 2px solid var(--error);
+  border-radius: 0.8rem;
+  color: var(--charcoal);
+  background-color: #fff;
+}
+
+/* Reason choices — rounded bars like the event pills; the divider's spark marks the pick */
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+  color: var(--navy);
+  background-color: #fff;
+  border: 2px solid var(--stone);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+[aria-invalid="true"] .choice { border-color: var(--error); }
+.choice:hover { border-color: var(--navy); }
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice-mark {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid currentColor;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.choice:has(input:checked) {
+  color: var(--bone);
+  background-color: var(--navy);
+  border-color: var(--navy);
+}
+.choice:has(input:checked) .choice-mark { color: var(--green); }
+.choice:has(input:checked) .choice-mark::after { content: "✦"; }
+.choice:has(input:focus-visible) { outline: 3px solid var(--navy); outline-offset: 3px; }
 
 /* Badge / chip */
 .badge {
@@ -279,7 +954,9 @@ a.event-pill:hover {
 .divider-spark {
   width: 6rem;
   height: 2px;
-  background: linear-gradient(to right, transparent, var(--green), transparent);
+  /* The line stops either side of the spark, so nothing has to cover it up */
+  --line: color-mix(in srgb, var(--green) 68%, transparent);
+  background: linear-gradient(to right, transparent, var(--line) 34%, transparent 34%, transparent 66%, var(--line) 66%, transparent);
   position: relative;
 }
 .divider-spark::after {
@@ -290,10 +967,7 @@ a.event-pill:hover {
   transform: translate(-50%, -50%);
   color: var(--green);
   font-size: 0.9rem;
-  background: var(--cream);
-  padding: 0 0.5rem;
 }
-.divider-spark-on-paper::after { background: var(--paper); }
 
 /* Hide scrollbars on horizontal strips */
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
