@@ -1,10 +1,18 @@
 import type { MetadataRoute } from 'next';
 import { chamber } from '@/lib/chamber';
 import { eventPages } from '@/lib/eventPages';
-
-const routes = ['', '/visitors-guide', '/visitors-guide/ausable-river', '/visitors-guide/luzerne-boardwalk', '/visitors-guide/wolf-creek-trail', '/visitors-guide/bull-gap-trail', '/visitors-guide/orv-trail', '/visitors-guide/dining', '/visitors-guide/lodging', '/visitors-guide/shopping', '/visitors-guide/lakes', '/visitors-guide/government-offices', '/visitors-guide/super-hatches', '/events', '/membership', '/volunteer', '/about', '/contact'];
+import { townStops, trailStops, waterStops } from '@/lib/guide';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const events = eventPages.map((e) => `/events/${e.slug}`);
-  return [...routes, ...events].map((path) => ({ url: `${chamber.siteUrl}${path}` }));
+  const paths = [
+    '',
+    '/visitors-guide',
+    ...[...trailStops, ...townStops, ...waterStops].map((s) => s.href), // the last is /events
+    ...eventPages.map((e) => `/events/${e.slug}`),
+    '/membership',
+    '/volunteer',
+    '/about',
+    '/contact',
+  ];
+  return paths.map((path) => ({ url: `${chamber.siteUrl}${path}` }));
 }

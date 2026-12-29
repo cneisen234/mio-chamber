@@ -1,15 +1,11 @@
 import "server-only";
 import { chamber } from "@/lib/chamber";
+import { SECOND } from "@/lib/dates";
 
-// Sends an email to the chamber's inbox through SendGrid. Throws if a key is
-// missing or SendGrid says no, so a message is never quietly lost.
+type Email = { subject: string; text: string; html: string; replyTo: { email: string; name: string } };
 
-export async function sendToChamber(message: {
-  subject: string;
-  text: string;
-  html: string;
-  replyTo: { email: string; name: string };
-}) {
+/** Emails the chamber's inbox. Throws when it can't, so a message is never quietly lost. */
+export async function sendToChamber(message: Email) {
   const key = process.env.SENDGRID_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
@@ -28,6 +24,7 @@ export async function sendToChamber(message: {
         { type: "text/html", value: message.html },
       ],
     }),
+    signal: AbortSignal.timeout(10 * SECOND),
   });
   if (!res.ok) throw new Error(`SendGrid ${res.status}: ${await res.text()}`);
 }

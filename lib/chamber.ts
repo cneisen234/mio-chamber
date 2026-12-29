@@ -2,10 +2,11 @@
 //
 // Contact details verified November 2026.
 
+import type { Accent } from "@/lib/accents";
+
 export const chamber = {
   name: "Chamber of Commerce for Oscoda County",
   shortName: "Oscoda County Chamber",
-  town: "Mio, Michigan",
   tagline: "Connect. Support. Grow.",
   blurb:
     "We're here for anyone visiting or living in Oscoda County — helping promote the businesses and events that make this place worth calling home.",
@@ -33,7 +34,6 @@ export const chamber = {
     "https://www.google.com/maps?q=Chamber+of+Commerce+for+Oscoda+County,+201+S+Morenci+Ave,+Mio,+MI+48647&output=embed",
 
   facebook: "https://www.facebook.com/100064939951837",
-  facebookLabel: "Oscoda County Chamber of Commerce",
 } as const;
 
 // ---- Community photos (Home + About) ----
@@ -46,40 +46,35 @@ export const communityPhotos = [
 
 // ---- The four pillars of the seal logo = the outdoor draw of Oscoda County ----
 export type Pillar = {
-  id: string;
   title: string;
   blurb: string;
-  accentVar: string; // css var name for the accent color
+  accent: Accent;
 };
 
 export const pillars: Pillar[] = [
   {
-    id: "river",
     title: "The AuSable River",
     blurb:
       "Paddling, floats, and trout fishing wind right through the county. Launch a kayak, cast a line, or just watch the water go by from Mio Pond.",
-    accentVar: "var(--sky-deep)",
+    accent: "sky",
   },
   {
-    id: "trails",
     title: "ORV & ATV Trails",
     blurb:
       "Hundreds of miles of trail thread the Huron National Forest, with ORV routes running right out of Mio.",
-    accentVar: "var(--green-deep)",
+    accent: "green",
   },
   {
-    id: "birding",
     title: "Kirtland's Warbler & Birding",
     blurb:
       "One of the rarest songbirds in North America nests in our jack pines. The Mio Ranger District runs guided tours to find it.",
-    accentVar: "var(--navy)",
+    accent: "navy",
   },
   {
-    id: "hunting",
     title: "Hunting & the North Woods",
     blurb:
       "Public land and big woods for deer season, plus Amish country shops in Mio and Fairview.",
-    accentVar: "var(--sky-deep)",
+    accent: "sky",
   },
 ];
 

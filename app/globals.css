@@ -22,6 +22,8 @@
   --green-deep: #5C8F2C;     /* richer green for borders + large/decorative use */
   --green-ink: #477320;      /* darkest green — small text on light + the green CTA (AA 4.5:1) */
   --green-soft: #E1EFCB;     /* pale wash */
+  --green-dark: #3C6419;     /* the green button, pointed at */
+  --green-light: #8CC34F;    /* the bright green button, pointed at */
 
   /* Warm neutrals — the paper ground that keeps a cool palette friendly */
   --cream: #F4F1E8;          /* main page background */
@@ -31,7 +33,40 @@
   --stone: #5E6874;          /* secondary text + labels (darkened for AA 4.5:1 on cream/paper) */
   --bone: #F4F1E8;           /* text on dark backgrounds */
   --border: #E5DFD1;
+  --white: #fff;             /* photo mats, boxes to type in, signs */
   --error: #A3341F;          /* form errors only — brick, AA on paper */
+  --chart-line: #CFC8B6;     /* the months on the hatch chart */
+  --header-glass: rgba(244, 241, 232, 0.88); /* cream, see-through */
+
+  /* The guide's maps */
+  --map-ground: #E7EFD6;
+  --map-lane: #C3CBAF;
+  --map-lane-near: #B3BC9C;  /* on a map of a few streets */
+  --map-road: #8A917F;
+  --map-county: #6F7D52;
+  --trail: #A3341F;
+  --orv-route: #7A4A12;
+  --cross-country: #EDBE36;
+  --light-amber: #D9A21B;    /* the traffic light sign */
+
+  --pill: 9999px;
+  --corner: 1.1rem;
+  --corner-field: 0.8rem;
+
+  --shade-skip: 0 6px 16px -6px rgba(18, 40, 64, 0.5);
+  --shade-press: 4px 4px 0 rgba(18, 40, 64, 0.28);
+  --shade-pressed: 2px 2px 0 rgba(18, 40, 64, 0.28);
+  --shade-press-green: 4px 4px 0 rgba(71, 115, 32, 0.3);
+  --shade-pressed-green: 2px 2px 0 rgba(71, 115, 32, 0.3);
+  --shade-card: 0 10px 24px -18px rgba(18, 40, 64, 0.4);
+  --shade-card-up: 0 20px 36px -20px rgba(18, 40, 64, 0.45);
+  --shade-event: 0 12px 24px -16px rgba(18, 40, 64, 0.55);
+  --shade-banner: 0 24px 40px -24px rgba(18, 40, 64, 0.75);
+  --shade-photo: 0 24px 44px -26px rgba(18, 40, 64, 0.6);
+  --shade-flyer: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shade-tool: 0 8px 18px -8px rgba(18, 40, 64, 0.7);
+
+  --lettering: var(--font-outfit), sans-serif;
 
   --background: var(--cream);
   --foreground: var(--charcoal);
@@ -40,6 +75,22 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-soft: var(--navy-soft);
+  --color-sky: var(--sky);
+  --color-sky-deep: var(--sky-deep);
+  --color-sky-ink: var(--sky-ink);
+  --color-sky-soft: var(--sky-soft);
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-green-ink: var(--green-ink);
+  --color-green-soft: var(--green-soft);
+  --color-paper: var(--paper);
+  --color-ash: var(--ash);
+  --color-stone: var(--stone);
+  --color-bone: var(--bone);
+  --color-border: var(--border);
   /* next/font variables wired up in layout.tsx */
   --font-heading: var(--font-outfit);
   --font-body: var(--font-nunito);
@@ -82,15 +133,36 @@ footer button:focus-visible,
   transform: translateY(-130%);
   padding: 0.7rem 1.3rem;
   border-radius: 0 0 12px 12px;
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--lettering);
   font-weight: 700;
   color: var(--bone);
   background-color: var(--navy);
-  box-shadow: 0 6px 16px -6px rgba(18, 40, 64, 0.5);
+  box-shadow: var(--shade-skip);
   transition: transform 0.2s ease;
 }
 .skip-link:focus { transform: translateY(0); }
 main:focus { outline: none; } /* no box when the skip link lands focus on <main> */
+
+/* ---- Header, phone menu and footer ---- */
+.site-header { background-color: var(--cream); border-bottom: 1px solid transparent; }
+.site-header.is-scrolled {
+  background-color: var(--header-glass);
+  border-color: color-mix(in srgb, var(--navy) 14%, transparent);
+  backdrop-filter: blur(12px);
+}
+.burger { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 2.5rem; height: 2.5rem; padding: 0.75rem 0.625rem; background-color: color-mix(in srgb, var(--navy) 10%, transparent); border-radius: var(--pill); transition: background-color 0.15s ease; }
+@media (min-width: 1024px) { .burger { display: none; } }
+.burger span { display: block; width: 100%; height: 2px; background-color: var(--navy); transition: all 0.15s ease; }
+.burger[aria-expanded="true"] { background-color: var(--navy); }
+.burger[aria-expanded="true"] span { background-color: var(--bone); }
+.burger[aria-expanded="true"] span:first-child { transform: rotate(45deg) translate(4px, 5px); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:last-child { transform: rotate(-45deg) translate(4px, -5px); }
+.menu-foot { border-top: 1px solid color-mix(in srgb, var(--green) 30%, transparent); }
+.footer-end { border-top: 1px solid color-mix(in srgb, var(--bone) 10%, transparent); }
+.footer-end, .footer-note { color: color-mix(in srgb, var(--bone) 70%, transparent); }
+
+.band-navy { background-color: var(--navy); }
 
 /* For a small link on a line of its own: a taller area to tap, without moving anything */
 .tap-area { padding-block: 0.33rem; margin-block: -0.33rem; }
@@ -98,6 +170,7 @@ main:focus { outline: none; } /* no box when the skip link lands focus on <main>
 /* Nothing slides or fades for people who set their device to reduce motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .fade-in-up { animation: none; opacity: 1; }
 }
 
 body {
@@ -107,9 +180,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
+/* In the base layer, so a title can take another color */
+@layer base {
+  h1, h2, h3 { color: var(--navy); }
+}
+h1, h2, h3 {
   font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  color: var(--navy);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -129,18 +205,16 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1.7rem;
   line-height: 1;
 }
-.script-accent-on-dark { color: var(--green); }
 
 /* Small-caps eyebrow label */
 .eyebrow {
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--lettering);
   text-transform: uppercase;
   letter-spacing: 0.2em;
   font-size: 0.76rem;
   font-weight: 700;
   color: var(--green-ink);
 }
-.eyebrow-on-dark { color: var(--green); }
 
 .section-padding { padding: 5.5rem 1rem; }
 @media (max-width: 768px) {
@@ -148,75 +222,39 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ---- Buttons ---- */
-
-/* Primary navy CTA — chunky civic button that presses into its shadow */
-.btn-primary {
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--lettering);
   font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--bone);
-  background-color: var(--navy);
-  border: 2px solid var(--navy);
-  border-radius: 9999px;
+  border-radius: var(--pill);
+}
+/* Navy and green: chunky, and they press into their shadow */
+.btn-primary, .btn-green {
   padding: 0.85rem 1.9rem;
-  box-shadow: 4px 4px 0 rgba(18, 40, 64, 0.28);
+  color: var(--bone);
+  border: 2px solid;
   transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.25s ease;
 }
-.btn-primary:hover {
-  background-color: var(--navy-deep);
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 rgba(18, 40, 64, 0.28);
-}
-.btn-primary:active { transform: translate(4px, 4px); box-shadow: 0 0 0 rgba(0,0,0,0); }
-
-/* Brush-green CTA — the flyer's "Interested?" energy */
-.btn-green {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-outfit), sans-serif;
-  font-weight: 700;
-  color: var(--bone);
-  /* green-ink (not green-deep): cream text needs 4.5:1, and this mid green is too
-     light for dark text too — so the fill itself goes a few shades deeper */
-  background-color: var(--green-ink);
-  border: 2px solid var(--green-ink);
-  border-radius: 9999px;
-  padding: 0.85rem 1.9rem;
-  box-shadow: 4px 4px 0 rgba(71, 115, 32, 0.3);
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.25s ease;
-}
-.btn-green:hover {
-  background-color: #3C6419;
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 rgba(71, 115, 32, 0.3);
-}
-.btn-green:active { transform: translate(4px, 4px); box-shadow: 0 0 0 rgba(0,0,0,0); }
-
-/* Outline button — low-emphasis actions */
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: var(--font-outfit), sans-serif;
-  font-weight: 700;
-  color: var(--navy);
-  background-color: transparent;
-  border: 2px solid var(--navy);
-  border-radius: 9999px;
-  padding: 0.85rem 1.7rem;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
-}
-.btn-outline:hover { background-color: var(--navy); color: var(--bone); transform: translateY(-1px); }
-/* On dark backgrounds */
-.btn-outline-cream { color: var(--bone); border-color: var(--bone); }
-.btn-outline-cream:hover { background-color: var(--bone); color: var(--navy); }
+.btn-primary { letter-spacing: 0.01em; background-color: var(--navy); border-color: var(--navy); box-shadow: var(--shade-press); }
+.btn-green { background-color: var(--green-ink); border-color: var(--green-ink); box-shadow: var(--shade-press-green); }
+.btn-primary:hover, .btn-green:hover { transform: translate(2px, 2px); }
+.btn-primary:hover { background-color: var(--navy-deep); box-shadow: var(--shade-pressed); }
+.btn-green:hover { background-color: var(--green-dark); box-shadow: var(--shade-pressed-green); }
+.btn-primary:active, .btn-green:active { transform: translate(4px, 4px); box-shadow: none; }
+/* Outlined: low emphasis, in navy or, on a navy band, in cream */
+.btn-outline, .btn-cream { padding: 0.85rem 1.7rem; border: 2px solid; transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease; }
+.btn-outline { color: var(--navy); border-color: var(--navy); }
+.btn-cream { color: var(--bone); border-color: var(--bone); }
+.btn-outline:hover, .btn-cream:hover { transform: translateY(-1px); }
+.btn-outline:hover { color: var(--bone); background-color: var(--navy); }
+.btn-cream:hover { color: var(--navy); background-color: var(--bone); }
+/* The calendar's green "See details" button, full size */
+.btn-lime { width: 100%; padding: 0.9rem 1.9rem; color: var(--navy-deep); background-color: var(--green); transition: background-color 0.2s ease; }
+.btn-lime:hover { background-color: var(--green-light); }
+@media (min-width: 768px) { .btn-lime { width: auto; flex-shrink: 0; } }
 
 /* ---- Cards ---- */
 
@@ -224,8 +262,8 @@ h1, h2, h3, h4, h5, h6 {
 .card {
   background-color: var(--paper);
   border: 1.5px solid var(--border);
-  border-radius: 1.1rem;
-  box-shadow: 0 10px 24px -18px rgba(18, 40, 64, 0.4);
+  border-radius: var(--corner);
+  box-shadow: var(--shade-card);
   transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
 }
 /* Only cards that are links react to hover */
@@ -233,7 +271,7 @@ a.card:hover,
 a.card:focus-visible {
   transform: translateY(-4px);
   border-color: var(--sky);
-  box-shadow: 0 20px 36px -20px rgba(18, 40, 64, 0.45);
+  box-shadow: var(--shade-card-up);
 }
 
 /* Event pill — recreates the 2026 events flyer: date lozenge + rounded bar */
@@ -260,26 +298,26 @@ a.card:focus-visible {
   border-radius: 1.75rem;
   padding: 0.85rem 0.6rem;
 }
-.event-line { color: var(--ash); }
+.event-line { margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.25rem; color: var(--ash); }
 /* An event with its own page: solid navy, with a green button. The rest stay paper. */
 .event-link { color: var(--bone); background-color: var(--navy); transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease; }
 .event-link .event-line { color: var(--bone); }
 .event-link:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px -16px rgba(18, 40, 64, 0.55);
+  box-shadow: var(--shade-event);
   background-color: var(--navy-deep);
 }
 .event-more {
   flex-shrink: 0;
   align-self: flex-start;
   padding: 0.5rem 1.15rem;
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--lettering);
   font-weight: 700;
   font-size: 0.95rem;
   line-height: 1.25;
   color: var(--navy-deep);
   background-color: var(--green);
-  border-radius: 9999px;
+  border-radius: var(--pill);
 }
 @media (min-width: 640px) {
   .event-more { align-self: center; }
@@ -294,12 +332,12 @@ a.card:focus-visible {
   width: 6.4rem; /* fits "22–28" */
   height: 3.9rem; /* the same size everywhere, however long the text beside it */
   border: 2px solid var(--navy);
-  border-radius: 9999px;
+  border-radius: var(--pill);
   line-height: 1;
   background-color: var(--paper);
 }
 
-.event-contact { padding: 0.3rem 0; /* easier to tap */ font-weight: 700; color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+.link-strong { padding: 0.3rem 0; /* easier to tap */ font-weight: 700; color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---- An event's own page ---- */
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; font-weight: 700; }
@@ -318,46 +356,29 @@ a.card:focus-visible {
   margin: -3.5rem auto 0;
   padding: 1rem;
   color: var(--bone);
-  background-color: var(--navy);
   border-radius: 2.5rem;
-  box-shadow: 0 24px 40px -24px rgba(18, 40, 64, 0.75);
+  box-shadow: var(--shade-banner);
 }
 .event-banner .event-date { width: 6.75rem; height: auto; padding: 1rem 0 1.1rem; }
-.event-banner-month, .event-banner-day { font-family: var(--font-outfit), sans-serif; font-weight: 800; white-space: nowrap; }
+.event-banner-month, .event-banner-day { font-family: var(--lettering); font-weight: 800; white-space: nowrap; }
 .event-banner-month { font-size: 1rem; letter-spacing: 0.08em; color: var(--green-ink); }
 .event-banner-day { font-size: 2rem; letter-spacing: -0.02em; color: var(--navy); }
-.event-banner-when { font-family: var(--font-outfit), sans-serif; font-weight: 700; font-size: 1.15rem; line-height: 1.25; text-wrap: balance; }
-/* The calendar's green "See details" button, full size */
-.btn-lime {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 0.9rem 1.9rem;
-  font-family: var(--font-outfit), sans-serif;
-  font-weight: 700;
-  color: var(--navy-deep);
-  background-color: var(--green);
-  border-radius: 9999px;
-  transition: background-color 0.2s ease;
-}
-.btn-lime:hover { background-color: #8CC34F; }
+.event-banner-when { font-family: var(--lettering); font-weight: 700; font-size: 1.15rem; line-height: 1.25; text-wrap: balance; }
 @media (min-width: 768px) {
-  .event-banner { flex-wrap: nowrap; gap: 1.75rem; width: calc(100% - 5rem); padding: 1rem 2rem 1rem 1rem; border-radius: 9999px; }
+  .event-banner { flex-wrap: nowrap; gap: 1.75rem; width: calc(100% - 5rem); padding: 1rem 2rem 1rem 1rem; border-radius: var(--pill); }
   .event-banner .event-date { width: 11.5rem; padding: 1rem 0 1.1rem; }
   .event-banner-day { font-size: 2.75rem; }
   .event-banner-when { font-size: 1.6rem; }
-  .btn-lime { width: auto; flex-shrink: 0; }
 }
-@media (max-width: 767px) { .guide-photo.is-low + .event-banner { margin-top: -1.25rem; } }
+@media (max-width: 767px) { :has(> .is-low) + .event-banner { margin-top: -1.25rem; } }
 
 .event-contacts { display: grid; gap: 1.25rem; margin-top: 1rem; }
-.event-contacts p { font-family: var(--font-outfit), sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--navy); }
-.event-contacts a { display: block; width: fit-content; max-width: 100%; padding: 0.55rem 0; font-size: 1.125rem; font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
-.event-contacts a:hover { color: var(--green-ink); }
+.event-contacts p { font-family: var(--lettering); font-weight: 700; font-size: 1.15rem; color: var(--navy); }
+.contact-line { display: block; width: fit-content; max-width: 100%; padding: 0.55rem 0; font-size: 1.125rem; font-weight: 600; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.contact-line:hover { color: var(--green-ink); }
 
 .event-quote { max-width: 52rem; margin: 4rem auto 0; text-align: center; }
-.event-quote blockquote { font-family: var(--font-outfit), sans-serif; font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.4; color: var(--navy); text-wrap: pretty; }
+.event-quote blockquote { font-family: var(--lettering); font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.4; color: var(--navy); text-wrap: pretty; }
 .event-quote figcaption { margin-top: 1rem; font-weight: 700; color: var(--green-ink); }
 
 /* No photo yet: the banner stands under the title at full width */
@@ -375,7 +396,7 @@ a.card:focus-visible {
    One drawing, two sizes: on the page and full screen, and both open showing all of it.
    The pins are sized in cqw, so they grow and shrink with the drawing. */
 .map-wrap { max-width: 72rem; margin: 1.5rem auto 0; }
-.map-frame { overflow: hidden; background-color: #E7EFD6; border: solid #fff; border-width: 10px 0; box-shadow: 0 24px 44px -26px rgba(18, 40, 64, 0.6); }
+.map-frame { overflow: hidden; background-color: var(--map-ground); border: solid var(--white); border-width: 10px 0; box-shadow: var(--shade-photo); }
 .map-sheet { position: relative; container-type: inline-size; }
 .map-tap { position: absolute; inset: 0; width: 100%; }
 .map-open { margin: 1.5rem 1rem 0; }
@@ -394,38 +415,38 @@ a.card:focus-visible {
 }
 @media (min-width: 1152px) {
   .map-wrap { padding: 0 1rem; }
-  .map-frame { border-width: 10px; border-radius: 1.1rem; }
+  .map-frame { border-width: 10px; border-radius: var(--corner); }
   .map-open, .map-key { margin-left: 0; }
 }
 
-.map-drawing { display: block; width: 100%; height: auto; background-color: #E7EFD6; }
+.map-drawing { display: block; width: 100%; height: auto; background-color: var(--map-ground); }
 .map-drawing path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.map-drawing text { font-family: var(--font-outfit), sans-serif; text-anchor: middle; }
-.map-local { stroke: #C3CBAF; stroke-width: 1.4; }
-.map-main { stroke: #8A917F; stroke-width: 3; }
+.map-drawing text { font-family: var(--lettering); text-anchor: middle; }
+.map-local { stroke: var(--map-lane); stroke-width: 1.4; }
+.map-main { stroke: var(--map-road); stroke-width: 3; }
 .map-highway { stroke: var(--navy); stroke-width: 4.5; }
 .map-creek { stroke: var(--river); stroke-width: 1.4; opacity: 0.55; }
 .map-shallows { stroke: var(--sky-soft); stroke-width: 13; }
 .map-river { stroke: var(--river); stroke-width: 6.5; }
 .map-drawing .map-water { fill: var(--river); stroke: var(--river); stroke-width: 3; }
-.map-trail { fill: none; stroke: #A3341F; stroke-width: 2.2; stroke-dasharray: 7 5; }
-.map-joins { stroke: #A3341F; stroke-width: 2.4; stroke-dasharray: 7 6; }
+.map-trail { fill: none; stroke: var(--trail); stroke-width: 2.2; stroke-dasharray: 7 5; }
+.map-joins { stroke: var(--trail); stroke-width: 2.4; stroke-dasharray: 7 6; }
 .map-route { stroke: var(--green-ink); stroke-width: 7; }
 /* The ORV map: a double line for the wide route, dots for motorcycle trails, and a gold band
    under the ones the cross country trail follows. The lines differ in shape, not only color. */
-.map-orv { stroke: #7A4A12; stroke-width: 9; }
-.map-orv-gap { stroke: #fff; stroke-width: 4; }
-.map-moto { fill: none; stroke: #A3341F; stroke-width: 2.5; stroke-linecap: round; }
+.map-orv { stroke: var(--orv-route); stroke-width: 9; }
+.map-orv-gap { stroke: var(--white); stroke-width: 4; }
+.map-moto { fill: none; stroke: var(--trail); stroke-width: 2.5; stroke-linecap: round; }
 .map-moto.is-plated { stroke: var(--charcoal); }
 .map-moto.is-dots { stroke-width: 9; stroke-dasharray: 0 24; }
-.map-cross { stroke: #EDBE36; stroke-width: 15; }
-.map-road-name { font-size: 17px; font-weight: 600; fill: var(--ash); stroke: #E7EFD6; stroke-width: 4; paint-order: stroke; }
-.map-town { font-size: 24px; font-weight: 800; fill: var(--navy); stroke: #E7EFD6; stroke-width: 5; paint-order: stroke; }
-.map-sign { fill: #fff; stroke: var(--navy); stroke-width: 2; }
+.map-cross { stroke: var(--cross-country); stroke-width: 15; }
+.map-road-name { font-size: 17px; font-weight: 600; fill: var(--ash); stroke: var(--map-ground); stroke-width: 4; paint-order: stroke; }
+.map-town { font-size: 24px; font-weight: 800; fill: var(--navy); stroke: var(--map-ground); stroke-width: 5; paint-order: stroke; }
+.map-sign { fill: var(--white); stroke: var(--navy); stroke-width: 2; }
 .map-sign-text { font-size: 13px; font-weight: 800; fill: var(--navy); }
-.map-place { fill: var(--green-ink); stroke: #fff; stroke-width: 2; }
+.map-place { fill: var(--green-ink); stroke: var(--white); stroke-width: 2; }
 .map-stem { stroke: var(--navy); stroke-width: 2.5; }
-.map-spot { fill: var(--navy); stroke: #fff; stroke-width: 2; }
+.map-spot { fill: var(--navy); stroke: var(--white); stroke-width: 2; }
 .map-scale { stroke: var(--navy); stroke-width: 2; }
 .map-drawing .map-north { fill: var(--navy); }
 
@@ -433,19 +454,19 @@ a.card:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--lettering);
   font-weight: 800;
   line-height: 1;
   color: var(--bone);
   background-color: var(--navy);
-  border-radius: 9999px;
+  border-radius: var(--pill);
 }
 .map-pin {
   position: absolute;
   width: 2.6cqw;
   height: 2.6cqw;
   font-size: 1.35cqw;
-  border: 0.16cqw solid #fff;
+  border: 0.16cqw solid var(--white);
   transform: translate(-50%, -50%);
 }
 .map-pin:hover { background-color: var(--green-ink); }
@@ -458,39 +479,42 @@ a.card:focus-visible {
    trail's own color for its riders. Each has its own picture too, so nothing depends on the color. */
 .map-icon { --sign: var(--green-ink); }
 .map-icon.is-parking, .map-icon.is-light { --sign: var(--navy); }
-.map-icon.is-atv, .map-icon.is-moto { --sign: #A3341F; }
-.map-icon.is-orv { --sign: #7A4A12; }
+.map-icon.is-atv, .map-icon.is-moto { --sign: var(--trail); }
+.map-icon.is-orv { --sign: var(--orv-route); }
 .map-icon.is-plated { --sign: var(--charcoal); }
-.map-icon .is-board { fill: var(--sign); stroke: #fff; stroke-width: 1.5; }
+.map-icon .is-board { fill: var(--sign); stroke: var(--white); stroke-width: 1.5; }
 .map-drawing .map-icon { transform: scale(1.2); }
-.map-icon path { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
-.map-icon .is-solid { fill: #fff; stroke: none; }
-.map-icon .is-wheel { fill: var(--sign); stroke: #fff; stroke-width: 2.5; }
+.map-icon path { fill: none; stroke: var(--white); stroke-linecap: round; stroke-linejoin: round; }
+.map-icon .is-solid { fill: var(--white); stroke: none; }
+.map-icon .is-wheel { fill: var(--sign); stroke: var(--white); stroke-width: 2.5; }
+/* The traffic light's three lamps */
+.light-stop { fill: var(--trail); }
+.light-wait { fill: var(--light-amber); }
+.light-go { fill: var(--green-ink); }
 .map-key-sign { flex-shrink: 0; width: 1.5rem; height: 1.5rem; overflow: visible; }
 .map-key .map-key-sign { width: 1.5rem; height: 1.5rem; }
 .map-drawing .map-arrow { fill: var(--navy); }
 .map-power { fill: none; stroke: var(--stone); stroke-width: 2.4; stroke-dasharray: 16 5 2 5; }
 .map-boards { fill: none; stroke: var(--navy); stroke-width: 9; }
-.map-planks { fill: none; stroke: #fff; stroke-width: 4.5; stroke-dasharray: 4 4; }
+.map-planks { fill: none; stroke: var(--white); stroke-width: 4.5; stroke-dasharray: 4 4; }
 .map-drawing .map-boards, .map-drawing .map-planks { stroke-linecap: butt; }
 .amenities { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.35rem 0 0.2rem; color: var(--ash); }
 .amenities li { display: flex; align-items: center; gap: 0.45rem; }
 .map-number { flex-shrink: 0; width: 2.4rem; height: 2.4rem; }
 .map-number.is-key { width: 1.5rem; height: 1.5rem; font-size: 0.8rem; }
 
-.map-full { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; background-color: #E7EFD6; }
+.map-full { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; background-color: var(--map-ground); }
 .map-room { flex: 1; min-height: 0; display: grid; overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y; cursor: grab; user-select: none; }
 .map-room:active { cursor: grabbing; }
 .map-room:focus-visible { outline-offset: -4px; }
 .map-room .map-sheet { margin: auto; }
 .map-tools { position: absolute; top: 1rem; right: 1rem; z-index: 2; display: grid; gap: 0.6rem; }
-.map-tool { display: grid; place-items: center; width: 3rem; height: 3rem; background-color: var(--navy); border: 2px solid #fff; border-radius: 9999px; box-shadow: 0 8px 18px -8px rgba(18, 40, 64, 0.7); }
+.map-tool { display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--bone); background-color: var(--navy); border: 2px solid var(--white); border-radius: var(--pill); box-shadow: var(--shade-tool); }
 .map-tool:hover { background-color: var(--navy-deep); }
 .map-tool:first-child { margin-bottom: 0.75rem; }
 .map-tool[aria-disabled="true"] { opacity: 0.45; cursor: default; }
-.map-tool svg { width: 1.4rem; fill: none; stroke: var(--bone); stroke-width: 2.5; stroke-linecap: round; }
 .map-card { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; min-height: 5.5rem; padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom)); background-color: var(--paper); border-top: 2px solid var(--navy); }
-.map-card-name { font-family: var(--font-outfit), sans-serif; font-weight: 700; font-size: 1.2rem; line-height: 1.25; color: var(--navy); }
+.map-card-name { font-family: var(--lettering); font-weight: 700; font-size: 1.2rem; line-height: 1.25; color: var(--navy); }
 @media (min-width: 768px) { .map-card { flex-wrap: nowrap; padding-inline: 2rem; } }
 
 .river-stops { margin-top: 1.5rem; border-top: 2px solid var(--navy); }
@@ -501,13 +525,12 @@ a.card:focus-visible {
 .local-map .map-road-name { font-size: 20px; }
 .local-map .map-road-name.is-small { font-size: 13px; stroke-width: 3; }
 .local-map .map-town { font-size: 28px; }
-.local-map .map-local { stroke: #B3BC9C; stroke-width: 2.2; }
+.local-map .map-local { stroke: var(--map-lane-near); stroke-width: 2.2; }
 .local-map .map-main { stroke-width: 4; }
 .local-map .map-highway { stroke-width: 6; }
 .local-map .map-shallows { stroke-width: 10; }
 .local-map .map-river { stroke-width: 5; }
 .local-map .map-trail { stroke-width: 3.2; stroke-dasharray: 9 7; }
-
 
 /* A map of a long trail: the trail leads, so it's solid and the ones that meet it are dashed */
 .trail-map .map-trail { stroke-width: 4.5; stroke-dasharray: none; }
@@ -562,9 +585,8 @@ a.card:focus-visible {
   .local-map .map-drawing .map-road-name.is-small { display: none; }
 }
 
-
 /* The small county map: fewer details, so its names can be large enough on a phone */
-.county-line { stroke: #6F7D52; stroke-width: 4; stroke-dasharray: 1 10; }
+.county-line { stroke: var(--map-county); stroke-width: 4; stroke-dasharray: 1 10; }
 .township-map .map-town { font-size: 29px; stroke-width: 8; }
 .township-map .map-highway { stroke-width: 6; }
 .township-map .map-shallows { stroke-width: 10; }
@@ -592,7 +614,7 @@ a.card:focus-visible {
 
 /* The government page: its first column is wide enough for the map of the townships */
 .phone-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 0.5rem; min-height: 3rem; border-bottom: 1.5px solid var(--border); break-inside: avoid; }
-.phone-list span { font-family: var(--font-outfit), sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--navy); }
+.phone-list span { font-family: var(--lettering); font-weight: 700; font-size: 1.05rem; color: var(--navy); }
 @media (max-width: 359px) { .phone-list span { font-size: 1rem; } }
 @media (max-width: 899px) { .phone-list { margin-top: 1rem; } }
 @media (min-width: 640px) { .phone-list { columns: 2 18.5rem; column-gap: 2rem; } }
@@ -601,13 +623,13 @@ a.card:focus-visible {
 
 /* Narrowing the lakes: a dropdown on phones, buttons on wider screens */
 .lake-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-bottom: 2.5rem; }
-.lake-filter-label { font-family: var(--font-outfit), sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--navy); }
+.lake-filter-label { font-family: var(--lettering); font-weight: 700; font-size: 1.15rem; color: var(--navy); }
 .lake-filter-buttons { display: none; }
 @media (min-width: 768px) {
   .lake-filter .month-pick { display: none; }
   .lake-filter-buttons { display: flex; gap: 0.6rem; }
 }
-.lake-choice { min-height: 2.75rem; padding: 0.4rem 1.35rem; font-family: var(--font-outfit), sans-serif; font-weight: 700; color: var(--navy); background-color: #fff; border: 2px solid var(--navy); border-radius: 9999px; transition: background-color 0.2s ease; }
+.lake-choice { min-height: 2.75rem; padding: 0.4rem 1.35rem; font-family: var(--lettering); font-weight: 700; color: var(--navy); background-color: var(--white); border: 2px solid var(--navy); border-radius: var(--pill); transition: background-color 0.2s ease; }
 .lake-choice:hover { background-color: var(--navy-soft); }
 .lake-choice[aria-pressed="true"] { color: var(--bone); background-color: var(--navy); }
 
@@ -620,10 +642,10 @@ a.card:focus-visible {
 /* The months stay in view, just under the site's header, while a group scrolls by */
 .hatch-table thead { position: sticky; top: 4.5rem; z-index: 1; background-color: var(--cream); }
 .hatch-table thead tr { padding: 0.6rem 0 0.5rem; border-bottom: 2px solid var(--navy); }
-.hatch-table thead th { font-family: var(--font-outfit), sans-serif; font-weight: 700; color: var(--navy); }
+.hatch-table thead th { font-family: var(--lettering); font-weight: 700; color: var(--navy); }
 .hatch-table tbody tr { padding: 0.9rem 0 1rem; border-bottom: 1.5px solid var(--border); }
 .hatch-table tr > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
-.hatch-name { font-family: var(--font-outfit), sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--navy); }
+.hatch-name { font-family: var(--lettering); font-weight: 700; font-size: 1.2rem; color: var(--navy); }
 .hatch-latin { display: block; color: var(--ash); }
 .hatch-table tbody .hatch-when { display: block; margin-bottom: 0.5rem; }
 /* On phones the months are the only heading to see; the rest are still read aloud */
@@ -637,8 +659,8 @@ a.card:focus-visible {
   position: relative;
   display: block;
   height: 1.5rem;
-  background: repeating-linear-gradient(to right, #CFC8B6 0 1px, transparent 1px calc(100% / 6));
-  border-right: 1px solid #CFC8B6;
+  background: repeating-linear-gradient(to right, var(--chart-line) 0 1px, transparent 1px calc(100% / 6));
+  border-right: 1px solid var(--chart-line);
 }
 .hatch-track > span { position: absolute; top: 0.3rem; bottom: 0.3rem; background-color: var(--sky-deep); border-radius: 4px; forced-color-adjust: none; }
 @media (min-width: 900px) {
@@ -651,19 +673,27 @@ a.card:focus-visible {
 }
 
 /* ---- Month calendar ---- */
+.month-row { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; }
+@media (min-width: 640px) { .month-row { gap: 1.25rem; } }
 .month-pick {
   appearance: none;
   min-width: 0;
   padding: 0.7rem 3rem 0.7rem 1.5rem;
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--lettering);
   font-weight: 700;
   font-size: 1.35rem;
   line-height: 1.2;
   color: var(--navy);
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D3A5C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1.2rem center / 1.1rem;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D3A5C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1.2rem center / 1.1rem;
   border: 2px solid var(--navy);
-  border-radius: 9999px;
+  border-radius: var(--pill);
   cursor: pointer;
+}
+/* On a phone the month and its year both have to fit between the arrows: 16px is the least, or iPhones zoom in */
+@media (max-width: 411px) { .month-row .month-pick { padding: 0.7rem 2.4rem 0.7rem 1rem; font-size: 1.2rem; background-position: right 0.9rem center; } }
+@media (max-width: 359px) {
+  .month-row { gap: 0.375rem; }
+  .month-row .month-pick { padding: 0.7rem 2rem 0.7rem 0.75rem; font-size: 1.05rem; background-position: right 0.65rem center; }
 }
 .month-step {
   flex-shrink: 0;
@@ -674,14 +704,14 @@ a.card:focus-visible {
   height: 3rem;
   color: var(--bone);
   background-color: var(--navy);
-  border-radius: 9999px;
+  border-radius: var(--pill);
   transition: background-color 0.2s ease;
 }
 .month-step:hover { background-color: var(--navy-deep); }
 
 .cal-weekday {
   padding: 0.6rem 0;
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--lettering);
   font-weight: 700;
   font-size: 0.85rem;
   color: var(--stone);
@@ -694,7 +724,7 @@ a.card:focus-visible {
   justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 9999px;
+  border-radius: var(--pill);
   color: var(--stone);
 }
 .cal-dot.has-event { font-weight: 800; color: var(--navy); background-color: var(--sky-soft); }
@@ -704,9 +734,9 @@ a.card:focus-visible {
 /* Wide screens: one sheet, with event names in the days */
 .cal-sheet {
   overflow: hidden;
-  background-color: #fff;
+  background-color: var(--white);
   border: 2px solid var(--navy);
-  border-radius: 1.1rem;
+  border-radius: var(--corner);
 }
 .cal-sheet .cal-weekday { color: var(--bone); background-color: var(--navy); }
 .cal-week {
@@ -729,7 +759,7 @@ a.card:focus-visible {
   font-weight: 700;
   color: var(--ash);
 }
-.cal-number.is-today { border: 2px solid var(--green-deep); border-radius: 9999px; }
+.cal-number.is-today { border: 2px solid var(--green-deep); border-radius: var(--pill); }
 .cal-bar {
   align-self: start;
   margin: 0 0.35rem 0.35rem;
@@ -747,11 +777,11 @@ a.cal-bar:hover { background-color: var(--navy-deep); }
   display: table;
   margin: 0.35rem 0 0.15rem;
   padding: 0.15rem 0.6rem;
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--lettering);
   font-size: 0.78rem;
   color: var(--navy-deep);
   background-color: var(--green);
-  border-radius: 9999px;
+  border-radius: var(--pill);
 }
 
 /* ---- Visitors Guide: the seal's river, with the guide's pages along its banks ---- */
@@ -760,9 +790,9 @@ a.cal-bar:hover { background-color: var(--navy-deep); }
 .guide-photo {
   position: relative;
   overflow: hidden;
-  border: 10px solid #fff;
-  border-radius: 1.1rem;
-  box-shadow: 0 24px 44px -26px rgba(18, 40, 64, 0.6);
+  border: 10px solid var(--white);
+  border-radius: var(--corner);
+  box-shadow: var(--shade-photo);
 }
 
 .river-run { position: relative; padding: 3.5rem 0 3rem; }
@@ -782,10 +812,11 @@ a.cal-bar:hover { background-color: var(--navy-deep); }
 .bank-title { font-size: 2.25rem; margin-bottom: 1.5rem; }
 .stops { display: grid; gap: 0.85rem; }
 
-.stop { display: block; padding: 1.05rem 1.5rem; }
+.stop { display: block; }
+.stop-plain { padding: 1.05rem 1.5rem; }
 .stop-name {
   display: block;
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--lettering);
   font-weight: 700;
   font-size: 1.25rem;
   line-height: 1.25;
@@ -820,7 +851,7 @@ a.cal-bar:hover { background-color: var(--navy-deep); }
   .bank > .bend, .pool > .bend { position: absolute; }
   .bank-title { font-size: 1.75rem; }
   .bank .stops, .pool-stops { width: 84%; }
-  .bank-photo { width: 47%; margin-top: 1.75rem; aspect-ratio: 4 / 5; }
+  .bank-photo { width: 47%; margin-top: 1.75rem; }
   .bank-left { padding-bottom: 9rem; /* open water, where the river crosses */ }
   .bank-right { padding-bottom: 3.5rem; }
   .bank-right .bank-title, .pool .bank-title { padding-left: 34%; }
@@ -837,7 +868,6 @@ a.cal-bar:hover { background-color: var(--navy-deep); }
 /* Wide screens: each group fills the inside of a bend, with a photo on the far bank */
 @media (min-width: 1024px) {
   .bend { display: none; }
-  .bank-photo { aspect-ratio: 4 / 5; }
   .bank { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2rem; align-items: center; }
   .bank > * { grid-row: 1; }
   .bank-left .bank-stops { grid-column: 1 / 7; }
@@ -865,9 +895,9 @@ a.cal-bar:hover { background-color: var(--navy-deep); }
   width: 100%;
   font-size: 1rem; /* 16px or more, or iPhones zoom in on the field */
   color: var(--charcoal);
-  background-color: #fff;
+  background-color: var(--white);
   border: 1.5px solid var(--stone);
-  border-radius: 0.8rem;
+  border-radius: var(--corner-field);
   padding: 0.75rem 1rem;
 }
 textarea.field { resize: vertical; min-height: 8rem; }
@@ -881,9 +911,9 @@ textarea.field { resize: vertical; min-height: 8rem; }
 .form-failed {
   padding: 1rem 1.2rem;
   border: 2px solid var(--error);
-  border-radius: 0.8rem;
+  border-radius: var(--corner-field);
   color: var(--charcoal);
-  background-color: #fff;
+  background-color: var(--white);
 }
 
 /* Reason choices — rounded bars like the event pills; the divider's spark marks the pick */
@@ -896,9 +926,9 @@ textarea.field { resize: vertical; min-height: 8rem; }
   padding: 0.6rem 1.2rem;
   font-weight: 700;
   color: var(--navy);
-  background-color: #fff;
+  background-color: var(--white);
   border: 2px solid var(--stone);
-  border-radius: 9999px;
+  border-radius: var(--pill);
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
@@ -918,7 +948,7 @@ textarea.field { resize: vertical; min-height: 8rem; }
   width: 1.4rem;
   height: 1.4rem;
   border: 2px solid currentColor;
-  border-radius: 9999px;
+  border-radius: var(--pill);
   font-size: 0.85rem;
   line-height: 1;
 }
@@ -936,17 +966,15 @@ textarea.field { resize: vertical; min-height: 8rem; }
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--lettering);
   font-weight: 700;
   font-size: 0.76rem;
   letter-spacing: 0.02em;
   color: var(--green-ink);
   background-color: var(--green-soft);
-  border-radius: 9999px;
+  border-radius: var(--pill);
   padding: 0.3rem 0.8rem;
 }
-.badge-sky { color: var(--sky-ink); background-color: var(--sky-soft); }
-.badge-navy { color: var(--bone); background-color: var(--navy); }
 
 /* ---- Decorative bits ---- */
 
@@ -969,12 +997,31 @@ textarea.field { resize: vertical; min-height: 8rem; }
   font-size: 0.9rem;
 }
 
-/* Hide scrollbars on horizontal strips */
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
+/* A member on the home page */
+.member-pill { padding: 0.5rem 1rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: var(--navy); background-color: var(--cream); border: 1.5px solid var(--border); border-radius: var(--pill); }
 
-/* Subtle dotted texture */
+/* The volunteer flyer, on navy */
+.flyer { position: relative; width: 14rem; aspect-ratio: 2 / 3; overflow: hidden; border: 2px solid color-mix(in srgb, var(--green) 40%, transparent); border-radius: 1rem; box-shadow: var(--shade-flyer); }
+@media (min-width: 768px) { .flyer { width: 16rem; } }
+
+/* A soft light in a section's corner */
+.glow { position: absolute; border-radius: var(--pill); filter: blur(64px); pointer-events: none; }
+.glow-sky { background: radial-gradient(circle, var(--sky) 0%, transparent 70%); }
+.glow-green { background: radial-gradient(circle, var(--green) 0%, transparent 70%); }
+.glow-top { top: 0; right: 0; transform: translate(25%, -30%); }
+.glow-corner { top: 0; right: 0; transform: translate(30%, -30%); }
+.glow-bottom { bottom: 0; left: 0; transform: translate(-25%, 30%); }
+.glow-corner-low { bottom: 0; left: 0; transform: translate(-30%, 30%); }
+/* Behind the seal, and in the corner of the warbler's card */
+.glow-behind { position: absolute; inset: -1rem; border-radius: var(--pill); opacity: 0.3; filter: blur(40px); background: radial-gradient(circle, var(--sky) 0%, transparent 70%); }
+.glow-spot { position: absolute; top: 0; right: 0; width: 14rem; height: 14rem; border-radius: var(--pill); opacity: 0.1; filter: blur(40px); pointer-events: none; background: radial-gradient(circle, var(--green) 0%, transparent 70%); }
+
+/* Subtle dotted texture, over a whole section */
 .dot-texture {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  pointer-events: none;
   background-image: radial-gradient(var(--navy) 1.3px, transparent 1.3px);
   background-size: 26px 26px;
 }
@@ -990,8 +1037,3 @@ textarea.field { resize: vertical; min-height: 8rem; }
 .stagger-2 { animation-delay: 0.2s; }
 .stagger-3 { animation-delay: 0.3s; }
 .stagger-4 { animation-delay: 0.4s; }
-.stagger-5 { animation-delay: 0.5s; }
-
-@media (prefers-reduced-motion: reduce) {
-  .fade-in-up { animation: none; opacity: 1; }
-}

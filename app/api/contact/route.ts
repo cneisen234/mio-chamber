@@ -1,47 +1,37 @@
-// Receives the contact form (components/ContactForm.tsx): drop bots, check the
-// fields, check reCAPTCHA, then email the chamber. Anything that goes wrong
-// answers "not sent", and the form tells the visitor to call or email instead.
-
 import { checkContact, findReason, readContact } from '@/lib/contact';
 import { buildContactEmail } from '@/lib/contactEmail';
 import { verifyRecaptcha } from '@/lib/recaptcha';
+import type { Answer } from '@/lib/send';
 import { sendToChamber } from '@/lib/sendgrid';
 
+const refuse = (status: number, problems?: Record<string, string>) =>
+  Response.json({ ok: false, problems } satisfies Answer, { status });
+
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
-  try {
-    const parsed: unknown = await request.json();
-    if (!parsed || typeof parsed !== 'object') throw new Error('not an object');
-    body = parsed as Record<string, unknown>;
-  } catch {
-    return Response.json({ ok: false }, { status: 400 });
-  }
+  const body: unknown = await request.json().catch(() => null);
+  if (!body || typeof body !== 'object') return refuse(400);
+  const { company, token, ...typed } = body as Record<string, unknown>;
 
-  // Hidden field people never see. Bots that fill it in are told it worked.
-  if (typeof body.company === 'string' && body.company.trim()) {
-    return Response.json({ ok: true });
-  }
+  // Only a bot fills in the box people can't see: it's told it worked, and nothing is sent.
+  if (typeof company === 'string' && company.trim()) return Response.json({ ok: true });
 
-  const values = readContact(body);
-  const errors = checkContact(values);
-  const reason = findReason(values.reason);
-  if (!reason || Object.keys(errors).length > 0) {
-    return Response.json({ ok: false, errors }, { status: 400 });
-  }
+  const contact = readContact(typed);
+  const problems = checkContact(contact);
+  const reason = findReason(contact.reason);
+  if (!reason || Object.keys(problems).length > 0) return refuse(400, problems);
 
   try {
-    const token = typeof body.token === 'string' ? body.token : '';
-    if (!(await verifyRecaptcha(token, 'contact'))) {
-      console.error('Contact form: reCAPTCHA said no, or its key is missing');
-      return Response.json({ ok: false }, { status: 403 });
+    if (!(await verifyRecaptcha(typeof token === 'string' ? token : '', 'contact'))) {
+      console.error('[contact] reCAPTCHA refused it, or its key is missing');
+      return refuse(403);
     }
     await sendToChamber({
-      ...buildContactEmail(reason, values),
-      replyTo: { email: values.email, name: values.name },
+      ...buildContactEmail(reason, contact),
+      replyTo: { email: contact.email, name: contact.name },
     });
   } catch (err) {
-    console.error('Contact form: message not sent.', err);
-    return Response.json({ ok: false }, { status: 502 });
+    console.error('[contact] The message was not sent:', err);
+    return refuse(502);
   }
 
   return Response.json({ ok: true });

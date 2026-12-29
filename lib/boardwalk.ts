@@ -1,5 +1,5 @@
-import type { MapSign } from '@/components/MapIcons';
-import type { MapStop } from '@/components/MapViewer';
+import { directionsHref } from '@/lib/links';
+import type { Arrow, MapLabels, MapStop, SignSpot } from '@/lib/maps';
 
 // Page 6 of the chamber's guide: the boardwalk and how to drive there. The places on the
 // map (at, pin) are in the units of data/maps/drawn/luzerne-boardwalk.json. That drawing is
@@ -13,7 +13,7 @@ export const boardwalkFacts = [
 ];
 
 // Google Maps doesn't know Forest Road 3023, so directions go to where it leaves Galloway Road
-const turnoff = 'https://www.google.com/maps/dir/?api=1&destination=44.60369,-84.26348';
+const turnoff = directionsHref('44.60369,-84.26348');
 
 export const boardwalkDrive: MapStop[] = [
   { name: 'M-72 traffic light in Luzerne', offers: 'Drive south on Deeter Road for 1/2 mile.', at: [470, 179], pin: [424, 116], sign: 'light' },
@@ -24,17 +24,17 @@ export const boardwalkDrive: MapStop[] = [
 ];
 
 // Where the creek is crossed: by M-72 and Park Rd, whose bridges are side by side and share a sign, and by the trail
-export const boardwalkSigns: { sign: MapSign; at: [number, number] }[] = [
+export const boardwalkSigns: SignSpot[] = [
   { sign: 'bridge', at: [579, 172] },
   { sign: 'bridge', at: [799, 428.9] },
 ];
 // M-72 carries on west, and northeast to Mio
-export const boardwalkArrows: { at: [number, number]; turn: number }[] = [
+export const boardwalkArrows: Arrow[] = [
   { at: [24, 178], turn: 180 },
   { at: [786, 22], turn: -50 },
 ];
 
-export const boardwalkLabels = {
+export const boardwalkLabels: MapLabels = {
   towns: [
     { text: 'Luzerne', at: [350, 158], phone: [300, 150] },
     { text: 'Luzerne Boardwalk', at: [962, 402], phone: [975, 372] },
@@ -64,4 +64,4 @@ export const boardwalkLabels = {
     { text: '72', at: [726, 84] },
   ],
   places: [],
-} satisfies Record<string, { text: string; at: [number, number]; turn?: number; phone?: [number, number] }[]>;
+};

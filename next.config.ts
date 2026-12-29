@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Explore became the Visitors Guide in December 2026
+  // The Visitors Guide's old address
   redirects() {
     return [{ source: "/explore", destination: "/visitors-guide", permanent: true }];
   },

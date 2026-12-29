@@ -1,235 +1,150 @@
-import Link from 'next/link';
-import Image from 'next/image';
 import type { Metadata } from 'next';
-import { getNextEvents } from '@/lib/calendar';
-import { chamber, pillars, memberDirectory, communityPhotos } from '@/lib/chamber';
-import EventCard from '@/components/EventCard';
+import { Button, ButtonRow } from '@/components/Button';
+import Card from '@/components/Card';
+import ComingUp from '@/components/ComingUp';
+import CommunityPhotos from '@/components/CommunityPhotos';
+import Glow from '@/components/Glow';
+import { IconDisc } from '@/components/Icon';
+import { Seal } from '@/components/Logo';
+import { Eyebrow, Marker, Section, SectionHead } from '@/components/Page';
+import Title from '@/components/Title';
+import { ACCENTS } from '@/lib/accents';
+import { chamber, memberDirectory, pillars } from '@/lib/chamber';
+import { todayInMichigan } from '@/lib/dates';
 
 const members = memberDirectory.flatMap((g) => g.members);
 
-// Re-render hourly so past events drop off the "Coming up" list.
-export const revalidate = 3600;
+export const revalidate = 3600; // an hour
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default function Home() {
-  const comingUp = getNextEvents();
-
   return (
     <>
-      {/* ---- Hero ---- */}
       <section className="relative overflow-hidden">
-        <div
-          className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, var(--sky) 0%, transparent 70%)', transform: 'translate(25%, -30%)' }}
-        />
-        <div
-          className="absolute bottom-0 left-0 w-[460px] h-[460px] rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, var(--green) 0%, transparent 70%)', transform: 'translate(-25%, 30%)' }}
-        />
-        <div className="dot-texture absolute inset-0 opacity-[0.03] pointer-events-none" />
+        <Glow look="home" />
+        <Glow look="homeLow" />
+        <div className="dot-texture" />
 
-        <div className="container mx-auto px-4 py-20 md:py-28 relative">
-          <div className="grid md:grid-cols-12 gap-12 items-center">
+        <div className="relative container mx-auto px-4 py-20 md:py-28">
+          <div className="grid items-center gap-12 md:grid-cols-12">
             <div className="md:col-span-7">
               <p className="script-accent fade-in-up">Welcome to Oscoda County</p>
-              <h1 className="mt-2 text-4xl md:text-6xl fade-in-up stagger-1" style={{ color: 'var(--navy)' }}>
-                The Chamber of Commerce for{' '}
-                <span style={{ color: 'var(--green-deep)' }}>Mio, Michigan</span>.
-              </h1>
-              <p className="mt-6 text-lg md:text-xl max-w-xl fade-in-up stagger-2" style={{ color: 'var(--ash)' }}>
-                {chamber.blurb}
-              </p>
-              <div className="mt-8 flex flex-col sm:flex-row gap-4 fade-in-up stagger-3">
-                <Link href="/visitors-guide" className="btn-primary text-base">See the Visitors Guide</Link>
-                <Link href="/events" className="btn-outline text-base">See Upcoming Events</Link>
+              <div className="fade-in-up stagger-1">
+                <Title as="h1" look="home">
+                  The Chamber of Commerce for <span className="text-green-deep">Mio, Michigan</span>.
+                </Title>
               </div>
-              <p className="mt-8 font-marker text-4xl fade-in-up stagger-4" style={{ color: 'var(--green-deep)' }}>
-                {chamber.tagline}
-              </p>
+              <p className="fade-in-up stagger-2 mt-6 max-w-xl text-lg text-ash md:text-xl">{chamber.blurb}</p>
+              <div className="fade-in-up stagger-3 mt-8">
+                <ButtonRow>
+                  <Button href="/visitors-guide">See the Visitors Guide</Button>
+                  <Button look="outline" href="/events">See Upcoming Events</Button>
+                </ButtonRow>
+              </div>
+              <p className="fade-in-up stagger-4 mt-8 font-marker text-4xl text-green-deep">{chamber.tagline}</p>
             </div>
 
-            <div className="md:col-span-5 flex justify-center fade-in-up stagger-2">
+            <div className="fade-in-up stagger-2 flex justify-center md:col-span-5">
               <div className="relative">
-                <div
-                  className="absolute -inset-4 rounded-full opacity-30 blur-2xl"
-                  style={{ background: 'radial-gradient(circle, var(--sky) 0%, transparent 70%)' }}
-                />
-                <Image
-                  src="/photos/logo.webp"
-                  alt="Chamber of Commerce for Oscoda County seal"
-                  width={448}
-                  height={448}
-                  className="relative w-64 md:w-80 h-auto rounded-full shadow-xl"
-                  loading="eager"
-                />
+                <div className="glow-behind" />
+                <Seal look="home" alt="Chamber of Commerce for Oscoda County seal" first />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ---- Two audiences ---- */}
-      <section className="section-padding" style={{ backgroundColor: 'var(--paper)' }}>
-        <div className="container mx-auto max-w-5xl">
-          <div className="text-center mb-12 flex flex-col items-center">
-            <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
-              Who we&apos;re here for
-            </h2>
-            <div className="divider-spark mt-5" />
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Visitors */}
-            <div className="card p-8 flex flex-col">
-              <div className="w-14 h-14 rounded-full flex items-center justify-center mb-5" style={{ backgroundColor: 'var(--sky-soft)' }}>
-                <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--sky-deep)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 21s-7-5.4-7-11a7 7 0 0114 0c0 5.6-7 11-7 11z" />
-                  <circle cx="12" cy="10" r="2.5" />
-                </svg>
-              </div>
-              <h3 className="text-2xl mb-3" style={{ color: 'var(--navy)' }}>Just visiting?</h3>
-              <p className="leading-relaxed mb-6" style={{ color: 'var(--ash)' }}>
-                We&apos;ll point you to the best places to paddle, ride, eat, and explore.
-              </p>
-              <Link href="/visitors-guide" className="btn-primary mt-auto self-start text-sm">Plan your trip</Link>
+      <Section width="page" paper>
+        <SectionHead title="Who we're here for" />
+        <div className="grid gap-8 md:grid-cols-2">
+          <Card look="large">
+            <IconDisc name="pin" look="audience" color="sky" />
+            <Title as="h3" look="audience">Just visiting?</Title>
+            <p className="mb-6 leading-relaxed text-ash">We&apos;ll point you to the best places to paddle, ride, eat, and explore.</p>
+            <div className="mt-auto flex">
+              <Button small href="/visitors-guide">Plan your trip</Button>
             </div>
+          </Card>
 
-            {/* Businesses */}
-            <div className="card p-8 flex flex-col">
-              <div className="w-14 h-14 rounded-full flex items-center justify-center mb-5" style={{ backgroundColor: 'var(--green-soft)' }}>
-                <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M3 9l1-4h16l1 4M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9M4 9h16" />
-                  <path d="M9 20v-6h6v6" />
-                </svg>
-              </div>
-              <h3 className="text-2xl mb-3" style={{ color: 'var(--navy)' }}>Own a business?</h3>
-              <p className="leading-relaxed mb-6" style={{ color: 'var(--ash)' }}>
-                We celebrate your grand openings, send visitors your way, and bring the
-                whole county&apos;s business community together.
-              </p>
-              <Link href="/membership" className="btn-green mt-auto self-start text-sm">Join the Chamber</Link>
+          <Card look="large">
+            <IconDisc name="shop" look="audience" color="green" />
+            <Title as="h3" look="audience">Own a business?</Title>
+            <p className="mb-6 leading-relaxed text-ash">
+              We celebrate your grand openings, send visitors your way, and bring the
+              whole county&apos;s business community together.
+            </p>
+            <div className="mt-auto flex">
+              <Button look="green" small href="/membership">Join the Chamber</Button>
             </div>
+          </Card>
+        </div>
+      </Section>
+
+      <Section width="page">
+        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="eyebrow mb-2 block">Mark your calendar</span>
+            <Title as="h2" look="section">Coming up</Title>
+          </div>
+          <div className="flex">
+            <Button look="outline" small href="/events">All events</Button>
           </div>
         </div>
-      </section>
+        <ComingUp drawn={todayInMichigan()} as="h3" />
+      </Section>
 
-      {/* ---- Featured events ---- */}
-      <section className="section-padding">
-        <div className="container mx-auto max-w-5xl">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
-            <div>
-              <span className="eyebrow mb-2 block">Mark your calendar</span>
-              <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>Coming up</h2>
-            </div>
-            <Link href="/events" className="btn-outline text-sm self-start sm:self-auto">All events</Link>
-          </div>
-
-          <div className="grid gap-4 auto-rows-fr">
-            {comingUp.map((e) => (
-              <EventCard key={e.start + e.event.title} item={e} />
-            ))}
-          </div>
+      <Section width="wide" paper>
+        <SectionHead eyebrow="Right out our back door" title="It's all in the seal" />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {pillars.map((p) => (
+            <Card key={p.title} look="small">
+              <div className={`mb-4 size-11 rounded-full ${ACCENTS[p.accent].fill}`} />
+              <Title as="h3" look="card">{p.title}</Title>
+              <p className="text-sm leading-relaxed text-ash">{p.blurb}</p>
+            </Card>
+          ))}
         </div>
-      </section>
-
-      {/* ---- Outdoor pillars ---- */}
-      <section className="section-padding" style={{ backgroundColor: 'var(--paper)' }}>
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-12 flex flex-col items-center">
-            <span className="eyebrow mb-3">Right out our back door</span>
-            <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
-              It&apos;s all in the seal
-            </h2>
-            <div className="divider-spark mt-5" />
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pillars.map((p) => (
-              <div key={p.id} className="card p-6">
-                <div className="w-11 h-11 rounded-full mb-4" style={{ backgroundColor: p.accentVar }} />
-                <h3 className="text-xl mb-2" style={{ color: 'var(--navy)' }}>{p.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--ash)' }}>{p.blurb}</p>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <Link href="/visitors-guide" className="btn-primary text-sm">See the Visitors Guide</Link>
-          </div>
+        <div className="mt-10 text-center">
+          <Button small href="/visitors-guide">See the Visitors Guide</Button>
         </div>
-      </section>
+      </Section>
 
-      {/* ---- Community photos ---- */}
-      <section className="section-padding">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-10 flex flex-col items-center">
-            <h2 className="text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>Around the county</h2>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {communityPhotos.map((img) => (
-              <div key={img.src} className="relative aspect-square rounded-2xl overflow-hidden shadow-md">
-                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 25vw" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CommunityPhotos title="Around the county" />
 
-      {/* ---- Proud members ---- */}
-      <section className="section-padding" style={{ backgroundColor: 'var(--paper)' }}>
-        <div className="container mx-auto max-w-5xl text-center">
-          <span className="eyebrow mb-3 block">Proud to represent</span>
-          <h2 className="text-3xl md:text-4xl mb-8" style={{ color: 'var(--navy)' }}>
-            Our members &amp; supporters
-          </h2>
+      <Section width="page" paper>
+        <div className="text-center">
+          <Eyebrow>Proud to represent</Eyebrow>
+          <Title as="h2" look="members">Our members &amp; supporters</Title>
           <div className="flex flex-wrap justify-center gap-2.5">
-            {members.map((m) => {
-              const pillClass = 'px-4 py-2 rounded-full text-sm font-semibold';
-              const pillStyle = { backgroundColor: 'var(--cream)', color: 'var(--navy)', border: '1.5px solid var(--border)' };
-              return m.url ? (
-                <a
-                  key={m.name}
-                  href={m.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${pillClass} hover:underline`}
-                  style={pillStyle}
-                >
-                  {m.name}
-                </a>
+            {members.map((m) =>
+              m.url ? (
+                <a key={m.name} href={m.url} target="_blank" rel="noopener noreferrer" className="member-pill hover:underline">{m.name}</a>
               ) : (
-                <span key={m.name} className={pillClass} style={pillStyle}>
-                  {m.name}
-                </span>
-              );
-            })}
+                <span key={m.name} className="member-pill">{m.name}</span>
+              ),
+            )}
           </div>
           <div className="mt-9">
-            <Link href="/membership" className="btn-primary text-sm">See all members &amp; join</Link>
+            <Button small href="/membership">See all members &amp; join</Button>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* ---- Volunteer banner ---- */}
-      <section className="band-navy relative overflow-hidden" style={{ backgroundColor: 'var(--navy)' }}>
-        <div
-          className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, var(--green) 0%, transparent 70%)', transform: 'translate(30%, -30%)' }}
-        />
-        <div className="container mx-auto px-4 py-16 md:py-20 relative">
+      <section className="band-navy relative overflow-hidden">
+        <Glow look="banner" />
+        <div className="relative container mx-auto px-4 py-16 md:py-20">
           <div className="max-w-3xl">
-            <p className="font-marker text-4xl mb-2" style={{ color: 'var(--green)' }}>We need you!</p>
-            <h2 className="text-3xl md:text-5xl mb-5" style={{ color: 'var(--bone)' }}>
-              A few hours can make a big difference
-            </h2>
-            <p className="text-lg mb-8" style={{ color: 'var(--bone)', opacity: 0.85 }}>
+            <Marker>We need you!</Marker>
+            <Title as="h2" look="banner" color="bone">A few hours can make a big difference</Title>
+            <p className="mb-8 text-lg text-bone opacity-85">
               Answer phones, greet visitors, help with events, or lend a hand around the
               office — on a schedule that works for you.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/volunteer" className="btn-green text-base">Become a volunteer</Link>
-              <Link href="/contact" className="btn-outline btn-outline-cream text-base">Get in touch</Link>
-            </div>
+            <ButtonRow>
+              <Button look="green" href="/volunteer">Become a volunteer</Button>
+              <Button look="cream" href="/contact">Get in touch</Button>
+            </ButtonRow>
           </div>
         </div>
       </section>

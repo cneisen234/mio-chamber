@@ -2,8 +2,11 @@
 
 import Link from 'next/link';
 import { useRef, useState } from 'react';
-import EventCard from '@/components/EventCard';
 import { type DatedEvent, getMonthEvents, getUndatedEvents, monthName, monthWeeks } from '@/lib/calendar';
+import Dropdown from './Dropdown';
+import EventCard from './EventCard';
+import Icon from './Icon';
+import { useToday } from './use-today';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -13,7 +16,8 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
     Two drawings of the days: names in the days on a wide screen, marked days on a
     phone. Both are hidden from screen readers and skipped by the Tab key, because
     the list underneath has every event with its dates, details and links. */
-export default function MonthCalendar({ today }: { today: string }) {
+export default function MonthCalendar({ drawn }: { drawn: string }) {
+  const today = useToday(drawn);
   const [thisYear, thisMonth] = today.split('-').map(Number);
   const months = Array.from({ length: 12 }, (_, i) => {
     const index = thisMonth - 1 + i;
@@ -41,15 +45,16 @@ export default function MonthCalendar({ today }: { today: string }) {
 
   return (
     <div>
-      <div className="flex items-center justify-center gap-3 sm:gap-5 mb-8">
-        <StepButton ref={back} label="Previous month" hidden={picked === 0} onClick={() => step(-1)} path="M15 5l-7 7 7 7" />
+      <div className="month-row">
+        <StepButton ref={back} label="Previous month" hidden={picked === 0} onClick={() => step(-1)} icon="back" />
         <label htmlFor="month" className="sr-only">Month</label>
-        <select id="month" className="month-pick" value={picked} onChange={(e) => setPicked(Number(e.target.value))}>
-          {months.map((m, i) => (
-            <option key={i} value={i}>{monthName(m.year, m.month)}</option>
-          ))}
-        </select>
-        <StepButton ref={forward} label="Next month" hidden={picked === months.length - 1} onClick={() => step(1)} path="M9 5l7 7-7 7" />
+        <Dropdown
+          id="month"
+          value={picked}
+          options={months.map((m, i) => ({ value: i, label: monthName(m.year, m.month) }))}
+          onChange={(e) => setPicked(Number(e.target.value))}
+        />
+        <StepButton ref={forward} label="Next month" hidden={picked === months.length - 1} onClick={() => step(1)} icon="forward" />
       </div>
       <p className="sr-only" aria-live="polite">{`${name}, ${count} ${count === 1 ? 'event' : 'events'}`}</p>
 
@@ -86,24 +91,22 @@ export default function MonthCalendar({ today }: { today: string }) {
           {undated.map((event) => <li key={event.title}><EventCard item={{ event, year, month }} row /></li>)}
         </ul>
       ) : (
-        <p className="text-center text-lg" style={{ color: 'var(--ash)' }}>Nothing on the calendar for {name} yet.</p>
+        <p className="text-center text-lg text-ash">Nothing on the calendar for {name} yet.</p>
       )}
     </div>
   );
 }
 
-function StepButton({ ref, label, hidden, onClick, path }: {
+function StepButton({ ref, label, hidden, onClick, icon }: {
   ref: React.Ref<HTMLButtonElement>;
   label: string;
   hidden: boolean;
   onClick: () => void;
-  path: string;
+  icon: 'back' | 'forward';
 }) {
   return (
     <button ref={ref} type="button" aria-label={label} onClick={onClick} className={`month-step ${hidden ? 'invisible' : ''}`}>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d={path} />
-      </svg>
+      <Icon name={icon} size={22} line={2.6} />
     </button>
   );
 }

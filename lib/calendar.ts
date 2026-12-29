@@ -7,9 +7,7 @@
 //
 // To add an event, put it in the list below in the month it belongs to.
 
-// ---- Dates ----
-// Days are plain "YYYY-MM-DD" text, so they sort correctly and no time zone can
-// shift them.
+import { DAY, writeDay } from "@/lib/dates";
 
 export type Span = { start: string; end: string };
 type Rule = (year: number) => Span[];
@@ -17,7 +15,7 @@ type Rule = (year: number) => Span[];
 const SUN = 0, MON = 1, TUE = 2, THU = 4, FRI = 5, SAT = 6;
 
 const day = (year: number, month: number, date: number) => new Date(Date.UTC(year, month - 1, date));
-const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 86_400_000);
+const addDays = (d: Date, n: number) => new Date(d.getTime() + n * DAY);
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const span = (first: Date, days = 1): Span => ({ start: iso(first), end: iso(addDays(first, days - 1)) });
 
@@ -66,7 +64,7 @@ export type CalendarEvent = {
   | { month: number } // no day set: "Date to be announced" under that month
 );
 
-export const calendarEvents: CalendarEvent[] = [
+const calendarEvents: CalendarEvent[] = [
   // ---- January ----
   {
     // Already on the site before the guide
@@ -374,7 +372,7 @@ export const calendarEvents: CalendarEvent[] = [
 export type DatedEvent = Span & { event: CalendarEvent };
 
 /** Everything with a date in a year, soonest first. */
-export function eventsInYear(year: number): DatedEvent[] {
+function eventsInYear(year: number): DatedEvent[] {
   return calendarEvents
     .flatMap((event): DatedEvent[] => {
       if ("rule" in event) return event.rule(year).map((s) => ({ ...s, event }));
@@ -410,47 +408,43 @@ export function monthWeeks(year: number, month: number): (string | null)[][] {
 
 /** "June 2027" */
 export function monthName(year: number, month: number) {
-  return inUtc(iso(day(year, month, 1)), { month: "long", year: "numeric" });
-}
-
-/** Today in Michigan, wherever the visitor or the server is. */
-export function todayInMichigan(now: Date = new Date()) {
-  return now.toLocaleDateString("en-CA", { timeZone: "America/Detroit" }); // YYYY-MM-DD
+  return writeDay(iso(day(year, month, 1)), { month: "long", year: "numeric" });
 }
 
 /** Everything still to come this year and next. An event stays until its last day has passed. */
-export function getUpcomingEvents(now: Date = new Date()): DatedEvent[] {
-  const today = todayInMichigan(now);
+function getUpcomingEvents(today: string): DatedEvent[] {
   const year = Number(today.slice(0, 4));
   return [...eventsInYear(year), ...eventsInYear(year + 1)].filter((e) => e.end >= today);
 }
 
+const NEXT_FEW = 4;
+
 /** The next few events, soonest first. Monthly get-togethers are only on the calendar. */
-export function getNextEvents(count = 4, now: Date = new Date()): DatedEvent[] {
-  return getUpcomingEvents(now)
+export function getNextEvents(today: string): DatedEvent[] {
+  return getUpcomingEvents(today)
     .filter(({ event }) => !event.monthly)
-    .slice(0, count);
+    .slice(0, NEXT_FEW);
 }
 
-const inUtc = (date: string, options: Intl.DateTimeFormatOptions) =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
+/** The next time an event with its own page is on. */
+export const getNextDates = (slug: string, today: string) => getUpcomingEvents(today).find((e) => e.event.slug === slug);
 
 /** Month + day for the flyer-style date lozenge: "JUN" "12", "JUN" "12–13", "JUN–JUL" "30–1". */
 export function eventDateParts({ start, end }: Span) {
   const both = (options: Intl.DateTimeFormatOptions) =>
-    [...new Set([inUtc(start, options), inUtc(end, options)])].join("–");
+    [...new Set([writeDay(start, options), writeDay(end, options)])].join("–");
   return { month: both({ month: "short" }).toUpperCase(), day: both({ day: "numeric" }) };
 }
 
 /** The same dates in words, for screen readers: "June 12 to June 13". */
 export function spokenDates({ start, end }: Span) {
-  const words = (date: string) => inUtc(date, { month: "long", day: "numeric" });
+  const words = (date: string) => writeDay(date, { month: "long", day: "numeric" });
   return start === end ? words(start) : `${words(start)} to ${words(end)}`;
 }
 
 /** Dates written out in full: "Friday, June 11 to Saturday, June 12, 2027". */
 export function fullDates({ start, end }: Span) {
-  const words = (date: string) => inUtc(date, { weekday: "long", month: "long", day: "numeric" }).replace(/ (\d)/, "\u00a0$1"); // keeps "June 12" together
+  const words = (date: string) => writeDay(date, { weekday: "long", month: "long", day: "numeric" }).replace(/ (\d)/, "\u00a0$1"); // keeps "June 12" together
   const year = end.slice(0, 4);
   return start === end ? `${words(start)}, ${year}` : `${words(start)} to ${words(end)}, ${year}`;
 }

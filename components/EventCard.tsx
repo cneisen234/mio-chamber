@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import { type CalendarEvent, type DatedEvent, eventDateParts, monthName, spokenDates } from '@/lib/calendar';
+import { callHref } from '@/lib/links';
+import { TextLink } from './Button';
+import Title from './Title';
 
 type Props = {
   /** An event on its dates, or one with only a month until its day is announced */
@@ -12,7 +15,7 @@ type Props = {
 
 /** An event, as a pill or a list row. Events with their own page are navy links with a
     "See details" button; the rest are plain and do nothing. */
-export default function EventCard({ item, as: Heading = 'h3', row = false }: Props) {
+export default function EventCard({ item, as = 'h3', row = false }: Props) {
   const { event } = item;
   const dated = 'start' in item;
   const { month, day } = dated
@@ -28,21 +31,19 @@ export default function EventCard({ item, as: Heading = 'h3', row = false }: Pro
     <>
       <div className="event-date">
         <span className="sr-only">{dated ? spokenDates(item) : monthName(item.year, item.month)}</span>
-        {month && <span aria-hidden="true" className="text-xs font-bold tracking-wider" style={{ color: 'var(--green-ink)', fontFamily: 'var(--font-outfit)' }}>{month}</span>}
-        <span aria-hidden="true" className="text-2xl font-extrabold whitespace-nowrap" style={{ color: 'var(--navy)', fontFamily: 'var(--font-outfit)' }}>{day}</span>
+        {month && <span aria-hidden="true" className="font-heading text-xs font-bold tracking-wider text-green-ink">{month}</span>}
+        <span aria-hidden="true" className="font-heading text-2xl font-extrabold whitespace-nowrap text-navy">{day}</span>
       </div>
       <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-x-4 gap-y-2.5 pr-4 py-1">
         <div className="flex-1">
-          <Heading className="text-lg md:text-xl leading-tight" style={{ color: 'inherit' }}>{event.title}</Heading>
-          {line && <p className="event-line text-sm mt-0.5">{line}</p>}
-          {row && event.note && <p className="event-line text-sm mt-0.5">{event.note}</p>}
+          <Title as={as} look="stop" color="inherit">{event.title}</Title>
+          {line && <p className="event-line">{line}</p>}
+          {row && event.note && <p className="event-line">{event.note}</p>}
           {row && contact && (
-            <p className="event-line text-sm mt-0.5">
+            <p className="event-line">
               Info: {contact.name && `${contact.name}, `}
-              {contact.phone && <a href={`tel:+1${contact.phone.replace(/\D/g, '')}`} className="event-contact">{contact.phone}</a>}
-              {contact.website && (
-                <a href={`https://${contact.website}`} target="_blank" rel="noopener noreferrer" className="event-contact">{contact.website}</a>
-              )}
+              {contact.phone && <TextLink look="strong" href={callHref(contact.phone)}>{contact.phone}</TextLink>}
+              {contact.website && <TextLink look="strong" href={`https://${contact.website}`}>{contact.website}</TextLink>}
             </p>
           )}
         </div>

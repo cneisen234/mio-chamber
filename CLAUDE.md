@@ -10,7 +10,14 @@
 - **Fonts:** Outfit (headings), Caveat (hand accent), Nunito Sans (body).
 - **The pieces:** event pills that look like the chamber's real flyers (`EventCard`), and handwritten green accent lines.
 
+## The shared parts
+Pages only arrange these; a new page uses them too.
+- **Everywhere:** `Button` (also `TextLink` and `ButtonRow`), `Title`, `Card`, `Icon`, `Photo`, `Glow`, `Page` (page top, section, navy end band), `form`.
+- **Visitors Guide:** `Guide` has the page top, the map with its key, the numbered stops, the facts and the photo credit. `Listings` has the lists.
+- **Dates:** a page can be days old when someone opens it, so anything that depends on today reads it in the browser with `use-today`.
+
 ## Decisions (Chris, 2026-11-18)
+- **Every browser tab title** is the page's name, then "| Oscoda County Chamber of Commerce". The layout adds that ending, so a page only gives its name (2026-12-29).
 - **Email:** info@oscodacountychamber.com, on the site since 2026-12-21. It replaced the old inbox they were locked out of, so the earlier "no email anywhere" rule is gone. The volunteer flyer's picture has an old address printed on it and stays as it is, because there's no replacement (Chris, 2026-12-22).
 - Chris manages the content, so never say Facebook is the most current source.
 - Events live in `lib/calendar.ts`, each with the pattern that works out its dates every year. Each pill keeps one short line: place, then the time.

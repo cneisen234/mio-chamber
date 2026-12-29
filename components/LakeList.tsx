@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import Listings from '@/components/Listings';
 import { type Activity, activities, lakes } from '@/lib/lakes';
+import Dropdown from './Dropdown';
+import Listings from './Listings';
 
 const ALL = 'Everything';
 type Choice = Activity | typeof ALL;
@@ -22,9 +23,7 @@ export default function LakeList() {
     <>
       <div className="lake-filter">
         <label htmlFor="lake-activity" className="lake-filter-label md:hidden">Show places for</label>
-        <select id="lake-activity" className="month-pick" value={picked} onChange={(e) => setPicked(e.target.value as Choice)}>
-          {choices.map((c) => <option key={c}>{c}</option>)}
-        </select>
+        <Dropdown id="lake-activity" value={picked} options={choices.map((c) => ({ value: c, label: c }))} onChange={(e) => setPicked(e.target.value as Choice)} />
         <span id="lake-buttons" className="lake-filter-label hidden md:inline">Show places for</span>
         <div role="group" aria-labelledby="lake-buttons" className="lake-filter-buttons">
           {choices.map((c) => (

@@ -1,26 +1,11 @@
 'use client';
 
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { Amenities, type Amenity, type MapSign, SignShape } from './MapIcons';
+import type { MapFile, MapStop, Point } from '@/lib/maps';
+import { Button } from './Button';
+import Icon, { type IconName } from './Icon';
+import { Amenities, SignShape } from './MapIcons';
 import { useDialog } from './use-dialog';
-
-type Point = [number, number];
-export type MapStop = {
-  name: string;
-  /** About the stop, in words or as signs */
-  offers?: string;
-  has?: Amenity[];
-  /** Marks the spot in place of a dot */
-  sign?: MapSign;
-  /** Where it is, and where its number goes, in the drawing's units */
-  at: Point;
-  pin: Point;
-  directions?: string;
-};
-
-/** A GPS file to download, and where its sign goes on the map */
-/** `minor` ones repeat a file that's already on the map, and are left off when it's small */
-export type MapFile = { name: string; href: string; at: Point; minor?: boolean };
 
 type Props = {
   title: string;
@@ -94,7 +79,9 @@ export default function MapViewer({ title, size, stops, files = [], children }: 
           <button type="button" className="map-tap" tabIndex={-1} aria-label={`View the ${title} map full screen`} onClick={() => show(null)} />
         </div>
       </div>
-      <button type="button" className="btn-primary map-open" onClick={() => show(null)}>View the map full screen</button>
+      <div className="map-open">
+        <Button onClick={() => show(null)}>View the map full screen</Button>
+      </div>
 
       {open && (
         <div ref={dialog} className="map-full" role="dialog" aria-modal="true" aria-label={`${title} map`}>
@@ -113,7 +100,7 @@ export default function MapViewer({ title, size, stops, files = [], children }: 
                   {stops[chosen].has && <Amenities has={stops[chosen].has} />}
                 </div>
                 {stops[chosen].directions && (
-                  <a href={stops[chosen].directions} target="_blank" rel="noopener noreferrer" className="btn-lime">Get directions</a>
+                  <Button look="lime" href={stops[chosen].directions}>Get directions</Button>
                 )}
               </>
             )}
@@ -211,19 +198,22 @@ function FullMap({ size, focus, onClose, children }: { size: Props['size']; focu
   return (
     <>
       <div className="map-tools">
-        <button type="button" className="map-tool" aria-label="Close the map" onClick={onClose}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-        </button>
-        <button type="button" className="map-tool" aria-label="Zoom in" aria-disabled={edge === 'in'} onClick={() => step(1.5)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-        </button>
-        <button type="button" className="map-tool" aria-label="Zoom out" aria-disabled={edge === 'out'} onClick={() => step(1 / 1.5)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
-        </button>
+        <MapTool icon="close" label="Close the map" onClick={onClose} />
+        <MapTool icon="plus" label="Zoom in" done={edge === 'in'} onClick={() => step(1.5)} />
+        <MapTool icon="minus" label="Zoom out" done={edge === 'out'} onClick={() => step(1 / 1.5)} />
       </div>
       <div ref={scroller} className="map-room" role="region" aria-label="Map, use the arrow keys to move around" tabIndex={0}>
         <div ref={sheet} className="map-sheet" style={{ aspectRatio: `${size.width} / ${size.height}` }}>{children}</div>
       </div>
     </>
+  );
+}
+
+/** `done`: it can't go any further. */
+function MapTool({ icon, label, done, onClick }: { icon: IconName; label: string; done?: boolean; onClick: () => void }) {
+  return (
+    <button type="button" className="map-tool" aria-label={label} aria-disabled={done} onClick={onClick}>
+      <Icon name={icon} size={22.4} line={2.5} />
+    </button>
   );
 }

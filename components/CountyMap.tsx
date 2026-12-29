@@ -1,6 +1,7 @@
 import map from '@/data/maps/drawn/townships.json';
+import type { Point } from '@/lib/maps';
 
-type Town = { name: string; at: [number, number]; label: [number, number]; anchor?: 'end' | 'middle' };
+export type Town = { name: string; at: Point; label: Point; anchor?: 'middle' };
 
 /** A small picture of the county divided into its townships, with its highways, the AuSable River and the towns a list covers. */
 export default function CountyMap({ towns, label }: { towns: Town[]; label: string }) {

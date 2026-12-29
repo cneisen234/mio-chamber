@@ -1,16 +1,10 @@
 import { useEffect, useRef } from 'react';
 
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]';
+
 /**
- * Accessible overlay behavior for the phone menu. While `open`:
- *   - moves keyboard focus into the overlay (first focusable element),
- *   - traps Tab / Shift+Tab inside it,
- *   - closes on Escape,
- *   - locks body scroll,
- * and on close restores focus to whatever was focused before it opened (the
- * hamburger button). `ref` points at the overlay container; `onClose` is kept in
- * a ref so the effect isn't re-run (and focus isn't yanked) on parent re-renders.
- * `toggleRef` is the hamburger, which stays on screen as the close (X) button
- * while the menu is open: it joins the Tab loop so keyboard users can reach it.
+ * While `open`, `ref` holds the keyboard: it moves in, Tab stays inside, Escape closes, and it goes back to what opened
+ * it. The page behind stays still. `toggleRef` is a button outside that also closes it, and joins the Tab loop.
  */
 export function useDialog(
   open: boolean,
@@ -18,6 +12,7 @@ export function useDialog(
   ref: React.RefObject<HTMLElement | null>,
   toggleRef?: React.RefObject<HTMLElement | null>,
 ) {
+  // In a ref, so a new `onClose` doesn't move the keyboard again
   const onCloseRef = useRef(onClose);
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -29,16 +24,7 @@ export function useDialog(
     const toggle = toggleRef?.current ?? null;
     const previouslyFocused = document.activeElement as HTMLElement | null;
 
-    const getInside = (): HTMLElement[] =>
-      node
-        ? Array.from(
-            node.querySelectorAll<HTMLElement>(
-              'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-            ),
-          ).filter((el) => el.offsetParent !== null)
-        : [];
-
-    const getFocusable = (): HTMLElement[] => (toggle ? [toggle, ...getInside()] : getInside());
+    const getInside = () => [...(node?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])].filter((el) => el.offsetParent !== null && el.tabIndex >= 0);
 
     (getInside()[0] ?? node)?.focus();
 
@@ -49,27 +35,33 @@ export function useDialog(
         return;
       }
       if (e.key !== 'Tab') return;
-      const items = getFocusable();
-      if (items.length === 0) return;
+      const items = toggle ? [toggle, ...getInside()] : getInside();
       const first = items[0];
       const last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
-        last.focus();
+        last?.focus();
       } else if (!e.shiftKey && document.activeElement === last) {
         e.preventDefault();
-        first.focus();
+        first?.focus();
       }
     };
 
+    // A phone turned sideways can swap the menu for the header's links: a menu nobody sees mustn't hold the page still
+    const onResize = () => {
+      if (!node?.getClientRects().length) onCloseRef.current();
+    };
+
     document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     return () => {
       document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
       document.body.style.overflow = prevOverflow;
-      previouslyFocused?.focus?.();
+      previouslyFocused?.focus();
     };
   }, [open, ref, toggleRef]);
 }

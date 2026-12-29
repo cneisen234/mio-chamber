@@ -1,5 +1,5 @@
-import type { MapSign } from '@/components/MapIcons';
-import type { MapStop } from '@/components/MapViewer';
+import { directionsHref } from '@/lib/links';
+import type { MapLabels, MapStop, SignSpot } from '@/lib/maps';
 
 // Page 8 of the chamber's guide: the trail system, its numbered posts and where to get on it.
 // The places on the map (at, pin) are in the units of data/maps/drawn/wolf-creek.json. That
@@ -12,19 +12,17 @@ export const wolfCreekFacts = [
   { title: 'Along the way', text: 'River views, diverse plant life and abundant wildlife, with signs about the area’s history and ecology.' },
 ];
 
-const directions = (place: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place)}`;
-
 export const wolfCreekAccess = [
   {
     name: 'DNR Parking Lot',
     text: '0.5 miles north of Mio’s stoplight. The trail starts here at post 10.',
-    directions: directions('Mio Au Sable River Launch, Mio, MI 48647'),
+    directions: directionsHref('Mio Au Sable River Launch, Mio, MI 48647'),
   },
   {
     // The guide says 2.0 miles east of Mio, but Google and the trail data both put it 1.1 miles away
     name: 'County Road 602',
     text: 'The Wolf Creek Trailhead, east of Mio on South River Road. Best for winter sports. The trail starts here at post 1.',
-    directions: directions('Wolf Creek Trailhead, 512 S River Rd, Mio, MI 48647'),
+    directions: directionsHref('Wolf Creek Trailhead, 512 S River Rd, Mio, MI 48647'),
   },
 ];
 
@@ -42,9 +40,9 @@ export const wolfCreekPosts: MapStop[] = [
 ];
 
 // Where the trail crosses Wolf Creek
-export const wolfCreekSigns: { sign: MapSign; at: [number, number] }[] = [{ sign: 'bridge', at: [274.5, 332.6] }];
+export const wolfCreekSigns: SignSpot[] = [{ sign: 'bridge', at: [274.5, 332.6] }];
 
-export const wolfCreekLabels = {
+export const wolfCreekLabels: MapLabels = {
   towns: [
     { text: 'Mio', at: [160, 800] },
   ],
@@ -79,8 +77,4 @@ export const wolfCreekLabels = {
     { text: 'DNR Parking Lot', at: [112, 432], phone: [134, 512], spot: [143.2, 396.2], sign: 'parking' },
     { text: 'Trailhead', at: [820, 830], phone: [790, 846], spot: [868.2, 791.8], sign: 'trailhead' },
   ],
-} satisfies {
-  towns: Name[]; roads: Name[]; small: Name[]; signs: Name[]; places: (Name & { spot: [number, number]; minor?: boolean; sign?: MapSign })[];
 };
-
-type Name = { text: string; at: [number, number]; turn?: number; phone?: [number, number] };

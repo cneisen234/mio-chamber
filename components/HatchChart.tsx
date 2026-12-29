@@ -1,4 +1,5 @@
 import { chartMonths, chartStart, type HatchGroup } from '@/lib/hatches';
+import Title from './Title';
 
 const percent = (months: number) => `${(months / chartMonths.length) * 100}%`;
 
@@ -11,7 +12,7 @@ export default function HatchChart({ group: { heading, hatches } }: { group: Hat
   const id = heading.toLowerCase();
   return (
     <section aria-labelledby={id} className="hatch-group">
-      <h2 id={id} className="text-3xl md:text-4xl">{heading}</h2>
+      <Title as="h2" look="section" id={id}>{heading}</Title>
       <table role="table" aria-labelledby={id} className="hatch-table">
         <thead role="rowgroup">
           <tr role="row">

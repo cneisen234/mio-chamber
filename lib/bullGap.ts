@@ -1,4 +1,5 @@
-import type { MapFile, MapStop } from '@/components/MapViewer';
+import { directionsHref, gpsHref } from '@/lib/links';
+import type { MapFile, MapLabels, MapStop, SignSpot } from '@/lib/maps';
 
 // Page 9 of the chamber's guide: the trail and its trailhead parking. The page is a map with a
 // short legend, so these facts are the legend's. The places on the map (at, pin) are in the
@@ -12,35 +13,29 @@ export const bullGapFacts = [
   { title: 'On the trail', text: 'Traffic goes both ways. Stay on signed trails only.' },
 ];
 
-// None of these has a street address, so directions go to the spot itself
-const directions = (place: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place)}`;
-
 // The seven on the printed map. Spots are from the DNR's April 2026 map, except the first, which
 // is only on the printed one, and Doll Road, where the DNR's spot is in the woods beside the road.
+// None has a street address, so directions go to the spot itself.
 export const bullGapParking: MapStop[] = [
-  { name: 'South River Road', offers: '1.1 miles east of Mio’s stoplight.', at: [317.6, 88.2], pin: [388, 168], sign: 'parking', directions: directions('Wolf Creek Trailhead, 512 S River Rd, Mio, MI 48647') },
-  { name: 'Woods Trail', offers: 'Just off South River Road.', at: [609.3, 111], pin: [690, 134], sign: 'parking', directions: directions('44.647163,-84.031405') },
-  { name: 'Bull Gap', offers: 'Next to the Bull Gap Hill Climb.', at: [627.4, 271.3], pin: [728, 236], sign: 'parking', directions: directions('44.617053,-84.026625') },
-  { name: 'M-33', offers: 'At Hughes Lake Road, 9 miles south of Mio’s stoplight.', at: [242.8, 775.3], pin: [166, 690], sign: 'parking', directions: directions('44.5224,-84.128') },
-  { name: 'Hughes Lake Road', offers: '0.8 miles east of M-33.', at: [306.2, 773], pin: [352, 850], sign: 'parking', directions: directions('44.52283,-84.111301') },
-  { name: 'Doll Road', offers: 'In Ogemaw County, where Doll Road ends.', at: [666.2, 1104.4], pin: [586, 1062], sign: 'parking', directions: directions('44.4606,-84.0164') },
-  { name: 'Number 391 Road', offers: 'In Ogemaw County, near the Iosco County line.', at: [1095.2, 1079.3], pin: [1034, 1128], sign: 'parking', directions: directions('44.465293,-83.903331') },
+  { name: 'South River Road', offers: '1.1 miles east of Mio’s stoplight.', at: [317.6, 88.2], pin: [388, 168], sign: 'parking', directions: directionsHref('Wolf Creek Trailhead, 512 S River Rd, Mio, MI 48647') },
+  { name: 'Woods Trail', offers: 'Just off South River Road.', at: [609.3, 111], pin: [690, 134], sign: 'parking', directions: directionsHref('44.647163,-84.031405') },
+  { name: 'Bull Gap', offers: 'Next to the Bull Gap Hill Climb.', at: [627.4, 271.3], pin: [728, 236], sign: 'parking', directions: directionsHref('44.617053,-84.026625') },
+  { name: 'M-33', offers: 'At Hughes Lake Road, 9 miles south of Mio’s stoplight.', at: [242.8, 775.3], pin: [166, 690], sign: 'parking', directions: directionsHref('44.5224,-84.128') },
+  { name: 'Hughes Lake Road', offers: '0.8 miles east of M-33.', at: [306.2, 773], pin: [352, 850], sign: 'parking', directions: directionsHref('44.52283,-84.111301') },
+  { name: 'Doll Road', offers: 'In Ogemaw County, where Doll Road ends.', at: [666.2, 1104.4], pin: [586, 1062], sign: 'parking', directions: directionsHref('44.4606,-84.0164') },
+  { name: 'Number 391 Road', offers: 'In Ogemaw County, near the Iosco County line.', at: [1095.2, 1079.3], pin: [1034, 1128], sign: 'parking', directions: directionsHref('44.465293,-83.903331') },
 ];
 
-// The GPS icons on the printed map, which its legend calls "Link to Download GPS file". The files
-// stay on the DNR's site: its policy doesn't allow copies on ours.
-const gps = (file: string) => `https://www2.dnr.state.mi.us/publications/pdfs/forestslandwater/ORV/Maps-Trail/${file}.gpx`;
+// The GPS icons on the printed map, which its legend calls "Link to Download GPS file"
 export const bullGapFiles: MapFile[] = [
-  { name: 'Bull Gap Trail', href: gps('ORVMackLakeMotorizedTrailMAT'), at: [541, 500] },
-  { name: 'Alcona Trail', href: gps('ORVAlconaCountyTrailACT'), at: [1030, 312] },
-  { name: 'The Meadows Trail', href: gps('ORVTheMeadowsTrailTMT'), at: [113, 572] },
-  { name: 'Rose City Trail', href: gps('ORVRoseCityTrailRCT'), at: [52, 990] },
+  { name: 'Bull Gap Trail', href: gpsHref('ORVMackLakeMotorizedTrailMAT'), at: [541, 500] },
+  { name: 'Alcona Trail', href: gpsHref('ORVAlconaCountyTrailACT'), at: [1030, 312] },
+  { name: 'The Meadows Trail', href: gpsHref('ORVTheMeadowsTrailTMT'), at: [113, 572] },
+  { name: 'Rose City Trail', href: gpsHref('ORVRoseCityTrailRCT'), at: [52, 990] },
 ];
-
-type Point = [number, number];
 
 // The ATV icons, where the printed map has them
-export const bullGapSigns: { sign: 'atv'; at: Point; minor?: boolean }[] = [
+export const bullGapSigns: SignSpot[] = [
   { sign: 'atv', at: [306.4, 193.4], minor: true },
   { sign: 'atv', at: [394.8, 321.0], minor: true },
   { sign: 'atv', at: [543.4, 590.0] },
@@ -53,14 +48,7 @@ export const bullGapSigns: { sign: 'atv'; at: Point; minor?: boolean }[] = [
   { sign: 'atv', at: [75.0, 1044.9], minor: true },
 ];
 
-type Label = { text: string; at: Point; turn?: number; phone?: Point };
-
-export const bullGapLabels: {
-  towns: Label[];
-  roads: Label[];
-  signs: Label[];
-  places: (Label & { spot: Point })[];
-} = {
+export const bullGapLabels: MapLabels = {
   towns: [
     { text: 'Mio', at: [180, 158], phone: [130, 200] },
     { text: 'McKinley', at: [1046, 92], phone: [1100, 104] },

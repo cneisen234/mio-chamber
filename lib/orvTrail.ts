@@ -1,5 +1,5 @@
-import type { MapSign } from '@/components/MapIcons';
-import type { MapFile, MapStop } from '@/components/MapViewer';
+import { directionsHref, gpsHref } from '@/lib/links';
+import type { Arrow, MapFile, MapLabels, MapStop, SignSpot } from '@/lib/maps';
 
 // Page 10 of the chamber's guide: the Mio Trail (25 miles) and the Mio Route (15 miles). The page
 // is a map with a legend, so these facts are the legend's. The places on the map (at, pin) are in the units of
@@ -14,22 +14,18 @@ export const orvFacts = [
   { title: 'On the trail', text: 'Traffic goes both ways. Stay on signed trails only.' },
 ];
 
-const directions = (place: string) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place)}`;
-
 // The parking lot's spot is from the DNR's April 2026 map (44.74044952, -84.22282709), which is
 // where Google Maps has this name.
 export const orvStops: MapStop[] = [
-  { name: 'Trailhead parking', offers: 'Helmer Lake Road at Richardson Road, northwest of Mio.', at: [215.7, 1010.5], pin: [292, 1082], sign: 'parking', directions: directions('Mio ORV Route Trailhead, Muskrat Lake Rd, Lewiston, MI 49756') },
-  { name: 'Muskrat Lake State Forest Campground', offers: 'On Muskrat Lake Road, at the west end of the route.', at: [78, 879], pin: [48, 960], sign: 'camp', directions: directions('Muskrat Lake State Forest Campground, Muskrat Lake Rd, Lewiston, MI 49756') },
+  { name: 'Trailhead parking', offers: 'Helmer Lake Road at Richardson Road, northwest of Mio.', at: [215.7, 1010.5], pin: [292, 1082], sign: 'parking', directions: directionsHref('Mio ORV Route Trailhead, Muskrat Lake Rd, Lewiston, MI 49756') },
+  { name: 'Muskrat Lake State Forest Campground', offers: 'On Muskrat Lake Road, at the west end of the route.', at: [78, 879], pin: [48, 960], sign: 'camp', directions: directionsHref('Muskrat Lake State Forest Campground, Muskrat Lake Rd, Lewiston, MI 49756') },
 ];
 
-// The GPS icons on the printed map. The files stay on the DNR's site: its policy doesn't allow
-// copies on ours. `minor` ones repeat a trail and are left off when the map is small.
-const gps = (file: string) => `https://www2.dnr.state.mi.us/publications/pdfs/forestslandwater/ORV/Maps-Trail/${file}.gpx`;
-const trail = { name: 'Mio Trail', href: gps('ORVMioTrailMIT') };
-const route = { name: 'Mio Route', href: gps('ORVMioRouteMIR') };
-const huntCreek = { name: 'Hunt Creek Motorcycle Trail', href: gps('HuntCreekMotorcycleTrailHCM') };
-const meadows = { name: 'Mio to Meadows motorcycle trail', href: gps('MioToMeadowsMCCCTMotorcycleTrailMMM') };
+// The GPS icons on the printed map
+const trail = { name: 'Mio Trail', href: gpsHref('ORVMioTrailMIT') };
+const route = { name: 'Mio Route', href: gpsHref('ORVMioRouteMIR') };
+const huntCreek = { name: 'Hunt Creek Motorcycle Trail', href: gpsHref('HuntCreekMotorcycleTrailHCM') };
+const meadows = { name: 'Mio to Meadows motorcycle trail', href: gpsHref('MioToMeadowsMCCCTMotorcycleTrailMMM') };
 export const orvFiles: MapFile[] = [
   { ...trail, at: [524, 482] },
   { ...route, at: [796, 435] },
@@ -49,10 +45,8 @@ export const orvMotorcycle: { name: string; text: string; gps?: string }[] = [
   { name: 'Michigan Cross Country Cycle Trail', text: 'Follows Hunt Creek, the west side of the Mio Trail, and Mio to Meadows.' },
 ];
 
-type Point = [number, number];
-
 // The trail signs, where the printed map has them
-export const orvSigns: { sign: MapSign; at: Point; minor?: boolean }[] = [
+export const orvSigns: SignSpot[] = [
   { sign: 'atv', at: [318, 682], minor: true },
   { sign: 'atv', at: [600, 336] },
   { sign: 'atv', at: [985, 130], minor: true },
@@ -68,16 +62,9 @@ export const orvSigns: { sign: MapSign; at: Point; minor?: boolean }[] = [
 ];
 
 // M-33 comes up from Mio and turns east to Fairview. These aren't on the printed map, which has no town.
-export const orvArrows: { at: Point; turn: number }[] = [{ at: [1378, 1182], turn: 0 }, { at: [958, 1217], turn: 122 }];
+export const orvArrows: Arrow[] = [{ at: [1378, 1182], turn: 0 }, { at: [958, 1217], turn: 122 }];
 
-type Label = { text: string; at: Point; turn?: number; phone?: Point | null };
-
-export const orvLabels: {
-  towns: Label[];
-  roads: Label[];
-  signs: Label[];
-  places: (Label & { spot: Point })[];
-} = {
+export const orvLabels: MapLabels = {
   towns: [
     { text: 'Mio Trail', at: [340, 500], phone: [320, 520] },
     { text: 'Mio Route', at: [872, 520], phone: [811, 582] },

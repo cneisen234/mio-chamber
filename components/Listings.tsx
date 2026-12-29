@@ -1,3 +1,7 @@
+import { callHref, directionsHref } from '@/lib/links';
+import { TextLink } from './Button';
+import Title from './Title';
+
 /** The Visitors Guide's lists: rows grouped under a heading, each with a number to call and directions. */
 export type Listing = {
   name: string;
@@ -15,23 +19,13 @@ export type ListingGroup = { heading: string; id?: string; detail?: string; item
 
 export function CallLink({ name, phone }: { name: string; phone: string }) {
   return (
-    <a href={`tel:+1${phone.replace(/\D/g, '')}`} className="listing-link" aria-label={`Call ${name}, ${phone}`}>
-      {phone}
-    </a>
+    <TextLink look="row" href={callHref(phone)} aria-label={`Call ${name}, ${phone}`}>{phone}</TextLink>
   );
 }
 
 export function DirectionsLink({ name, destination }: { name: string; destination: string }) {
   return (
-    <a
-      href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="listing-link"
-      aria-label={`Get directions to ${name}`}
-    >
-      Get directions
-    </a>
+    <TextLink look="row" href={directionsHref(destination)} aria-label={`Get directions to ${name}`}>Get directions</TextLink>
   );
 }
 
@@ -41,15 +35,15 @@ export function ListingRows({ items }: { items: Listing[] }) {
       {items.map((item) => (
         <li key={item.name} className="listing">
           <div className="listing-place">
-            <h3 className="text-xl">{item.name}</h3>
-            {item.address && <p style={{ color: 'var(--ash)' }}>{item.address}</p>}
+            <Title as="h3" look="row">{item.name}</Title>
+            {item.address && <p className="text-ash">{item.address}</p>}
             {item.note && <p>{item.note}</p>}
-            {/* The address itself, because a bare "Email" does nothing for people with no mail program (Chris, 2026-12-22) */}
+            {/* The address itself, because a bare "Email" does nothing for people with no mail program */}
             {item.email && (
-              <a href={`mailto:${item.email}`} className="listing-link" aria-label={`Email ${item.name}, ${item.email}`}>
+              <TextLink look="row" href={`mailto:${item.email}`} aria-label={`Email ${item.name}, ${item.email}`}>
                 {/* On the narrowest phones a long address breaks after the @ */}
                 <span className="max-sm:whitespace-normal">{item.email.split('@')[0]}@<wbr />{item.email.split('@')[1]}</span>
-              </a>
+              </TextLink>
             )}
           </div>
           {item.phone && (
@@ -61,9 +55,7 @@ export function ListingRows({ items }: { items: Listing[] }) {
           <div className="listing-links is-last">
             <DirectionsLink name={item.name} destination={item.destination ?? `${item.name}, ${item.address}, MI`} />
             {item.website && (
-              <a href={item.website} target="_blank" rel="noopener noreferrer" className="listing-link" aria-label={`Website for ${item.name}`}>
-                Website
-              </a>
+              <TextLink look="row" href={item.website} aria-label={`Website for ${item.name}`}>Website</TextLink>
             )}
           </div>
         </li>
@@ -78,7 +70,7 @@ export function GroupLinks({ groups }: { groups: (ListingGroup & { id: string })
     <nav aria-label="On this page" className="mt-4">
       <ul role="list" className="flex flex-wrap gap-x-6">
         {groups.map(({ id, heading }) => (
-          <li key={id}><a href={`#${id}`} className="listing-link">{heading}</a></li>
+          <li key={id}><TextLink look="row" href={`#${id}`}>{heading}</TextLink></li>
         ))}
       </ul>
     </nav>
@@ -90,8 +82,8 @@ export default function Listings({ groups, detailed = false }: { groups: Listing
   return groups.map((g) => (
     <section key={g.heading} id={g.id} className={`listing-group ${detailed ? 'is-detailed' : ''}`}>
       <div>
-        <h2 className="text-3xl md:text-4xl">{g.heading}</h2>
-        {g.detail && <p className="mt-1" style={{ color: 'var(--ash)' }}>{g.detail}</p>}
+        <Title as="h2" look="section">{g.heading}</Title>
+        {g.detail && <p className="mt-1 text-ash">{g.detail}</p>}
       </div>
       <ListingRows items={g.items} />
     </section>

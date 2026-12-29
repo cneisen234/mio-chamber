@@ -1,19 +1,11 @@
-import { type MapSign, SignShape } from './MapIcons';
+import type { Arrow, MapLabel, MapLabels, MapStop, Point, SignSpot } from '@/lib/maps';
+import { SignShape } from './MapIcons';
 
 /**
  * A map drawn in the site's own style. The shapes come from public Census and trail data,
  * already trimmed and scaled (data/maps/drawn). Everything scales together, so the same
  * drawing works small on a page and large in the full screen viewer.
  */
-type Point = [number, number];
-type Label = {
-  text: string;
-  at: Point;
-  turn?: number;
-  /** Where it goes when the map is small and its words are larger, if it won't fit at `at`. `null` leaves it off. */
-  phone?: Point | null;
-};
-
 export type Drawing = {
   width: number;
   height: number;
@@ -39,23 +31,19 @@ export type Drawing = {
   route?: string;
 };
 
-type Props = {
+export type MapDrawingProps = {
   drawing: Drawing;
-  /** A stop with a `sign` gets that in place of a dot */
-  stops: { at: Point; pin: Point; sign?: MapSign }[];
-  labels: { towns: Label[]; roads: Label[]; signs: Label[]; /** `minor` ones are left off when the map is small */
-    places: (Label & { spot: Point; minor?: boolean; sign?: MapSign })[]; small?: Label[] };
+  stops: MapStop[];
+  labels: MapLabels;
   /** The scale: what it says, how long that is in the drawing's units, and where its right end goes if the corner is taken */
   scale: { text: string; length: number; right?: number; bottom?: number };
-  /** Signs with no name or number. `minor` ones are left off when the map is small. */
-  signs?: { sign: MapSign; at: Point; minor?: boolean }[];
-  /** Where a road leaves the map */
-  arrows?: { at: Point; turn: number }[];
+  signs?: SignSpot[];
+  arrows?: Arrow[];
   /** Where the north arrow goes, if the corner is taken */
   north?: Point;
 };
 
-export default function MapDrawing({ drawing: d, stops, labels, scale, signs = [], arrows = [], north: [nx, ny] = [40, d.height - 28] }: Props) {
+export default function MapDrawing({ drawing: d, stops, labels, scale, signs = [], arrows = [], north: [nx, ny] = [40, d.height - 28] }: MapDrawingProps) {
   const right = scale.right ?? d.width - 40, bottom = scale.bottom ?? d.height - 26;
   return (
     <svg className="map-drawing" viewBox={`0 0 ${d.width} ${d.height}`} aria-hidden="true">
@@ -127,9 +115,9 @@ export function MotoLine({ d, plated }: { d: string; plated?: boolean }) {
   return <><path className={look} d={d} /><path className={`${look} is-dots`} d={d} /></>;
 }
 
-function Name({ label: { text, at, turn = 0, phone }, look }: { label: Label; look: string }) {
-  const name = (spot: Point, when = '', angle = turn) => (
-    <text className={`${look} ${when}`} transform={`translate(${spot.join(' ')}) rotate(${angle})`}>{text}</text>
+function Name({ label: { text, at, turn = 0, phone }, look }: { label: MapLabel; look: string }) {
+  const name = (spot: Point, when = '') => (
+    <text className={`${look} ${when}`} transform={`translate(${spot.join(' ')}) rotate(${turn})`}>{text}</text>
   );
   if (phone === undefined) return name(at);
   return <>{name(at, 'when-large')}{phone && name(phone, 'when-phone')}</>;

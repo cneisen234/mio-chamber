@@ -1,6 +1,8 @@
 // The events with their own page, at /events/<slug>. The dates, place and name come
 // from lib/calendar.ts; this is the rest. Only what the chamber's guide says, trimmed.
 
+import { directionsHref } from "@/lib/links";
+
 export type EventPage = {
   slug: string;
   /** When it happens every year, in the guide's words */
@@ -43,7 +45,7 @@ export const eventPages: EventPage[] = [
     },
     // The guide only says "downtown Mio", so this is the main crossroads downtown.
     // Searching Google for "Downtown Mio" gives the whole town.
-    directions: "https://www.google.com/maps/dir/?api=1&destination=Morenci+Ave+%26+8th+St,+Mio,+MI+48647",
+    directions: directionsHref("Morenci Ave & 8th St, Mio, MI 48647"),
     details: [
       {
         title: "For the kids",
@@ -70,7 +72,7 @@ export const eventPages: EventPage[] = [
     when: "The second weekend in June",
     intro: "Three days of nonstop music, art, dancing, food, camping, jamming, and some of the best pickin' sessions you'll find anywhere in Michigan.",
     // The guide says "Oscoda County Fairgrounds"; the address is from noreastrfest.org
-    directions: "https://www.google.com/maps/dir/?api=1&destination=Oscoda+County+Fairgrounds,+1889+Caldwell+Rd,+Mio,+MI+48647",
+    directions: directionsHref("Oscoda County Fairgrounds, 1889 Caldwell Rd, Mio, MI 48647"),
     details: [
       {
         title: "Music on three stages",
@@ -112,7 +114,7 @@ export const eventPages: EventPage[] = [
       low: true,
       credit: { name: "Mark Bialek", href: "https://www.markbialek.com" },
     },
-    directions: "https://www.google.com/maps/dir/?api=1&destination=Mio+Dam,+Mio,+MI+48647",
+    directions: directionsHref("Mio Dam, Mio, MI 48647"),
     directionsLabel: "Directions to Mio Dam",
     details: [
       {
@@ -150,7 +152,7 @@ export const eventPages: EventPage[] = [
       position: "50% 40%",
     },
     // The park's address, as the race gives it: https://miracing.com/events
-    directions: "https://www.google.com/maps/dir/?api=1&destination=Oscoda+County+Park,+1110+Jay+Smith+Dr,+Mio,+MI+48647",
+    directions: directionsHref("Oscoda County Park, 1110 Jay Smith Dr, Mio, MI 48647"),
     details: [
       {
         title: "Races",

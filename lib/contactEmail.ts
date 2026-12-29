@@ -1,21 +1,11 @@
-// The email the chamber gets when someone sends the contact form.
-//
-// Email programs aren't browsers: tables, inline styles and common fonts only,
-// and everything a visitor typed is escaped before it goes in. The seal is the
-// one picture, and the email still reads fine if a program blocks it.
+// The email the chamber gets when someone sends the contact form. Email programs aren't browsers: tables, inline styles
+// and common fonts only, and everything a visitor typed is escaped before it goes in.
 
 import { chamber } from "@/lib/chamber";
-import type { ContactValues, Reason } from "@/lib/contact";
+import { COLORS } from "@/lib/colors";
+import type { Contact, Reason } from "@/lib/contact";
 
-// The site's colors, from app/globals.css (email can't read those)
-const navy = "#1D3A5C";
-const sky = "#4FA3D9";
-const green = "#7AB33C";
-const cream = "#F4F1E8";
-const paper = "#FBF9F3";
-const charcoal = "#26303B";
-const stone = "#5E6874";
-const border = "#E5DFD1";
+const { navy, sky, green, cream, paper, charcoal, stone, border } = COLORS;
 
 const heading = "font-family:Outfit,'Trebuchet MS',Verdana,sans-serif;font-weight:700;";
 const body = "font-family:'Nunito Sans','Segoe UI',Helvetica,Arial,sans-serif;";
@@ -29,7 +19,6 @@ function escapeHtml(text: string) {
     .replace(/'/g, "&#39;");
 }
 
-/** One line of the details: what it is on the left, what they typed on the right. */
 function row(label: string, valueHtml: string) {
   return `<tr>
   <td width="80" valign="top" style="${body}font-size:16px;line-height:24px;color:${stone};padding:12px 12px 12px 0;border-bottom:1px solid ${border};">${label}</td>
@@ -37,7 +26,7 @@ function row(label: string, valueHtml: string) {
 </tr>`;
 }
 
-export function buildContactEmail(reason: Reason, v: ContactValues) {
+export function buildContactEmail(reason: Reason, v: Contact) {
   const name = escapeHtml(v.name);
   const email = escapeHtml(v.email);
   const replyHref = `mailto:${encodeURIComponent(v.email)}?subject=${encodeURIComponent(

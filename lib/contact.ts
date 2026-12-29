@@ -1,5 +1,4 @@
-// The contact form's reasons, confirmations and checks. The form and the server
-// both read from here, so they always agree.
+// The contact form's reasons, confirmations and checks: the same rules at the box and on the server.
 
 export type ReasonId = "member" | "volunteer" | "visit" | "other";
 
@@ -11,7 +10,6 @@ export type Reason = {
   next: string;
 };
 
-// Reasons, order and tailored confirmations: Chris, 2026-12-21.
 export const reasons: Reason[] = [
   {
     id: "member",
@@ -48,23 +46,19 @@ export function contactHref(reason: ReasonId) {
   return `/contact?reason=${reason}#message`;
 }
 
-// In the order they appear on the form, so the first problem gets the focus.
-export const contactFields = ["reason", "name", "email", "phone", "message"] as const;
-export type ContactField = (typeof contactFields)[number];
-export type ContactValues = Record<ContactField, string>;
-export type ContactErrors = Partial<Record<ContactField, string>>;
+export type Contact = { reason: string; name: string; email: string; phone: string; message: string };
 
-export const maxLengths = { name: 100, email: 254, phone: 40, message: 5000 };
+const MOST = { name: 100, email: 254, phone: 40, message: 5000 };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Trims whatever was sent and keeps only the fields we ask for. Only the message can have line breaks. */
-export function readContact(input: Record<string, unknown>): ContactValues {
-  const text = (key: ContactField) => {
+export function readContact(input: Record<string, unknown>): Contact {
+  const text = (key: keyof Contact) => {
     const value = input[key];
     return typeof value === "string" ? value.trim() : "";
   };
-  const line = (key: ContactField) => text(key).replace(/\s+/g, " ");
+  const line = (key: keyof Contact) => text(key).replace(/\s+/g, " ");
   return {
     reason: line("reason"),
     name: line("name"),
@@ -74,24 +68,24 @@ export function readContact(input: Record<string, unknown>): ContactValues {
   };
 }
 
-export function checkContact(v: ContactValues): ContactErrors {
-  const errors: ContactErrors = {};
+export function checkContact(v: Contact): Record<string, string> {
+  const problems: Record<string, string> = {};
 
-  if (!findReason(v.reason)) errors.reason = "Please pick one.";
+  if (!findReason(v.reason)) problems.reason = "Please pick one.";
 
-  if (!v.name) errors.name = "Please enter your name.";
-  else if (v.name.length > maxLengths.name) errors.name = "Please shorten your name.";
+  if (!v.name) problems.name = "Please enter your name.";
+  else if (v.name.length > MOST.name) problems.name = "Please shorten your name.";
 
-  if (!v.email) errors.email = "Please enter your email.";
-  else if (!EMAIL_RE.test(v.email) || v.email.length > maxLengths.email)
-    errors.email = "Please check your email. It should look like name@email.com.";
+  if (!v.email) problems.email = "Please enter your email.";
+  else if (!EMAIL.test(v.email) || v.email.length > MOST.email)
+    problems.email = "Please check your email. It should look like name@email.com.";
 
   // Optional. Seven digits is a local number without the area code.
-  if (v.phone && (v.phone.replace(/\D/g, "").length < 7 || v.phone.length > maxLengths.phone))
-    errors.phone = "Please check your phone number, or leave it blank.";
+  if (v.phone && (v.phone.replace(/\D/g, "").length < 7 || v.phone.length > MOST.phone))
+    problems.phone = "Please check your phone number, or leave it blank.";
 
-  if (!v.message) errors.message = "Please write a message.";
-  else if (v.message.length > maxLengths.message) errors.message = "Please shorten your message.";
+  if (!v.message) problems.message = "Please write a message.";
+  else if (v.message.length > MOST.message) problems.message = "Please shorten your message.";
 
-  return errors;
+  return problems;
 }

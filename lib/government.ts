@@ -2,6 +2,7 @@
 // Names, addresses and numbers are as printed, with Elmer Township's address the one exception.
 // `destination` is what Google Maps is asked for; each one was checked (December 2026).
 
+import type { Town } from "@/components/CountyMap";
 import type { Listing } from "@/components/Listings";
 
 export const countyOffices = {
@@ -40,7 +41,7 @@ export const townships: Listing[] = [
 ];
 
 // Where each office and its name go on data/maps/drawn/townships.json
-export const townshipSpots: { name: string; at: [number, number]; label: [number, number]; anchor?: "end" | "middle" }[] = [
+export const townshipSpots: Town[] = [
   { name: "Greenwood", at: [112, 58], label: [87, 102], anchor: "middle" },
   { name: "Elmer", at: [298, 325], label: [284, 293], anchor: "middle" },
   { name: "Clinton", at: [464, 104], label: [486, 115] },

@@ -52,9 +52,9 @@ const shapes: Record<MapSign, ReactNode> = {
   light: (
     <>
       <rect className="is-solid" x="-4.6" y="-9.2" width="9.2" height="18.4" rx="3" />
-      <circle cy="-5.4" r="1.9" fill="#A3341F" />
-      <circle r="1.9" fill="#D9A21B" />
-      <circle cy="5.4" r="1.9" fill="#477320" />
+      <circle cy="-5.4" r="1.9" className="light-stop" />
+      <circle r="1.9" className="light-wait" />
+      <circle cy="5.4" r="1.9" className="light-go" />
     </>
   ),
   atv: (
@@ -89,6 +89,9 @@ export function SignShape({ sign }: { sign: MapSign }) {
     </g>
   );
 }
+
+/** A line as it's drawn on the map, for its key */
+export const KeyLine = ({ children }: { children: ReactNode }) => <svg viewBox="0 0 34 16" aria-hidden="true">{children}</svg>;
 
 /** A sign on its own, for a map's key or a list */
 export function KeySign({ sign }: { sign: MapSign }) {
