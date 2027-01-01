@@ -4,6 +4,9 @@ import Title from './Title';
 
 const WIDTHS = { wide: 'max-w-6xl', page: 'max-w-5xl', text: 'max-w-4xl', narrow: 'flex max-w-2xl flex-col items-center text-center', halves: 'grid max-w-5xl items-stretch gap-8 md:grid-cols-2' };
 
+/** What the widest parts of a page sit in, level with each other. */
+export const Wide = ({ children }: { children: ReactNode }) => <div className="container mx-auto max-w-6xl px-4">{children}</div>;
+
 type SectionProps = {
   width: keyof typeof WIDTHS;
   /** On the lighter paper, to stand out from the sections around it */

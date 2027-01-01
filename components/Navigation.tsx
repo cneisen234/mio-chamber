@@ -48,7 +48,7 @@ export default function Navigation() {
         <div className="container mx-auto px-4">
           <div className="flex h-18 items-center justify-between py-2.5">
             <Link href="/" className="flex items-center gap-2.5" onClick={close}>
-              <Seal look="header" alt={chamber.name} first />
+              <Seal look="header" alt={chamber.name} />
               <Wordmark look="header" />
             </Link>
 

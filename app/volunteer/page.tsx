@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { Button, ButtonRow, TextLink } from '@/components/Button';
 import Card from '@/components/Card';
-import Glow from '@/components/Glow';
+import Festival from '@/components/Festival';
 import Icon, { IconDisc } from '@/components/Icon';
 import { EndBand, Section, SectionHead } from '@/components/Page';
 import Title from '@/components/Title';
@@ -27,33 +26,17 @@ const perfectFor = ['Loves our community', 'Wants to stay connected', 'Has a few
 export default function Volunteer() {
   return (
     <>
-      <section className="band-navy relative overflow-hidden">
-        <Glow look="volunteer" />
-        <Glow look="volunteerLow" />
-        <div className="relative container mx-auto px-4 py-16 md:py-24">
-          <div className="grid items-center gap-10 md:grid-cols-12">
-            <div className="md:col-span-7">
-              <p className="mb-2 font-marker text-5xl text-green md:text-6xl">We need you!</p>
-              <Title as="h1" look="volunteer" color="bone">Become a Chamber volunteer</Title>
-              <p className="mb-3 text-lg text-bone opacity-90">
-                A few hours from you can make a big difference for our community — and the
-                visitors who love it.
-              </p>
-              <p className="font-marker text-3xl text-green">Small time. Big impact. Right here at home.</p>
-            </div>
-            <div className="flex justify-center md:col-span-5">
-              <div className="flyer">
-                <Image
-                  src="/photos/volunteer-flyer.webp"
-                  alt="We Need You — become a Chamber volunteer flyer"
-                  fill
-                  sizes="(min-width: 768px) 16rem, 14rem"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
+      <section>
+        <div className="container mx-auto max-w-6xl px-4 pt-14 md:pt-20">
+          <p className="mb-2 font-marker text-5xl text-green-deep md:text-6xl">We need you!</p>
+          <Title as="h1" look="volunteer">Become a Chamber volunteer</Title>
+          <p className="mb-3 max-w-2xl text-lg text-ash">
+            A few hours from you can make a big difference for our community — and the
+            visitors who love it.
+          </p>
+          <p className="font-marker text-3xl text-green-deep">Small time. Big impact. Right here at home.</p>
         </div>
+        <Festival />
       </section>
 
       <Section width="page">

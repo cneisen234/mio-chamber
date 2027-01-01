@@ -13,7 +13,6 @@ const LOOKS = {
   statement: 'flex flex-col justify-center p-8 text-center',
   contact: `px-4 py-7 sm:px-7 ${CENTERED}`,
   join: 'flex w-full flex-col items-center gap-4 px-4 py-8 sm:px-8',
-  spotlight: 'relative overflow-hidden p-8 md:p-10',
   form: 'p-6 sm:p-9',
   stop: 'stop stop-plain',
   stopPhoto: 'stop stop-photo',

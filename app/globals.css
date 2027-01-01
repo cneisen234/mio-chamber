@@ -15,6 +15,7 @@
   --sky-deep: #2E7DB2;       /* deeper water, hovers + large/decorative use */
   --sky-ink: #246391;        /* darkest water blue — small text on light + soft washes (AA 4.5:1) */
   --sky-soft: #D4EAF7;       /* pale wash */
+  --river-night: #17567A;    /* the same river after dark, in the evening pictures */
   --river: #24AAE3;          /* the seal's river, exactly: the Visitors Guide's river only, never text */
 
   /* Brush green — the rolling hills + the flyer's hand-painted accents */
@@ -36,7 +37,7 @@
   --white: #fff;             /* photo mats, boxes to type in, signs */
   --error: #A3341F;          /* form errors only — brick, AA on paper */
   --chart-line: #CFC8B6;     /* the months on the hatch chart */
-  --header-glass: rgba(244, 241, 232, 0.88); /* cream, see-through */
+  --header-glass: rgba(244, 241, 232, 0.96); /* cream, barely see-through: its small green words stay readable over the dark sections */
 
   /* The guide's maps */
   --map-ground: #E7EFD6;
@@ -48,6 +49,17 @@
   --orv-route: #7A4A12;
   --cross-country: #EDBE36;
   --light-amber: #D9A21B;    /* the traffic light sign */
+
+  /* Downtown at dusk, and the warbler's morning */
+  --dusk-blue: #2A557F;
+  --dusk-rose: #C98F6B;
+  --dusk-gold: #E9B87C;
+  --lamp-iron: #0C1722;
+  --lamp-shine: #3B4B5B;
+  --lamp-light: #FFDF94;
+  --lamp-glow: rgba(255, 210, 120, 0.5);
+  --dawn: #F8E9C6;
+  --dawn-green: #CFDCAE;
 
   --pill: 9999px;
   --corner: 1.1rem;
@@ -63,7 +75,6 @@
   --shade-event: 0 12px 24px -16px rgba(18, 40, 64, 0.55);
   --shade-banner: 0 24px 40px -24px rgba(18, 40, 64, 0.75);
   --shade-photo: 0 24px 44px -26px rgba(18, 40, 64, 0.6);
-  --shade-flyer: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   --shade-tool: 0 8px 18px -8px rgba(18, 40, 64, 0.7);
 
   --lettering: var(--font-outfit), sans-serif;
@@ -879,6 +890,152 @@ a.cal-bar:hover { background-color: var(--navy-deep); }
   .pool-stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 }
 
+/* ---- The moving scenes ----
+   Everything that moves by itself stops with the Pause button, and never starts for people who set
+   their device to reduce motion. MotionButton says which on <html>. */
+.motion-button {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem 0.4rem 0.9rem;
+  font-family: var(--lettering);
+  font-weight: 700;
+  color: var(--bone);
+  background-color: var(--navy);
+  border: 2px solid var(--white);
+  border-radius: var(--pill);
+}
+@media (max-width: 639px) { .motion-button { justify-content: center; width: 2.75rem; padding: 0; } }
+/* Where the picture's own people stand in that corner, or the river is taller than the screen */
+.festival .motion-button, .river-run > .motion-button { top: 0; bottom: auto; }
+.river-run > .motion-button { right: 0; }
+.motion-button:hover { background-color: var(--navy-deep); }
+/* On a picture, a ring of two colors shows over anything */
+.motion-button:focus-visible, .street-button:focus-visible, a.flag:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; box-shadow: 0 0 0 9px var(--navy-deep); }
+
+/* A month on the river. It's 600 units tall, and everything in it is placed in those. */
+.season { --tall: 396px; --unit: calc(var(--tall) / 600); position: relative; height: var(--tall); }
+.season-picture { position: absolute; left: 50%; top: 0; width: auto; max-width: none; height: 100%; transform: translateX(-50%); }
+.season-sky, .season-front { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: none; }
+.season-sky { height: 140%; }
+.season-front { height: 100%; }
+.season-before { position: absolute; max-width: none; }
+@media (min-width: 700px) { .season { --tall: 444px; } }
+@media (min-width: 1024px) { .season { --tall: 504px; } }
+@media (min-width: 1500px) { .season { --tall: max(600px, 27.5vw); } }
+
+.season-banner { position: relative; overflow: hidden; }
+.season-top { position: relative; z-index: 1; padding-top: 2.5rem; color: var(--navy); }
+.season-top + div { margin-top: -3.2rem; }
+.season-banner.is-night { background: linear-gradient(var(--navy-deep), var(--navy) 26rem); }
+.is-night .season-top, .is-night .season-top .script-accent { color: var(--bone); }
+.season-under { position: relative; z-index: 1; background-color: var(--cream); padding-bottom: 3.5rem; }
+.season-wave { display: block; width: 100%; height: 16px; }
+.season-wave .is-shallow { fill: var(--sky-soft); }
+.season-wave .is-water { fill: var(--river); }
+.is-night .season-wave .is-shallow { fill: var(--sky-ink); }
+.is-night .season-wave .is-water { fill: var(--river-night); }
+.season-month { display: grid; gap: 1.3rem 3rem; padding-top: 1.5rem; }
+.season-go { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+.season-go > * { flex: 1 1 15rem; }
+@media (min-width: 900px) { .season-month { grid-template-columns: 19rem 1fr; } }
+@media (min-width: 1024px) {
+  .season-top + div { margin-top: -0.75rem; }
+  .season-go > * { flex: none; }
+}
+
+/* Main street: two banners to a lamp. Each half of a lamp is 15rem. */
+.downtown { position: relative; overflow: hidden; padding-top: 4rem; background: linear-gradient(var(--navy-deep), var(--dusk-blue) 42%, var(--dusk-rose) 78%, var(--dusk-gold)); }
+.downtown > :first-child { position: relative; z-index: 2; }
+.street { margin-top: -3rem; overflow-x: auto; overflow-y: hidden; display: flex; scrollbar-width: none; overscroll-behavior-x: contain; }
+.banners { position: relative; display: flex; flex: none; width: 270rem; height: 33rem; }
+.banners > li:not(.shops) { position: relative; z-index: 1; flex: none; width: 15rem; padding-top: 8.5rem; }
+.banners > li:nth-child(odd) { display: flex; justify-content: flex-end; }
+.banners > li:nth-child(odd):not(.shops)::before { content: ""; position: absolute; right: -5px; top: 7rem; bottom: 0; width: 10px; background: linear-gradient(90deg, var(--lamp-iron), var(--lamp-shine), var(--lamp-iron)); }
+.banners > li:nth-child(odd):not(.shops)::after { content: ""; position: absolute; right: -17px; top: 4.6rem; width: 34px; height: 42px; border-radius: 40% 40% 46% 46%; border-top: 13px solid var(--lamp-iron); background-color: var(--lamp-light); box-shadow: 0 0 50px 22px var(--lamp-glow); }
+.banners > .shops { position: absolute; left: 0; bottom: 0; display: flex; }
+.shops img { flex: none; width: 135rem; max-width: none; height: 19rem; }
+.flag {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 9.5rem;
+  height: 12.5rem;
+  margin: 0 0.8rem;
+  scroll-margin-inline: 2rem;
+  padding: 1.4rem 0.6rem 1rem;
+  font-family: var(--lettering);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--bone);
+  background-color: var(--green-ink);
+  border-top: 5px solid var(--lamp-iron);
+  transform-origin: top;
+}
+.banners > li:nth-child(4n + 2) .flag { color: var(--navy); background-color: var(--cream); }
+.banners > li:nth-child(4n + 3) .flag { background-color: var(--sky-ink); }
+.banners > li:nth-child(4n + 4) .flag { background-color: var(--navy); }
+.banners > li .flag.is-open { color: var(--green-ink); background-color: var(--white); box-shadow: inset 0 0 0 0.6rem var(--white), inset 0 0 0 calc(0.6rem + 3px) var(--green-deep); padding-inline: 1.1rem; }
+.flag-go { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.35rem; font-size: 0.95rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a.flag:hover { filter: brightness(1.12); box-shadow: var(--shade-banner); }
+a.flag.is-open:hover, .banners > li:nth-child(4n + 2) a.flag:hover { filter: none; background-color: var(--green-soft); }
+.street-buttons { position: absolute; left: 1rem; bottom: 1rem; z-index: 3; display: flex; gap: 0.6rem; }
+.street-button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--bone); background-color: var(--navy); border: 2px solid var(--white); border-radius: var(--pill); }
+.street-button:hover { background-color: var(--navy-deep); }
+
+/* Volunteers setting up a festival. It's 430 units tall and 600 wide, so on a phone the width decides. */
+.festival { position: relative; overflow: hidden; height: min(28rem, 71vw); }
+.festival-trees { position: absolute; left: 50%; bottom: 10.5%; width: auto; max-width: none; height: 60%; transform: translateX(-50%); }
+@media (min-width: 1240px) { .festival-trees { width: 100%; object-fit: cover; object-position: bottom; } }
+
+/* The warbler: the sky runs on up behind the words */
+.warbler { position: relative; background: linear-gradient(var(--cream), var(--dawn) 68%, var(--dawn-green)); }
+.warbler-words { padding-top: 4rem; }
+.warbler-picture { position: relative; overflow: hidden; height: 440px; }
+.warbler-picture > img { position: absolute; left: 50%; bottom: 0; max-width: none; height: auto; transform: translateX(-50%); }
+.warbler-wide, .warbler-line.is-wide { display: none; }
+.warbler-phone { width: 860px; }
+.warbler-name { position: absolute; left: 50%; top: 1.5rem; transform: translateX(-50%); font-family: var(--font-caveat), cursive; font-weight: 700; font-size: 2rem; line-height: 1; white-space: nowrap; color: var(--navy); }
+.warbler-line { position: absolute; fill: none; stroke: var(--navy); stroke-width: 2.6; stroke-linecap: round; }
+.warbler-line.is-phone { left: calc(50% + 12px); top: 3.7rem; width: 40px; }
+.warbler-song { position: absolute; left: calc(50% - 138px); top: 62px; width: 62px; fill: none; stroke: var(--navy); stroke-width: 4; stroke-linecap: round; }
+@media (min-width: 900px) {
+  .warbler { min-height: 640px; }
+  .warbler-words { position: relative; z-index: 1; padding-bottom: 17rem; }
+  .warbler-words > * { max-width: 30rem; }
+  .warbler-picture { position: absolute; inset: auto 0 0; height: 640px; }
+  .warbler-phone, .warbler-line.is-phone { display: none; }
+  .warbler-wide { display: block; width: 2560px; }
+  .warbler-line.is-wide { display: block; left: calc(50% + 384px); top: 188px; width: 110px; }
+  .warbler-name { left: min(calc(50% + 510px), calc(100% - 9.5rem)); top: 146px; font-size: 2.4rem; }
+  .warbler-song { left: calc(50% + 128px); top: 104px; width: 80px; }
+}
+
+/* ---- What moves by itself ---- */
+.river-flow { fill: none; stroke: var(--white); stroke-width: 2.5px; stroke-linecap: round; stroke-dasharray: 34 116; opacity: 0.5; }
+.river-flow:nth-child(even) { stroke-dasharray: 60 190; opacity: 0.38; }
+.river-flow:nth-child(3n) { stroke-dasharray: 18 82; opacity: 0.55; }
+[data-motion="on"] .river-flow { animation: river-flow 4s linear infinite; }
+[data-motion="on"] .river-flow:nth-child(even) { --run: -250px; animation-duration: 5.5s; }
+[data-motion="on"] .river-flow:nth-child(3n) { --run: -100px; animation-duration: 3s; }
+@keyframes river-flow { to { stroke-dashoffset: var(--run, -150px); } }
+[data-motion="on"] .flag { animation: breeze 4.5s ease-in-out infinite alternate; }
+[data-motion="on"] li:nth-child(3n) > .flag { animation-delay: -2.6s; }
+[data-motion="on"] .flag:hover, [data-motion="on"] .flag:focus-visible { animation-play-state: paused; }
+@keyframes breeze { from { transform: skewX(-2.4deg); } to { transform: skewX(2.4deg); } }
+[data-motion="on"] .warbler-song path { animation: song 4s ease-out infinite; }
+[data-motion="on"] .warbler-song path:nth-child(2) { animation-delay: 0.15s; }
+[data-motion="on"] .warbler-song path:nth-child(3) { animation-delay: 0.3s; }
+@keyframes song { 0%, 45%, 100% { opacity: 0; } 8%, 20% { opacity: 0.75; } }
+
 /* ---- Contact form ---- */
 
 /* reCAPTCHA's floating badge is hidden; Google's required notice is in the footer instead */
@@ -997,24 +1154,13 @@ textarea.field { resize: vertical; min-height: 8rem; }
   font-size: 0.9rem;
 }
 
-/* A member on the home page */
-.member-pill { padding: 0.5rem 1rem; font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; color: var(--navy); background-color: var(--cream); border: 1.5px solid var(--border); border-radius: var(--pill); }
-
-/* The volunteer flyer, on navy */
-.flyer { position: relative; width: 14rem; aspect-ratio: 2 / 3; overflow: hidden; border: 2px solid color-mix(in srgb, var(--green) 40%, transparent); border-radius: 1rem; box-shadow: var(--shade-flyer); }
-@media (min-width: 768px) { .flyer { width: 16rem; } }
-
 /* A soft light in a section's corner */
 .glow { position: absolute; border-radius: var(--pill); filter: blur(64px); pointer-events: none; }
 .glow-sky { background: radial-gradient(circle, var(--sky) 0%, transparent 70%); }
 .glow-green { background: radial-gradient(circle, var(--green) 0%, transparent 70%); }
 .glow-top { top: 0; right: 0; transform: translate(25%, -30%); }
 .glow-corner { top: 0; right: 0; transform: translate(30%, -30%); }
-.glow-bottom { bottom: 0; left: 0; transform: translate(-25%, 30%); }
 .glow-corner-low { bottom: 0; left: 0; transform: translate(-30%, 30%); }
-/* Behind the seal, and in the corner of the warbler's card */
-.glow-behind { position: absolute; inset: -1rem; border-radius: var(--pill); opacity: 0.3; filter: blur(40px); background: radial-gradient(circle, var(--sky) 0%, transparent 70%); }
-.glow-spot { position: absolute; top: 0; right: 0; width: 14rem; height: 14rem; border-radius: var(--pill); opacity: 0.1; filter: blur(40px); pointer-events: none; background: radial-gradient(circle, var(--green) 0%, transparent 70%); }
 
 /* Subtle dotted texture, over a whole section */
 .dot-texture {
@@ -1033,7 +1179,3 @@ textarea.field { resize: vertical; min-height: 8rem; }
 }
 .fade-in-up { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; }
 
-.stagger-1 { animation-delay: 0.1s; }
-.stagger-2 { animation-delay: 0.2s; }
-.stagger-3 { animation-delay: 0.3s; }
-.stagger-4 { animation-delay: 0.4s; }

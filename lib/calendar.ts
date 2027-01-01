@@ -417,13 +417,21 @@ function getUpcomingEvents(today: string): DatedEvent[] {
   return [...eventsInYear(year), ...eventsInYear(year + 1)].filter((e) => e.end >= today);
 }
 
-const NEXT_FEW = 4;
+const FEW = 4;
 
-/** The next few events, soonest first. Monthly get-togethers are only on the calendar. */
-export function getNextEvents(today: string): DatedEvent[] {
-  return getUpcomingEvents(today)
-    .filter(({ event }) => !event.monthly)
-    .slice(0, NEXT_FEW);
+// Monthly get-togethers are only on the calendar
+const getNext = (today: string) => getUpcomingEvents(today).filter(({ event }) => !event.monthly);
+
+/** The next few events, soonest first. */
+export const getNextEvents = (today: string) => getNext(today).slice(0, FEW);
+
+/** What's left of this month, for the top of Home. */
+export const eventsThisMonth = (today: string) => getNext(today).filter((e) => e.start.slice(0, 7) <= today.slice(0, 7)).slice(0, FEW);
+
+/** The next few after those, so Home never lists an event twice. */
+export function eventsAfterThisMonth(today: string) {
+  const listed = eventsThisMonth(today).length;
+  return getNext(today).slice(listed, listed + FEW);
 }
 
 /** The next time an event with its own page is on. */

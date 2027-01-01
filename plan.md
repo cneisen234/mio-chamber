@@ -343,7 +343,7 @@ The GPS files are linked on the DNR's site, never copied to ours.
 
 **Status key:** ☐ not started · ◐ in progress · ☑ done · ⊘ skipped
 
-**Current phase:** Phase 4. Chris called Checkpoint 4 done on 2026-12-22. Step 11, the full check, is done. Step 12 is skipped, because Chris publishes the site himself. Step 13, the QR codes, is on hold until Chris says: he has something else to do first.
+**Current phase:** Phase 4. Chris called Checkpoint 4 done on 2026-12-22. Step 11, the full check, is done. Step 12 is skipped, because Chris publishes the site himself. Step 13, the QR codes, was done on 2026-12-30.
 
 | Step | Description | Status | Notes |
 |---|---|---|---|
@@ -381,6 +381,6 @@ The GPS files are linked on the DNR's site, never copied to ours.
 | - | Share pictures and Facebook covers | ☑ | 2026-12-22. Both come from the seal and its river. **Share pictures:** navy for the Visitors Guide, Events and each event page, light for the rest, because Chris liked both. **Covers:** navy and light, each with the tagline or with the name, in `~/Desktop/mio-chamber-of-commerce-marketing/facebook-cover-photos/`. They're sized from the cover space on the chamber's own Facebook page, on a computer and on a phone, and nothing sits where the profile picture goes. To change any of them, use `~/Desktop/mio-chamber-visitors-guide/share-picture-sources/` |
 | 12 | Publish | ⊘ | 2026-12-22. Skipped: Chris publishes the site himself and doesn't need it walked through |
 | - | ⚠️ M3 Vercel and publish | ⊘ | Part of Step 12 |
-| 13 | The 15 QR codes | ☐ | On hold (Chris, 2026-12-22). He has something else to do first |
+| 13 | The 15 QR codes | ☑ | Done 2026-12-30: a PNG and an SVG of each, in the `qr-codes` folder. Each one was scanned from the finished file and opens its live page |
 | - | ⚠️ M4 Scan the codes | ☐ | |
 | 14 | Wrap up | ☐ | |

@@ -35,6 +35,9 @@ const ICONS = {
   close: <path d="M6 6l12 12M18 6L6 18" />,
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,
+  pause: <path d="M8 5v14M16 5v14" strokeWidth="4" />,
+  play: <path d="M7 5l12 7-12 7z" fill="currentColor" />,
+  outside: <path d="M14 5h5v5M19 5l-9 9M17 14v4a1 1 0 01-1 1H6a1 1 0 01-1-1V8a1 1 0 011-1h4" />,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof ICONS;

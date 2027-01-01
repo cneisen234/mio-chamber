@@ -7,6 +7,7 @@ import { TextLink } from './Button';
 import MapDrawing, { type MapDrawingProps } from './MapDrawing';
 import { Amenities } from './MapIcons';
 import MapViewer from './MapViewer';
+import { Wide } from './Page';
 import Photo, { type PhotoProps } from './Photo';
 import Title from './Title';
 
@@ -101,9 +102,9 @@ type MapPartProps = MapDrawingProps & {
 export function MapPart({ look, title, files, children, ...drawing }: MapPartProps) {
   return (
     <section className="pt-14 md:pt-20" aria-labelledby="map">
-      <div className="container mx-auto max-w-6xl px-4">
+      <Wide>
         <Title as="h2" look="section" id="map">Map</Title>
-      </div>
+      </Wide>
       <div className={`map-wrap ${MAPS[look]}`}>
         <MapViewer title={title} size={drawing.drawing} stops={drawing.stops} files={files}>
           <MapDrawing {...drawing} />

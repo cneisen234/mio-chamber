@@ -1,3 +1,6 @@
+import { useId } from 'react';
+import { FLOW } from '@/lib/riverFlow';
+
 /**
  * The river from the chamber's seal. Both banks are traced from
  * public/photos/logo.webp; past the seal's edge they carry on to the right, so the
@@ -6,12 +9,26 @@
 const RIVER =
   'M656 700C664.7 702.2 690.9 707.4 708.1 713.1C725.4 718.9 744 726.5 759.4 734.6C774.8 742.8 789.7 752.6 800.5 762C811.3 771.4 819.1 780.2 824.2 790.9C829.2 801.7 831.6 812.5 830.8 826.4C830 840.3 824.9 857.2 819.5 874.4C814.1 891.6 803.8 912.3 798.1 929.6C792.5 947 786.5 964.5 785.6 978.5C784.7 992.5 786.5 1003.1 792.8 1013.6C799 1024.2 809.5 1033.1 823.3 1041.9C837 1050.7 853.6 1060.4 875.2 1066.4C896.8 1072.5 920.1 1077.4 952.9 1078.1C985.7 1078.8 1040 1073 1100 1067C1250 1052 1500 1050 1800 1050L9000 1050L9000 1262L1800 1262C1400 1262 1000 1250 814.4 1209.9C753.1 1196.9 744.8 1183.1 722.1 1170C699.3 1156.9 689.7 1144.1 677.8 1131.3C665.8 1118.5 656.7 1105.7 650.3 1093.3C643.9 1080.9 640.7 1069.2 639.6 1056.8C638.4 1044.5 638.8 1033.5 643.6 1019.3C648.3 1005 656.4 988.7 668 971.5C679.6 954.3 698.4 934.1 713.4 916C728.3 897.9 747.1 878.8 757.6 863C768.2 847.2 773.6 833.4 776.6 821C779.6 808.6 778.2 798.3 775.5 788.4C772.8 778.4 768.2 770.4 760.4 761.4C752.6 752.4 741.8 743 728.8 734.5C715.8 726 694.6 716.3 682.4 710.5C670.3 704.8 660.4 701.8 656 700Z';
 
+/** The water running between the banks. It never shows outside them. */
+function Flow({ lines, banks }: { lines: string[]; banks: string }) {
+  const id = useId();
+  return (
+    <>
+      <clipPath id={id}><path d={banks} /></clipPath>
+      <g clipPath={`url(#${id})`}>
+        {lines.map((d) => <path key={d} className="river-flow" d={d} />)}
+      </g>
+    </>
+  );
+}
+
 /** Wide screens: one river behind everything. */
 export default function River() {
   return (
     <svg className="river" viewBox="446 700 560 570" preserveAspectRatio="none" aria-hidden="true">
       <path className="river-shallows" d={RIVER} />
       <path className="river-water" d={RIVER} />
+      <Flow lines={FLOW.river} banks={RIVER} />
     </svg>
   );
 }
@@ -32,6 +49,7 @@ export function RiverBend({ section }: { section: keyof typeof BENDS }) {
     <svg className={`bend bend-${section}`} viewBox="0 0 390 1000" preserveAspectRatio="none" aria-hidden="true">
       <path className="river-shallows" d={BENDS[section]} />
       <path className="river-water" d={BENDS[section]} />
+      <Flow lines={FLOW[section]} banks={BENDS[section]} />
     </svg>
   );
 }

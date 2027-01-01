@@ -3,10 +3,12 @@ import Image from 'next/image';
 import { Button, ButtonRow, TextLink } from '@/components/Button';
 import Card from '@/components/Card';
 import { Credit } from '@/components/Guide';
-import { EndBand, Section, SectionHead } from '@/components/Page';
+import MotionButton from '@/components/MotionButton';
+import { EndBand, Section, SectionHead, Wide } from '@/components/Page';
 import Photo from '@/components/Photo';
 import River, { RiverBend } from '@/components/River';
 import Title from '@/components/Title';
+import Warbler from '@/components/Warbler';
 import { ACCENTS, type Accent } from '@/lib/accents';
 import { type GuideStop, townStops, trailStops, waterStops } from '@/lib/guide';
 
@@ -108,9 +110,10 @@ export default function VisitorsGuide() {
         </section>
 
         {/* The river from the seal, with everything in the guide along its banks */}
-        <div className="container mx-auto max-w-6xl px-4">
+        <Wide>
           <div className="river-run">
             <River />
+            <MotionButton />
 
             <section className="bank bank-left" aria-labelledby="trails">
               <RiverBend section="trails" />
@@ -158,26 +161,22 @@ export default function VisitorsGuide() {
               River and campground photos by the U.S. Forest Service.
             </Credit>
           </div>
-        </div>
+        </Wide>
       </div>
 
-      <Section width="text">
-        <Card look="spotlight">
-          <div className="glow-spot" />
-          <span className="badge mb-4">Nests in our jack pines</span>
-          <Title as="h2" look="panel">See a bird found almost nowhere else on Earth</Title>
-          <p className="mb-4 text-lg leading-relaxed text-ash">
-            The Kirtland&apos;s Warbler nests in only a handful of places worldwide, and Oscoda
-            County is one of them. The{' '}
-            <strong className="text-navy">Mio Ranger District</strong> of the
-            Huron-Manistee National Forests runs guided tours to find them.
-          </p>
-          <Credit>
+      <Warbler
+        credit={
+          <>
             The 2026 tours ran daily May 15 to 31 and needed a reservation. For next season&apos;s
             dates, call the Mio Ranger District at (989)&nbsp;826-3252.
-          </Credit>
-        </Card>
-      </Section>
+          </>
+        }
+      >
+        The Kirtland&apos;s Warbler nests in only a handful of places worldwide, and Oscoda
+        County is one of them. The{' '}
+        <strong className="text-navy">Mio Ranger District</strong> of the
+        Huron-Manistee National Forests runs guided tours to find them.
+      </Warbler>
 
       <Section width="wide" paper>
         <SectionHead eyebrow="All year round" title="Something for every season" />

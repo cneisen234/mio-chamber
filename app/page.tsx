@@ -3,16 +3,15 @@ import { Button, ButtonRow } from '@/components/Button';
 import Card from '@/components/Card';
 import ComingUp from '@/components/ComingUp';
 import CommunityPhotos from '@/components/CommunityPhotos';
+import Downtown from '@/components/Downtown';
 import Glow from '@/components/Glow';
 import { IconDisc } from '@/components/Icon';
-import { Seal } from '@/components/Logo';
-import { Eyebrow, Marker, Section, SectionHead } from '@/components/Page';
+import { Marker, Section, SectionHead } from '@/components/Page';
+import SeasonBanner from '@/components/SeasonBanner';
 import Title from '@/components/Title';
 import { ACCENTS } from '@/lib/accents';
-import { chamber, memberDirectory, pillars } from '@/lib/chamber';
+import { chamber, pillars } from '@/lib/chamber';
 import { todayInMichigan } from '@/lib/dates';
-
-const members = memberDirectory.flatMap((g) => g.members);
 
 export const revalidate = 3600; // an hour
 
@@ -21,42 +20,10 @@ export const metadata: Metadata = { alternates: { canonical: '/' } };
 export default function Home() {
   return (
     <>
-      <section className="relative overflow-hidden">
-        <Glow look="home" />
-        <Glow look="homeLow" />
-        <div className="dot-texture" />
-
-        <div className="relative container mx-auto px-4 py-20 md:py-28">
-          <div className="grid items-center gap-12 md:grid-cols-12">
-            <div className="md:col-span-7">
-              <p className="script-accent fade-in-up">Welcome to Oscoda County</p>
-              <div className="fade-in-up stagger-1">
-                <Title as="h1" look="home">
-                  The Chamber of Commerce for <span className="text-green-deep">Mio, Michigan</span>.
-                </Title>
-              </div>
-              <p className="fade-in-up stagger-2 mt-6 max-w-xl text-lg text-ash md:text-xl">{chamber.blurb}</p>
-              <div className="fade-in-up stagger-3 mt-8">
-                <ButtonRow>
-                  <Button href="/visitors-guide">See the Visitors Guide</Button>
-                  <Button look="outline" href="/events">See Upcoming Events</Button>
-                </ButtonRow>
-              </div>
-              <p className="fade-in-up stagger-4 mt-8 font-marker text-4xl text-green-deep">{chamber.tagline}</p>
-            </div>
-
-            <div className="fade-in-up stagger-2 flex justify-center md:col-span-5">
-              <div className="relative">
-                <div className="glow-behind" />
-                <Seal look="home" alt="Chamber of Commerce for Oscoda County seal" first />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <SeasonBanner drawn={todayInMichigan()} />
 
       <Section width="page" paper>
-        <SectionHead title="Who we're here for" />
+        <SectionHead title="Who we're here for">{chamber.blurb}</SectionHead>
         <div className="grid gap-8 md:grid-cols-2">
           <Card look="large">
             <IconDisc name="pin" look="audience" color="sky" />
@@ -91,7 +58,7 @@ export default function Home() {
             <Button look="outline" small href="/events">All events</Button>
           </div>
         </div>
-        <ComingUp drawn={todayInMichigan()} as="h3" />
+        <ComingUp drawn={todayInMichigan()} as="h3" home />
       </Section>
 
       <Section width="wide" paper>
@@ -112,24 +79,14 @@ export default function Home() {
 
       <CommunityPhotos title="Around the county" />
 
-      <Section width="page" paper>
-        <div className="text-center">
-          <Eyebrow>Proud to represent</Eyebrow>
-          <Title as="h2" look="members">Our members &amp; supporters</Title>
-          <div className="flex flex-wrap justify-center gap-2.5">
-            {members.map((m) =>
-              m.url ? (
-                <a key={m.name} href={m.url} target="_blank" rel="noopener noreferrer" className="member-pill hover:underline">{m.name}</a>
-              ) : (
-                <span key={m.name} className="member-pill">{m.name}</span>
-              ),
-            )}
-          </div>
-          <div className="mt-9">
-            <Button small href="/membership">See all members &amp; join</Button>
-          </div>
-        </div>
-      </Section>
+      <Downtown
+        buttons={
+          <>
+            <Button look="green" href="/membership">Join the Chamber</Button>
+            <Button look="cream" href="/membership#directory">See all members</Button>
+          </>
+        }
+      />
 
       <section className="band-navy relative overflow-hidden">
         <Glow look="banner" />

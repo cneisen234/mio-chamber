@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import { ACCENTS } from '@/lib/accents';
 
 const LOOKS = {
-  home: 'mt-2 text-4xl md:text-6xl',
+  season: 'mt-2 text-4xl md:text-6xl text-balance',
+  month: 'mb-3 font-marker text-6xl md:text-7xl',
   page: 'text-4xl md:text-6xl',
   marker: 'font-marker text-5xl md:text-7xl',
   volunteer: 'mb-5 text-4xl md:text-5xl',
@@ -11,13 +12,13 @@ const LOOKS = {
   event: 'mt-2 text-4xl md:text-6xl text-balance',
   bank: 'bank-title',
   section: 'text-3xl md:text-4xl',
-  members: 'mb-8 text-3xl md:text-4xl',
   bandWithText: 'mb-4 text-3xl md:text-4xl',
   bandUnderMarker: 'mb-3 text-3xl md:text-4xl',
   bandAlone: 'mb-6 text-3xl md:text-4xl',
   banner: 'mb-5 text-3xl md:text-5xl',
   thanks: 'mb-4 max-w-xl text-3xl md:text-4xl',
   form: 'mb-7 text-2xl md:text-3xl',
+  warbler: 'mt-2 mb-4 text-3xl md:text-5xl text-balance',
   panel: 'mb-4 text-2xl md:text-3xl',
   audience: 'mb-3 text-2xl',
   fact: 'text-xl md:text-2xl',

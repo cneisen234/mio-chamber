@@ -14,11 +14,19 @@
 Pages only arrange these; a new page uses them too.
 - **Everywhere:** `Button` (also `TextLink` and `ButtonRow`), `Title`, `Card`, `Icon`, `Photo`, `Glow`, `Page` (page top, section, navy end band), `form`.
 - **Visitors Guide:** `Guide` has the page top, the map with its key, the numbered stops, the facts and the photo credit. `Listings` has the lists.
+- **Moving scenes:** `Scene` runs every drawing, only while it's on the screen. Every page with something moving has a `MotionButton`, and nothing moves for people whose device asks for less motion. The drawings are in `lib/scenes`, the painted pictures in `public/photos/scenes`.
 - **Dates:** a page can be days old when someone opens it, so anything that depends on today reads it in the browser with `use-today`.
+
+## The moving pieces (Chris, 2027-01-01)
+The design is about the county and its people, not the chamber. Each piece has one home and is never used on a second page:
+- **Home:** the monthly banner. It follows the real month, visitors never pick it, and it mixes that month's events with the season. Canoes only in July and August, when the canoe events are. April's cast happens once and stops.
+- **Home:** the members' banners downtown. Mio is a small town, so small shops, never city buildings. Each banner links to the member's own site and says so.
+- **Visitors Guide:** the warbler (only its song moves) and the river's running water.
+- **Volunteer:** neighbors setting up a festival. A barn raising was rejected as too Amish.
 
 ## Decisions (Chris, 2026-11-18)
 - **Every browser tab title** is the page's name, then "| Oscoda County Chamber of Commerce". The layout adds that ending, so a page only gives its name (2026-12-29).
-- **Email:** info@oscodacountychamber.com, on the site since 2026-12-21. It replaced the old inbox they were locked out of, so the earlier "no email anywhere" rule is gone. The volunteer flyer's picture has an old address printed on it and stays as it is, because there's no replacement (Chris, 2026-12-22).
+- **Email:** info@oscodacountychamber.com, on the site since 2026-12-21. It replaced the old inbox they were locked out of, so the earlier "no email anywhere" rule is gone. The volunteer flyer, which had the old address printed on it, came off the site (Chris, 2027-01-01).
 - Chris manages the content, so never say Facebook is the most current source.
 - Events live in `lib/calendar.ts`, each with the pattern that works out its dates every year. Each pill keeps one short line: place, then the time.
 - No bullet lists in cards, arrow links, floaty icons or invented sections.

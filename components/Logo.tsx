@@ -1,16 +1,15 @@
 import Image from 'next/image';
 
 const SEALS = {
-  home: 'relative h-auto w-64 shadow-xl md:w-80',
   about: 'h-auto w-56 shadow-xl md:w-72',
   header: 'size-11 object-cover',
   footer: 'size-14 object-cover',
   thanks: 'mb-6 size-28',
 };
 
-/** The chamber's seal. `first`: it's in view when the page opens. */
-export function Seal({ look, alt, first = false }: { look: keyof typeof SEALS; alt: string; first?: boolean }) {
-  return <Image src="/photos/logo.webp" alt={alt} width={448} height={448} loading={first ? 'eager' : 'lazy'} className={`rounded-full ${SEALS[look]}`} />;
+/** The chamber's seal. */
+export function Seal({ look, alt }: { look: keyof typeof SEALS; alt: string }) {
+  return <Image src="/photos/logo.webp" alt={alt} width={448} height={448} className={`rounded-full ${SEALS[look]}`} />;
 }
 
 const WORDMARKS = {
